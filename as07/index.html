@@ -269,6 +269,15 @@ const issues = [
     "images": [],
     "news": [],
     "posts": []
+  },
+  {
+    "title": "",
+    "date": "",
+    "body": ``,
+    "response": ``,
+    "images": [],
+    "news": [],
+    "posts": []
   }
 ];
 // 政見圖卡：封面優先，依序加入圖片。
@@ -369,7 +378,31 @@ function postsModal(item){
  });
 }
 const colors=['#7d3445','#315b70','#70512d','#435c4e','#59466e','#855044','#34666c','#73556b','#3f526f','#62643d'];
-const issueRoot=document.getElementById('workspace-issue');issues.forEach((item,i)=>{if(!item.title.trim()&&!item.body.trim()&&!item.images.length&&!item.news.length&&!item.posts.length)return;const a=E('article',undefined,'issue-band'+(i%2?' reverse':'')+(i===2?' issue-sticky':''));a.style.setProperty('--issue-color',colors[i%colors.length]);const media=gallery(item.images);media.className='issue-media';const copy=E('div',undefined,'issue-copy');copy.append(E('h3',String(i+1).padStart(2,'0')+'｜'+item.title));if(item.date)copy.append(E('p',item.date,'source'));if(item.body)copy.append(E('div',item.body.replace(/<br\s*\/?\s*>/gi,'\n'),'ws-text'));if(item.response)copy.append(E('h4','補充與回應'),E('div',item.response.replace(/<br\s*\/?\s*>/gi,'\n'),'ws-text'));const buttons=E('div',undefined,'issue-buttons');if(item.news.length)buttons.append(B('相關新聞（'+item.news.length+'）',()=>newsModal(item)));if(item.posts.length)buttons.append(B('Facebook 貼文（'+item.posts.length+'）',()=>postsModal(item)));copy.append(buttons);a.append(media,copy);issueRoot.append(a)});
+const issueRoot=document.getElementById('workspace-issue');
+// 各議題獨立渲染；圖片格式或載入錯誤不影響內文及後續議題。
+issueRoot.replaceChildren();
+issues.forEach((raw,i)=>{
+  const item=raw||{};
+  const title=String(item.title||''), body=String(item.body||''), response=String(item.response||'');
+  const images=(Array.isArray(item.images)?item.images:[]).map(im=>typeof im==='string'?{name:'相關圖卡',src:im}:im).filter(im=>im&&typeof im.src==='string'&&im.src.trim());
+  const news=Array.isArray(item.news)?item.news.filter(n=>n&&typeof n.url==='string'):[];
+  const posts=Array.isArray(item.posts)?item.posts.filter(p=>p&&(p.url||p.embedUrl)):[];
+  if(!title.trim()&&!body.trim()&&!response.trim()&&!images.length&&!news.length&&!posts.length)return;
+  const a=E('article',undefined,'issue-band'+(i%2?' reverse':'')+(i===2?' issue-sticky':''));
+  a.dataset.issueNumber=String(i+1);
+  a.style.setProperty('--issue-color',colors[i%colors.length]);
+  const media=E('div',undefined,'issue-media'),copy=E('div',undefined,'issue-copy');
+  a.append(media,copy);issueRoot.append(a);
+  copy.append(E('h3',String(i+1).padStart(2,'0')+'｜'+title));
+  if(item.date)copy.append(E('p',item.date,'source'));
+  if(body)copy.append(E('div',body.replace(/<br\s*\/?\s*>/gi,'\n'),'ws-text'));
+  if(response)copy.append(E('h4','補充與回應'),E('div',response.replace(/<br\s*\/?\s*>/gi,'\n'),'ws-text'));
+  const buttons=E('div',undefined,'issue-buttons');
+  if(news.length)buttons.append(B('相關新聞（'+news.length+'）',()=>newsModal({...item,news})));
+  if(posts.length)buttons.append(B('Facebook 貼文（'+posts.length+'）',()=>postsModal({...item,posts})));
+  copy.append(buttons);
+  try{const g=gallery(images);media.replaceChildren(...g.childNodes)}catch(error){console.error('議題 '+(i+1)+' 圖片輪播錯誤',error);media.append(E('p','圖片暫時無法顯示','media-missing'))}
+});
 const policyRoot=document.getElementById('workspace-policy');policyRoot.append(E('h2','系列政見圖卡'));const grid=E('div',undefined,'policy-series-grid');for(const item of policySeries){const card=E('article',undefined,'series-gallery');card.append(E('h3',item.title),gallery(item.images));grid.append(card)}policyRoot.append(grid);
 })();
 
