@@ -1,5 +1,5 @@
 (()=>{'use strict';const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0'),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const specs=[['開場','#cinema-opening'],['短劇片段','#ep-video'],['短劇如何走進日常？','#ep1'],['觀眾與消費端的心理學','#ep2'],['時間的三種分類','#ep-traits'],['視覺說服與觀看習慣','#ep-visual'],['數據與流動彈幕','#ep-data'],['短劇封面與題材','#ep3'],['生產過程','#process'],['創作生態與挑戰','#ecosystem'],['款項與付費','#ep4'],['仿冒平台與風險','#fraud'],['結尾','#ep13'],['參考資料','#ep14']];
+const specs=[['開場','#cinema-opening'],['短劇片段','#ep-video'],['短劇如何走進日常？','#ep1'],['觀眾與消費端的心理學','#ep2'],['時間的三種分類','#ep-traits'],['視覺說服與觀看習慣','#ep-visual'],['AI短劇的生產與產業衝擊','#ep-data'],['短劇封面與題材','#ep3'],['生產過程','#process'],['創作生態與挑戰','#ecosystem'],['款項與付費','#ep4'],['仿冒平台與風險','#fraud'],['結尾','#ep13'],['參考資料','#ep14']];
 const lock=document.createElement('div');lock.id='locked-episode';lock.className='lock-screen';lock.innerHTML='<h3>需解鎖</h3><p>當下一集需要付出代價。</p><button type="button">繼續閱讀（免費）</button>';$('#fraud').before(lock);lock.querySelector('button').onclick=()=>$('#fraud').scrollIntoView({behavior:'smooth'});specs[11][1]='#locked-episode';const nodes=specs.map(x=>$(x[1])),rail=$('#rail-list'),menu=$('#episodes'),shell=$('.report-shell');nodes.forEach(x=>x.classList.add('episode-anchor'));
 function entry(name,i){const a=document.createElement('a');a.className='rail-entry';a.href=specs[i][1];const b=document.createElement('b'),t=document.createElement('span');b.textContent=pad(i+1);t.textContent=name;a.append(b,t);return a}specs.forEach(([n],i)=>{rail.append(entry(n,i));menu.append(entry(n,i))});$('#menu').onclick=()=>{menu.hidden=!menu.hidden;$('#menu').setAttribute('aria-expanded',String(!menu.hidden))};menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.hidden=true;$('#menu').setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;$('#menu').setAttribute('aria-expanded','false')}});
 const cl=$('#rail-comment-list');DRAMA.interviews.forEach(x=>{const d=document.createElement('div');d.className='rail-comment';d.textContent=x.name;const q=document.createElement('small');q.textContent=x.quote||'訪談內容待補';d.append(q);cl.append(d)});function tab(c){rail.hidden=c;cl.hidden=!c;$('#rail-comments').classList.toggle('selected',c);$('#rail-episodes').classList.toggle('selected',!c)}$('#rail-episodes').onclick=()=>tab(false);$('#rail-comments').onclick=()=>tab(true);
@@ -12,4 +12,50 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 let active=-1,queued=false;const header=$('.top');function update(){queued=false;const hide=scrollY<24&&!header.matches(':focus-within');header.classList.toggle('intro-hidden',hide);header.inert=hide;document.body.classList.toggle('at-opening-top',hide);if(hide){menu.hidden=true;$('#menu').setAttribute('aria-expanded','false')} const h=innerHeight,r=$('#cinema-opening').getBoundingClientRect(),f=clamp(-r.top/Math.max(1,r.height-h+108));const z=clamp((f-.34)/.52);const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('paused');frame.style.setProperty('--title-opacity',1-clamp(z*2));frame.style.setProperty('--shade',1-z*.7);if(z>0&&!reduced){if(!picked)pick();const w=frame.clientWidth,hf=frame.clientHeight,e=z*z*(3-2*z),tw=Math.min(w*.92,hf*.94*16/9),th=tw*9/16;Object.assign(zoom.style,{display:'block',left:`${origin.x+( (w-tw)/2-origin.x)*e}px`,top:`${origin.y+((hf-th)/2-origin.y)*e}px`,width:`${origin.w+(tw-origin.w)*e}px`,height:`${origin.h+(th-origin.h)*e}px`});root.style.opacity=String(.65*(1-e*.8))}else{zoom.style.display='none';root.style.opacity='';if(z===0){picked=null;origin=null}}let i=0;nodes.forEach((n,j)=>{if(n.getBoundingClientRect().top<h*.38)i=j});const transition=all('.episode-transition').find(t=>{const r=t.getBoundingClientRect();return r.top<h*.62&&r.bottom>h*.26});if(transition)i=Number(transition.dataset.target)-1;const full=!transition&&i<=4;shell.classList.toggle('full',full);$('#current').textContent=pad(i+1);$('#player-label').textContent=`EP ${pad(i+1)}　${specs[i][0]}`;$('#prev').href=specs[Math.max(0,i-1)][1];$('#next-ep').href=specs[Math.min(13,i+1)][1];$('#rail-current').textContent=`EP ${pad(i+1)} / 14`;$('#rail-fill').style.width=(i+1)/14*100+'%';const total=document.documentElement.scrollHeight-h;$('#progress').style.width=(total?scrollY/total*100:0)+'%';const nr=nodes[i].getBoundingClientRect();$('#player-progress').style.width=clamp((h*.38-nr.top)/Math.max(1,nr.height))*100+'%';if(i!==active){active=i;[rail,menu].forEach(root=>[...root.children].forEach((a,j)=>{a.classList.toggle('active',j===i);if(j===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}));const a=rail.children[i];rail.scrollTop=Math.max(0,a.offsetTop-rail.offsetTop-rail.clientHeight/2+a.clientHeight/2)}}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{picked=null;schedule()});$('#motion').addEventListener('click',schedule);update();})();
 
 // v5：霸總解說影片，僅由讀者點擊載入與播放。
-(()=>{const v=document.querySelector('#ceo-video'),b=document.querySelector('#ceo-play'),s=document.querySelector('#ceo-status');const src='video/ceo.mp4';function fail(){v.hidden=true;b.hidden=false;s.textContent='解說影片尚未上傳或目前無法播放。';}v.addEventListener('error',fail);b.addEventListener('click',async()=>{s.textContent='';v.hidden=false;b.hidden=true;if(!v.getAttribute('src'))v.src=src;try{await v.play()}catch(e){fail()}})})();
+
+
+(()=>{'use strict';
+ const storyboard=document.getElementById('ceo-storyboard');
+ if(storyboard){
+  const steps=[...storyboard.querySelectorAll('.ceo-step')];
+  const setActive=()=>{
+   let best=1,bestDist=Infinity;
+   const mid=window.innerHeight*0.5;
+   steps.forEach((step,i)=>{
+    const r=step.getBoundingClientRect();
+    const c=r.top+r.height/2;
+    const d=Math.abs(c-mid);
+    if(d<bestDist){bestDist=d;best=i+1;}
+   });
+   storyboard.dataset.activeStep=String(best);
+  };
+  window.addEventListener('scroll',setActive,{passive:true});
+  window.addEventListener('resize',setActive);
+  setActive();
+ }
+ const grid=document.getElementById('drawcard-grid');
+ const btn=document.getElementById('drawcard-btn');
+ if(grid&&btn){
+  const pool=[
+   ['角色一致','五官與服裝都穩定','可用畫面'],
+   ['對嘴失真','嘴型與台詞不同步','需重做'],
+   ['場景跳接','辦公室突然變成走廊','需修整'],
+   ['構圖成功','鏡位清楚、氛圍穩定','可用畫面'],
+   ['手部崩壞','手指數量錯誤','需替換'],
+   ['情緒到位','表情與情節相符','可用畫面'],
+   ['角色跑掉','主角臉型前後不一致','需重做'],
+   ['字幕遮擋','文字壓到關鍵畫面','需修整']
+  ];
+  function shuffle(){
+   grid.innerHTML='';
+   const arr=[...pool].sort(()=>Math.random()-.5).slice(0,4);
+   arr.forEach((item,idx)=>{
+    const [title,desc,quality]=item;
+    const card=document.createElement('article');card.className='drawcard-card';
+    card.innerHTML=`<div class="drawcard-thumb"><span>Batch ${idx+1}</span></div><div class="drawcard-meta"><strong>${title}</strong><p>${desc}</p><span class="drawcard-quality">${quality}</span></div>`;
+    grid.append(card);
+   });
+  }
+  btn.addEventListener('click',shuffle); shuffle();
+ }
+})();
