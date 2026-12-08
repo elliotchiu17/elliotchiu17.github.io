@@ -1,277 +1,583 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>AI短劇如何影響當今社會？</title>
-<link href="style.css" rel="stylesheet"/>
-<link href="v1.css" rel="stylesheet"/>
-<script defer="" src="content.js">
-</script>
-<link href="v3.css" rel="stylesheet"/>
-<script defer="" src="app-v3.js">
-</script>
-<script defer="" src="v3.js">
-</script>
-</head>
-<body>
-<header class="top">
-<a class="brand" href="#cinema-opening">
-<i>
-</i> AI短劇專題</a>
-<button aria-controls="episodes" aria-expanded="false" id="menu">集數 <span id="current">00</span> / 14 ☰</button>
-<div class="progress" id="progress">
-</div>
-</header>
-<nav aria-label="集數選單" hidden="" id="episodes">
-</nav>
-<div class="cinema-opening episode" data-ep="1" id="cinema-opening">
-<div class="cinema-sticky">
-<div class="cinema-frame">
-<div aria-hidden="true" id="opening-covers">
-</div>
-<span class="ep-chip">EP 01</span>
-<div class="cinema-center">
-<h1>AI短劇如何影響當今社會？</h1>
-</div>
-<div aria-hidden="true" id="cover-zoom">
-</div>
-</div>
-</div>
-</div>
-<div class="report-shell">
-<main>
-<section class="episode video-section" data-ep="2" id="ep-video">
-<div class="wrap">
-<h2>短劇片段</h2>
-<div class="video-stage">
-<video controls="" hidden="" id="feature-video" playsinline="" preload="none">
-</video>
-<button aria-label="播放短劇片段" class="video-play" id="video-play">
-<img alt="短劇封面" id="video-poster"/>
-<span>▶</span>
-</button>
-</div>
-<p id="video-status" role="status">
-</p>
-</div>
-</section>
-<section class="episode comments-section" data-ep="3" id="ep1">
-<div class="wrap">
-<h2>短劇如何走進日常？</h2>
-<div aria-label="訪談評論" class="chat-thread" id="comments">
-</div>
-</div>
-</section>
-<div aria-hidden="true" class="episode-transition" data-target="4">
-<div>
-<span>04</span>
-<h3>時間的三種分類</h3>
-</div>
-</div>
-<section class="episode light" data-ep="4" id="ep2">
-<div class="wrap">
-<h2>為什麼一直看下去？</h2>
-<p class="intro">觀眾與消費端的心理學</p>
-<div class="section-label" id="time-heading">01 / 時間的三種分類</div>
-<div class="choice-tabs" id="time-tabs">
-</div>
-<div class="detail" id="time-detail">
-</div>
-</div>
-</section>
-<div aria-hidden="true" class="episode-transition" data-target="5">
-<div>
-<span>05</span>
-<h3>AI微短劇的特性</h3>
-</div>
-</div>
-<section class="episode light" data-ep="5" id="ep-traits">
-<div class="wrap">
-<h2>AI微短劇的特性</h2>
-<div class="section-label" id="traits-heading">02 / AI微短劇的特性</div>
-<div class="cards" id="traits">
-</div>
-<div class="section-label">03 / 沉浸的過程</div>
-<div class="equation">
-<div>逃避生活</div>
-<b>＋</b>
-<div>心流體驗</div>
-<b>→</b>
-<div class="accent">成癮風險</div>
-</div>
-<p class="note">研究論述及引用待補；此處暫為訪談與文獻架構，非因果結論。</p>
-</div>
-</section>
-<section class="episode light" data-ep="6" id="ep-visual">
-<div class="wrap">
-<h2>視覺說服與觀看習慣</h2>
-<div class="section-label" id="visual-heading">04 / AI短劇的視覺說服</div>
-<div class="cards four" id="visual">
-</div>
-<div class="section-label" id="attention-heading">05 / 不求完美的不專心觀眾</div>
-<div class="cards" id="attention">
-</div>
-</div>
-</section>
-<section class="episode light" data-ep="7" id="ep-data">
-<div class="wrap">
-<h2>數據與流動彈幕</h2>
-<div class="section-label" id="data-heading">DATA / 數據與流動彈幕</div>
-<div class="chart" id="chart">
-<div class="chart-head">
-<strong>數據圖表互動樣式</strong>
-<span>示意資料，非研究數據</span>
-</div>
-<div class="chart-body" id="chart-body">
-</div>
-<div aria-hidden="true" id="bullet-layer">
-</div>
-<p aria-live="polite" id="chart-detail">滑鼠移至柱體，或點擊／鍵盤選取，查看解釋彈幕。</p>
-</div>
-</div>
-</section>
-<section class="episode production" data-ep="8" id="ep3">
-<div class="wrap">
-<div class="eyebrow">EP 08 / THE MACHINE</div>
-<h2>短劇是如何被製造的？</h2>
-<p class="intro">從封面、題材到生產流程。</p>
-</div>
-<div class="poster-stage" id="poster-stage">
-<div class="poster-columns" id="poster-columns">
-</div>
-<div class="poster-overlay">
-<span>THE FEED</span>
-<h3>看不完的短劇</h3>
-<small>封面素材為提供的截圖裁切示意</small>
-</div>
-</div>
-<div class="wrap">
-<div class="section-label">01 / 題材分類</div>
-</div>
-<div class="wall-scroll" id="wall-scroll">
-<div class="wall-sticky">
-<div id="wordwall">
-</div>
-<div class="wall-ui">
-<div class="eyebrow">GENRE / 滑動辨識題材</div>
-<h3 id="genre-name">短劇名稱文字牆</h3>
-<div class="genre-tabs" id="genre-tabs">
-</div>
-<p class="note">暫以示意名稱呈現，後續替換為實際片名。</p>
-</div>
-</div>
-</div>
-<div class="wrap">
-<div class="section-label">02 / 生產過程</div>
-<div class="process" id="process">
-</div>
-<div class="section-label">03 / 創作生態</div>
-<div class="cards four" id="ecosystem">
-</div>
-<div class="section-label">04 / 挑戰</div>
-<div class="cards two" id="challenges">
-</div>
-</div>
-</section>
-<section class="episode light" data-ep="11" id="ep4">
-<div class="wrap">
-<div class="eyebrow">EP 11 / THE PRICE</div>
-<h2>下一集的代價</h2>
-<p class="intro">款項、仿冒平台與使用者風險。</p>
-<div class="section-label">01 / 款項</div>
-<div class="pay-layout">
-<div class="pay-phone">
-<span>EP 11 / LOCKED</span>
-<div class="lock">▣</div>
-<h3>解鎖下一集</h3>
-<div class="pay-price">NT$ —</div>
-<button id="pay-demo">查看付費流程示意</button>
-<small>互動示意，不會扣款</small>
-</div>
-<div class="stack" id="payments">
-</div>
-</div>
-<div class="section-label">02 / 仿冒紅果</div>
-<div class="cards two" id="fraud">
-</div>
-</div>
-</section>
-<section class="episode light ending-section" data-ep="13" id="ep13">
-<div class="wrap">
-<div class="eyebrow">EP 13 / ENDING</div>
-<h2>結尾</h2>
-<p class="intro">結語待補。</p>
-
-</div>
-</section>
-<div aria-hidden="true" class="ending-breath">
-</div>
-<section class="episode light references-section" data-ep="14" id="ep14">
-<div class="wrap">
-<div class="eyebrow">EP 14 / REFERENCES</div>
-<h2>參考資料</h2>
-<p class="intro">研究文獻、新聞報導與相關資料來源待補。</p>
-<div class="reference-list">
-<!-- 新增資料時，複製下方範本並填入真實標題及網址：
-      <article class="reference-item">
-        <h3>資料標題</h3>
-        <a href="https://example.com/" target="_blank" rel="noopener noreferrer">https://example.com/</a>
-      </article>
-      -->
-<article class="reference-item">
-<h3>資料標題待補</h3>
-<p>連結待補</p>
-</article>
-</div>
-
-</div>
-</section>
-</main>
-<aside aria-label="章節集數" class="episode-rail">
-<div class="rail-inner">
-<div class="rail-tabs">
-<button class="selected" id="rail-episodes">影片</button>
-<button id="rail-comments">評論</button>
-</div>
-<div class="rail-meta">
-<span>選擇集數</span>
-<span>共 14 集</span>
-</div>
-<div id="rail-list">
-</div>
-<div hidden="" id="rail-comment-list">
-</div>
-<div class="rail-foot">
-<span id="rail-current">EP 01 / 14</span>
-<div class="cinema-track">
-<i id="rail-fill">
-</i>
-</div>
-</div>
-</div>
-</aside>
-</div>
-<footer class="credits">
-<p>製作團隊｜董博安、邱彥銘、張子儀</p>
-</footer>
-<dialog id="pay-dialog">
-<h3>付費流程示意</h3>
-<p>每週扣款 → 先低後高 → 客服問題與停卡</p>
-<p class="note">此為待研究的議題，不代表所有短劇平台的收費方式。</p>
-<form method="dialog">
-<button class="play">關閉</button>
-</form>
-</dialog>
-<div class="player">
-<a aria-label="上一集" href="#opening" id="prev">◀</a>
-<span id="player-label">EP 00　序幕</span>
-<div class="player-track">
-<i id="player-progress">
-</i>
-</div>
-<a aria-label="下一集" href="#ep1" id="next-ep">▶</a>
-<button aria-pressed="false" id="motion">暫停動態</button>
-</div>
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI短劇如何影響當今社會？
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="v1.css" rel="stylesheet"/>
+  <script defer="" src="content.js">
+  </script>
+  <link href="v3.css" rel="stylesheet"/>
+  <script defer="" src="app-v3.js">
+  </script>
+  <script defer="" src="v3.js">
+  </script>
+ </head>
+ <body>
+  <header class="top intro-hidden" inert="">
+   <a class="brand" href="#cinema-opening">
+    AI短劇如何影響當今社會？
+   </a>
+   <button aria-controls="episodes" aria-expanded="false" id="menu">
+    集數
+    <span id="current">
+     00
+    </span>
+    / 14 ☰
+   </button>
+   <div class="progress" id="progress">
+   </div>
+  </header>
+  <nav aria-label="集數選單" hidden="" id="episodes">
+  </nav>
+  <div class="cinema-opening episode" data-ep="1" id="cinema-opening">
+   <div class="cinema-sticky">
+    <div class="cinema-frame">
+     <div aria-hidden="true" id="opening-covers">
+     </div>
+     <div class="cinema-center">
+      <h1>
+       AI短劇如何影響當今社會？
+      </h1>
+     </div>
+     <div aria-hidden="true" id="cover-zoom">
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="report-shell">
+   <main>
+    <section class="episode video-section" data-ep="2" id="ep-video">
+     <div class="wrap">
+      <h2>
+       短劇片段
+      </h2>
+      <div class="video-stage">
+       <video controls="" hidden="" id="feature-video" playsinline="" preload="none">
+       </video>
+       <button aria-label="播放短劇片段" class="video-play" id="video-play">
+        <span>
+         ▶
+        </span>
+       </button>
+      </div>
+      <p id="video-status" role="status">
+      </p>
+     </div>
+    </section>
+    <section class="episode comments-section" data-ep="3" id="ep1">
+     <div class="wrap">
+      <div aria-label="訪談評論" class="chat-thread" id="comments">
+      </div>
+     </div>
+    </section>
+    <div aria-hidden="true" class="episode-transition" data-target="4">
+     <div>
+      <span>
+       04
+      </span>
+      <h3>
+       時間的三種分類
+      </h3>
+     </div>
+    </div>
+    <section class="episode light" data-ep="4" id="ep2">
+     <div class="wrap">
+      <h2>
+       為什麼一直看下去？
+      </h2>
+      <p class="intro">
+       觀眾與消費端的心理學
+      </p>
+      <div class="section-label" id="time-heading">
+       01 / 時間的三種分類
+      </div>
+      <div class="choice-tabs" id="time-tabs">
+      </div>
+      <div class="detail" id="time-detail">
+      </div>
+     </div>
+    </section>
+    <div aria-hidden="true" class="episode-transition" data-target="5">
+     <div>
+      <span>
+       05
+      </span>
+      <h3>
+       AI微短劇的特性
+      </h3>
+     </div>
+    </div>
+    <section class="episode light" data-ep="5" id="ep-traits">
+     <div class="wrap">
+      <h2>
+       AI微短劇的特性
+      </h2>
+      <div class="section-label" id="traits-heading">
+       02 / AI微短劇的特性
+      </div>
+      <div class="cards" id="traits">
+      </div>
+      <div class="section-label">
+       03 / 沉浸的過程
+      </div>
+      <div class="equation">
+       <div>
+        逃避生活
+       </div>
+       <b>
+        ＋
+       </b>
+       <div>
+        心流體驗
+       </div>
+       <b>
+        →
+       </b>
+       <div class="accent">
+        成癮風險
+       </div>
+      </div>
+      <p class="note">
+       研究論述及引用待補；此處暫為訪談與文獻架構，非因果結論。
+      </p>
+     </div>
+    </section>
+    <section class="episode light" data-ep="6" id="ep-visual">
+     <div class="wrap">
+      <h2>
+       視覺說服與觀看習慣
+      </h2>
+      <div class="section-label" id="visual-heading">
+       04 / AI短劇的視覺說服
+      </div>
+      <div class="cards four" id="visual">
+      </div>
+      <div class="section-label" id="attention-heading">
+       05 / 不求完美的不專心觀眾
+      </div>
+      <div class="cards" id="attention">
+      </div>
+     </div>
+    </section>
+    <section class="episode light" data-ep="7" id="ep-data">
+     <div class="wrap">
+      <h2>
+       數據與流動彈幕
+      </h2>
+      <div class="section-label" id="data-heading">
+       DATA / 數據與流動彈幕
+      </div>
+      <div class="chart" id="chart">
+       <div class="chart-head">
+        <strong>
+         數據圖表互動樣式
+        </strong>
+        <span>
+         示意資料，非研究數據
+        </span>
+       </div>
+       <div class="chart-body" id="chart-body">
+       </div>
+       <div aria-hidden="true" id="bullet-layer">
+       </div>
+       <p aria-live="polite" id="chart-detail">
+        滑鼠移至柱體，或點擊／鍵盤選取，查看解釋彈幕。
+       </p>
+      </div>
+     </div>
+    </section>
+    <section class="episode production" data-ep="8" id="ep3">
+     <div class="wrap">
+      <div class="eyebrow">
+       EP 08 / THE MACHINE
+      </div>
+      <h2>
+       短劇是如何被製造的？
+      </h2>
+      <p class="intro">
+       從封面、題材到生產流程。
+      </p>
+     </div>
+     <div class="poster-stage" id="poster-stage">
+      <div class="poster-columns" id="poster-columns">
+      </div>
+      <div class="poster-overlay">
+       <span>
+        THE FEED
+       </span>
+       <h3>
+        看不完的短劇
+       </h3>
+       <small>
+        封面素材為提供的截圖裁切示意
+       </small>
+      </div>
+     </div>
+     <div class="wrap">
+      <div class="section-label">
+       01 / 題材分類
+      </div>
+     </div>
+     <div class="wall-scroll" id="wall-scroll">
+      <div class="wall-sticky">
+       <div id="wordwall">
+       </div>
+       <div class="wall-ui">
+        <div class="eyebrow">
+         GENRE / 滑動辨識題材
+        </div>
+        <h3 id="genre-name">
+         短劇名稱文字牆
+        </h3>
+        <div class="genre-tabs" id="genre-tabs">
+        </div>
+        <p class="note">
+         暫以示意名稱呈現，後續替換為實際片名。
+        </p>
+       </div>
+      </div>
+     </div>
+     <div class="wrap">
+      <div class="section-label">
+       02 / 生產過程
+      </div>
+      <div class="process" id="process">
+      </div>
+      <div class="section-label">
+       03 / 創作生態
+      </div>
+      <div class="cards four" id="ecosystem">
+      </div>
+      <div class="section-label">
+       04 / 挑戰
+      </div>
+      <div class="cards two" id="challenges">
+      </div>
+     </div>
+    </section>
+    <section class="episode light" data-ep="11" id="ep4">
+     <div class="wrap">
+      <div class="eyebrow">
+       EP 11 / THE PRICE
+      </div>
+      <h2>
+       下一集的代價
+      </h2>
+      <p class="intro">
+       款項、仿冒平台與使用者風險。
+      </p>
+      <div class="section-label">
+       01 / 款項
+      </div>
+      <div class="pay-layout">
+       <div class="pay-phone">
+        <span>
+         EP 11 / LOCKED
+        </span>
+        <div class="lock">
+         ▣
+        </div>
+        <h3>
+         解鎖下一集
+        </h3>
+        <div class="pay-price">
+         NT$ —
+        </div>
+        <button id="pay-demo">
+         查看付費流程示意
+        </button>
+        <small>
+         互動示意，不會扣款
+        </small>
+       </div>
+       <div class="stack" id="payments">
+       </div>
+      </div>
+      <div class="section-label">
+       02 / 仿冒紅果
+      </div>
+      <div class="cards two" id="fraud">
+      </div>
+     </div>
+    </section>
+    <section class="episode light ending-section" data-ep="13" id="ep13">
+     <div class="wrap">
+      <div class="eyebrow">
+       EP 13 / ENDING
+      </div>
+      <h2>
+       結尾
+      </h2>
+      <div class="ending-copy">
+       <p>
+        這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
+       </p>
+       <p>
+        這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
+       </p>
+       <p>
+        這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
+       </p>
+       <p>
+        這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
+       </p>
+       <p>
+        這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
+       </p>
+      </div>
+     </div>
+    </section>
+    <div aria-hidden="true" class="ending-breath">
+    </div>
+    <section class="episode light references-section" data-ep="14" id="ep14">
+     <div class="wrap">
+      <div class="eyebrow">
+       EP 14 / REFERENCES
+      </div>
+      <h2>
+       參考資料
+      </h2>
+      <div class="reference-list">
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+       <article class="reference-item">
+        <h3>
+         當影像流水線走到極致——中國AI短劇是怎樣煉成的？
+        </h3>
+        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+         https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
+        </a>
+       </article>
+      </div>
+     </div>
+    </section>
+   </main>
+   <aside aria-label="章節集數" class="episode-rail">
+    <div class="rail-inner">
+     <div class="rail-tabs">
+      <button class="selected" id="rail-episodes">
+       影片
+      </button>
+      <button id="rail-comments">
+       評論
+      </button>
+     </div>
+     <div class="rail-meta">
+      <span>
+       選擇集數
+      </span>
+      <span>
+       共 14 集
+      </span>
+     </div>
+     <div id="rail-list">
+     </div>
+     <div hidden="" id="rail-comment-list">
+     </div>
+     <div class="rail-foot">
+      <span id="rail-current">
+       EP 01 / 14
+      </span>
+      <div class="cinema-track">
+       <i id="rail-fill">
+       </i>
+      </div>
+     </div>
+    </div>
+   </aside>
+  </div>
+  <footer class="credits">
+   <p>
+    製作團隊｜董博安、邱彥銘、張子儀
+   </p>
+  </footer>
+  <dialog id="pay-dialog">
+   <h3>
+    付費流程示意
+   </h3>
+   <p>
+    每週扣款 → 先低後高 → 客服問題與停卡
+   </p>
+   <p class="note">
+    此為待研究的議題，不代表所有短劇平台的收費方式。
+   </p>
+   <form method="dialog">
+    <button class="play">
+     關閉
+    </button>
+   </form>
+  </dialog>
+  <div class="player">
+   <a aria-label="上一集" href="#opening" id="prev">
+    ◀
+   </a>
+   <span id="player-label">
+    EP 00　序幕
+   </span>
+   <div class="player-track">
+    <i id="player-progress">
+    </i>
+   </div>
+   <a aria-label="下一集" href="#ep1" id="next-ep">
+    ▶
+   </a>
+   <button aria-pressed="false" id="motion">
+    暫停動態
+   </button>
+  </div>
+ </body>
 </html>
