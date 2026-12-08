@@ -18,3 +18,38 @@ button:focus-visible,a:focus-visible{outline-color:var(--player-accent)}
 .ending-section .wrap{max-width:860px;padding-bottom:0}.ending-copy{margin-top:44px;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:2.1;letter-spacing:.035em}.ending-copy p+p{margin-top:1.8em}.ending-section{min-height:0;padding-bottom:80px}.ending-breath{height:180svh;background:linear-gradient(180deg,#e9e5de 0%,#e9e5de 70%,#e9e5de 100%)}.references-section .wrap{padding-top:85px}.credits{background:#151619;color:#e9e5de;border-top:1px solid #ffffff18;padding:64px 20px 110px;font-weight:500;letter-spacing:.045em}
 @media(max-width:850px){.top .brand{max-width:65%}.top #menu{padding:5px 8px;font-size:12px}.chat-message,.chat-message.right{padding:18px 20px}.ending-breath{height:150svh}}
 @media(prefers-reduced-motion:reduce){.top{transition:none}}
+
+/* v5 — cover reaches the top edge; the complete header fades in together. */
+.top{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.3,1),visibility .65s;}
+.top.intro-hidden{opacity:0;visibility:hidden;transform:translateY(-100%);pointer-events:none;}
+.cinema-sticky{top:0;height:calc(100svh - 50px);}
+/* Editorial typography, kept separate from the player UI. */
+.report-shell .editorial-wrap{width:min(1100px,88%);padding:90px 0 110px;}
+.editorial-copy{max-width:860px;margin:0 auto;color:#292b2c;}
+.editorial-copy h2,.editorial-copy h3{font-family:var(--serif);font-weight:700;line-height:1.5;letter-spacing:.025em;margin:0 0 44px;font-size:clamp(1.75rem,3vw,2.65rem);}
+.editorial-copy p{font-family:'Noto Sans TC',system-ui,sans-serif;font-size:clamp(1.12rem,1.55vw,1.38rem);line-height:2.05;letter-spacing:.045em;margin:0 0 1.65em;text-align:justify;overflow-wrap:anywhere;}
+.ceo-feature{margin:0 auto 95px;max-width:960px;}
+.ceo-screen{aspect-ratio:16/9;background:#151619;border-radius:12px;overflow:hidden;position:relative;}
+.ceo-screen video,.ceo-screen button{width:100%;height:100%;object-fit:contain;}
+.ceo-screen button{border:0;padding:0;background:#151619;position:relative;display:grid;place-items:center;}
+.ceo-screen img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.ceo-screen button:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0005,transparent 65%);}
+.ceo-play-icon{position:relative;z-index:1;display:grid;place-items:center;padding-left:5px;border-radius:50%;width:80px;height:80px;background:#151619b8;border:1px solid #ffffff80;color:white;font-size:30px;backdrop-filter:blur(5px);}
+.ceo-screen [hidden]{display:none!important;}
+.ceo-feature figcaption,#ceo-status{font-size:.9rem;color:#615d58;text-align:center;margin:12px 0 0;}
+.theme-stories{margin:110px 0 0;display:grid;gap:90px;}
+.theme-story{border-radius:12px;overflow:hidden;background:#f6f3ed;border:1px solid #302b291b;scroll-margin-top:80px;}
+.theme-cover{background:#20252b;min-height:clamp(240px,34vw,390px);color:#f4eee5;display:flex;align-items:end;padding:clamp(24px,5vw,60px);position:relative;isolation:isolate;}
+.theme-cover:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#121419f2 0%,#121419a0 46%,#12141926 100%);}
+.theme-one{background-image:radial-gradient(ellipse at 85% 20%,#8a9ca5 0%,#29343e 45%,#151619 85%);}
+.theme-two{background-image:radial-gradient(ellipse at 85% 25%,#a28d7d 0%,#51443e 45%,#151619 85%);}
+.theme-three{background-image:radial-gradient(ellipse at 85% 25%,#89938c 0%,#39453f 45%,#151619 85%);}
+.theme-cover h3{font-family:var(--serif);font-size:clamp(3rem,7vw,5.6rem);line-height:1.3;margin:9px 0 22px;letter-spacing:.12em;}
+.theme-cover span{font-size:.95rem;letter-spacing:.15em;color:#b9cbd3;}
+.theme-cover nav{display:flex;gap:10px;flex-wrap:wrap;}
+.theme-cover nav a{padding:7px 19px;border-radius:5px;border:1px solid #ffffff40;color:#e5e7e8;font-size:1rem;}
+.theme-cover nav a[aria-current]{background:#b9cbd3;color:#192329;border-color:#b9cbd3;}
+.theme-copy{padding:60px clamp(22px,5vw,66px) 45px;max-width:100%;}
+.theme-copy h3{margin-bottom:30px;}
+.pending-research{margin-top:100px;}
+@media(max-width:850px){.report-shell .editorial-wrap{width:90%;padding:65px 0 80px}.ceo-feature{margin-bottom:55px}.editorial-copy h2,.editorial-copy h3{margin-bottom:28px}.editorial-copy p{text-align:start;letter-spacing:.015em;line-height:1.95}.theme-stories{margin-top:65px;gap:55px}.theme-copy{padding:34px 22px 25px}.ceo-play-icon{width:62px;height:62px;font-size:24px}}
