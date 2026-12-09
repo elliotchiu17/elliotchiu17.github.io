@@ -1,680 +1,649 @@
 <!DOCTYPE html>
+
 <html lang="zh-Hant">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
    AI短劇如何影響當今社會？
   </title>
-  <link href="style.css" rel="stylesheet"/>
-  <link href="v1.css" rel="stylesheet"/>
-  <script defer="" src="content.js">
-  </script>
-  <link href="v3.css" rel="stylesheet"/>
-  <script defer="" src="app-v3.js">
-  </script>
-  <script defer="" src="v3.js">
-  </script>
- </head>
- <body>
-  <header class="top intro-hidden" inert="">
-   <a class="brand" href="#cinema-opening">
+<link href="style.css" rel="stylesheet"/>
+<link href="v1.css" rel="stylesheet"/>
+<script defer="" src="content.js">
+</script>
+<link href="v3.css" rel="stylesheet"/>
+<script defer="" src="app-v3.js">
+</script>
+<script defer="" src="v3.js">
+</script>
+</head>
+<body>
+<header class="top intro-hidden" inert="">
+<a class="brand" href="#cinema-opening">
     AI短劇如何影響當今社會？
    </a>
-   <button aria-controls="episodes" aria-expanded="false" id="menu">
+<button aria-controls="episodes" aria-expanded="false" id="menu">
     集數
     <span id="current">
      00
     </span>
     / 14 ☰
    </button>
-   <div class="progress" id="progress">
-   </div>
-  </header>
-  <nav aria-label="集數選單" hidden="" id="episodes">
-  </nav>
-  <div class="cinema-opening episode" data-ep="1" id="cinema-opening">
-   <div class="cinema-sticky">
-    <div class="cinema-frame">
-     <div aria-hidden="true" id="opening-covers">
-     </div>
-     <div class="cinema-center">
-      <h1>
+<div class="progress" id="progress">
+</div>
+</header>
+<nav aria-label="集數選單" hidden="" id="episodes">
+</nav>
+<div class="cinema-opening episode" data-ep="1" id="cinema-opening">
+<div class="cinema-sticky">
+<div class="cinema-frame">
+<div aria-hidden="true" id="opening-covers">
+</div>
+<div class="cinema-center">
+<h1>
        AI短劇如何影響當今社會？
       </h1>
-     </div>
-     <div aria-hidden="true" id="cover-zoom">
-     </div>
-    </div>
-   </div>
-  </div>
-  <div class="report-shell">
-   <main>
-    <section class="episode video-section" data-ep="2" id="ep-video">
-     <div class="wrap">
-      <h2>
+</div>
+<div aria-hidden="true" id="cover-zoom">
+</div>
+</div>
+</div>
+</div>
+<div class="report-shell">
+<main>
+<section class="episode video-section" data-ep="2" id="ep-video">
+<div class="wrap">
+<h2>
        短劇片段
       </h2>
-      <div class="video-stage">
-       <video controls="" hidden="" id="feature-video" playsinline="" preload="none">
-       </video>
-       <button aria-label="播放短劇片段" class="video-play" id="video-play">
-        <span>
+<div class="video-stage">
+<video controls="" hidden="" id="feature-video" playsinline="" preload="none">
+</video>
+<button aria-label="播放短劇片段" class="video-play" id="video-play">
+<span>
          ▶
         </span>
-       </button>
-      </div>
-      <p id="video-status" role="status">
-      </p>
-     </div>
-    </section>
-    <section class="episode comments-section" data-ep="3" id="ep1">
-     <div class="wrap">
-      <div aria-label="訪談評論" class="chat-thread" id="comments">
-      </div>
-     </div>
-    </section>
-    <div aria-hidden="true" class="episode-transition" data-target="4">
-     <div>
-      <span>
+</button>
+</div>
+<p id="video-status" role="status">
+</p>
+</div>
+</section>
+<section class="episode comments-section" data-ep="3" id="ep1">
+<div class="wrap">
+<div aria-label="訪談評論" class="chat-thread" id="comments">
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="episode-transition" data-target="4">
+<div>
+<span>
        04
       </span>
-      <h3>
+<h3>
        時間的三種分類
       </h3>
-     </div>
-    </div>
-    <section class="episode light" data-ep="4" id="ep2">
-     <div class="wrap">
-      <h2>
+</div>
+</div>
+<section class="episode light" data-ep="4" id="ep2">
+<div class="wrap">
+<h2>
        為什麼一直看下去？
       </h2>
-      <p class="intro">
+<p class="intro">
        觀眾與消費端的心理學
       </p>
-      <!-- 第一部分正式內文待補 -->
-      <p class="placeholder">內容待補</p>
-     </div>
-    </section>
-    <div aria-hidden="true" class="episode-transition" data-target="5">
-     <div>
-      <span>
-       05
-      </span>
-      <h3>
-       乍看之下幾分鐘，怎麼看上兩個小時？
-      </h3>
-     </div>
-    </div>
-    <section class="episode light editorial-episode" data-ep="5" id="ep-traits">
-     <div class="ceo-storyboard" data-active-step="1" id="ceo-storyboard">
-      <div aria-hidden="true" class="ceo-step" data-step="1"></div>
-      <div aria-hidden="true" class="ceo-step" data-step="2"></div>
-      <div aria-hidden="true" class="ceo-step" data-step="3"></div>
-      <div aria-hidden="true" class="ceo-step" data-step="4"></div>
-      <div class="ceo-stage">
-       <div class="ceo-canvas">
-        <div class="ceo-layer ceo-layer-left"></div>
-        <div class="ceo-layer ceo-layer-right"></div>
-        <div class="ceo-gradient"></div>
-        <div class="ceo-copy-set">
-         <article class="ceo-panel side-right" data-step-panel="1">
-          <h2>乍看之下幾分鐘，怎麼看上兩個小時？</h2>
-          <p>根據台灣網路資訊中心《2025 台灣網路報告》，過去三個月曾觀看短影音的台灣民眾占 78.46%，其中 56.09% 的短影音使用者表示，觀看時間經常超過原先預期；56.38% 表示自己常常在不自覺的情況下開始滑短影音，另有 36.22% 承認曾因此耽誤其他事情。</p>
-          <p>雖然文件包含TikTok、Instagram Reels、Facebook 連續短片和 YouTube Shorts 等短影音，但觀看AI短劇的受訪者也有相同的經驗。阿梅表示，自己有時會看上一至數個小時，雖然認為短劇「只是娛樂而已」，卻也坦言：「確實有搶到我運動的時間。」賴妹妹則提到，自己有時只是從社群平台點進一部短劇，接著看著一集集自動播放，最後花上約兩個小時。時間經過一次次延後，最後擠掉其他安排。</p>
-          <p>AI短劇明明乍看之下幾分鐘，怎麼讓你看上兩個小時？</p>
-         </article>
-         <article class="ceo-panel side-left" data-step-panel="2">
-          <p class="panel-kicker">時間的三種分類</p>
-          <h3>首先是「停滯」。</h3>
-          <p>賴妹妹表示在等車、休息或沒有其他事情要做時，就容易打開這個潘朵拉的盒子。短劇不需要事先安排觀看時間，也不需要像長篇影集一樣先記住角色和故事背景，只要在社群動態上看到一段有興趣的情節，就能讓周遭的時間停滯，專注力被吸到有趣的劇情中。對受訪者而言，這些作品不用特別安排時間，反而顯得更輕鬆無壓力。</p>
-         </article>
-         <article class="ceo-panel side-right" data-step-panel="3">
-          <p class="panel-kicker">時間的三種分類</p>
-          <h3>接著是「拖延」。</h3>
-          <p>AI 短劇的觀看方式不只有逐集播放。在 TikTok 等短影音平台，觀眾可能先看到一段劇情片段，再點進完整作品，透過自動播放或下一集推薦繼續觀看；而在 YouTube、Facebook 上，也有創作者將多集短劇剪輯成一、兩個小時的完整合集，觀眾點開影片後，便能一路看下去。</p>
-          <p>阿梅習慣在 Facebook 或 YouTube 上觀看短劇。她表示，自己不太在意集數順序，有時看到感興趣的內容便直接觀看；如果劇情吸引人，也可能一路看完長達五、六個小時的合集。相較於逐集等待更新，這種長影片的形式省去了搜尋下一集的過程，觀眾不需要反覆操作，就能持續觀看。</p>
-          <p>賴妹妹則有不同的經驗。她透過社群平台接觸短劇片段，點進作品後，可能因為自動播放和相似內容推薦而繼續觀看，有時花上約兩個小時。兩人的觀看方式雖然不同，卻都顯示短劇的觀看時間不只取決於單集長度，也受到作品如何被剪輯、發布，就能跨越平台帶來的水土不服，在許多人的社群首頁綻放。</p>
-         </article>
-         <article class="ceo-panel side-left" data-step-panel="4">
-          <p class="panel-kicker">時間的三種分類</p>
-          <h3>最後是「侵蝕」。</h3>
-          <p>當觀看時間超出預期，受到影響的可能是原本安排好的事情。阿梅也提到，觀看短劇確實占用了自己的運動時間，但他並不認為生活因此失序，工作和學習仍然能如常完成。所以觀看帶來的影響不一定是生活全面失控，也可能只是原本要做的事被延後，或運動、休息等時間，逐漸被影片取代。</p>
-         </article>
-        </div>
-       </div>
-      </div>
-     </div>
-    </section>
-    <div aria-hidden="true" class="episode-transition" data-target="6">
-     <div>
-      <span>06</span>
-      <h3>視覺說服與觀看習慣</h3>
-     </div>
-    </div>
-    <section class="episode light" data-ep="6" id="ep-visual">
-     <div class="wrap">
-      <h2>
+<!-- 第一部分正式內文待補 -->
+<p class="placeholder">內容待補</p>
+</div>
+</section>
+
+<section class="episode light editorial-episode" data-ep="5" id="ep-traits">
+<div class="ceo-storyboard" data-active-step="1" id="ceo-storyboard">
+
+
+
+
+<div class="ceo-stage">
+<div class="ceo-canvas">
+<div class="ceo-layer ceo-layer-left"></div>
+<div class="ceo-layer ceo-layer-right"></div>
+<div class="ceo-gradient"></div>
+
+</div>
+</div>
+<div class="ceo-flow"><div class="ceo-reading-step" data-step="1"><article class="ceo-panel side-right" data-step-panel="1">
+<h2>乍看之下幾分鐘，怎麼看上兩個小時？</h2>
+<p>根據台灣網路資訊中心《2025 台灣網路報告》，過去三個月曾觀看短影音的台灣民眾占 78.46%，其中 56.09% 的短影音使用者表示，觀看時間經常超過原先預期；56.38% 表示自己常常在不自覺的情況下開始滑短影音，另有 36.22% 承認曾因此耽誤其他事情。</p>
+<p>雖然文件包含TikTok、Instagram Reels、Facebook 連續短片和 YouTube Shorts 等短影音，但觀看AI短劇的受訪者也有相同的經驗。阿梅表示，自己有時會看上一至數個小時，雖然認為短劇「只是娛樂而已」，卻也坦言：「確實有搶到我運動的時間。」賴妹妹則提到，自己有時只是從社群平台點進一部短劇，接著看著一集集自動播放，最後花上約兩個小時。時間經過一次次延後，最後擠掉其他安排。</p>
+<p>AI短劇明明乍看之下幾分鐘，怎麼讓你看上兩個小時？</p>
+</article></div><div class="ceo-reading-step" data-step="2"><article class="ceo-panel side-left" data-step-panel="2">
+<p class="panel-kicker">時間的三種分類</p>
+<h3>首先是「停滯」。</h3>
+<p>賴妹妹表示，在等車、休息或沒有其他事情要做時，就容易打開這個潘朵拉的盒子。短劇不需要事先安排觀看時間，也不需要像長篇影集一樣先記住角色和故事背景，只要在社群動態上看到一段有興趣的情節，就能讓周遭的時間停滯，專注力被吸到有趣的劇情中。對受訪者而言，這些作品不用特別安排時間，反而顯得更輕鬆無壓力。</p>
+</article></div><div class="ceo-reading-step" data-step="3"><article class="ceo-panel side-right" data-step-panel="3">
+<p class="panel-kicker">時間的三種分類</p>
+<h3>接著是「拖延」。</h3>
+<p>AI 短劇的觀看方式不只有逐集播放。在 TikTok 等短影音平台，觀眾可能先看到一段劇情片段，再點進完整作品，透過自動播放或下一集推薦繼續觀看；而在 YouTube、Facebook 上，也有創作者將多集短劇剪輯成一、兩個小時的完整合集，觀眾點開影片後，便能一路看下去。</p>
+<p>阿梅習慣在 Facebook 或 YouTube 上觀看短劇。她表示，自己不太在意集數順序，有時看到感興趣的內容便直接觀看；如果劇情吸引人，也可能一路看完長達五、六個小時的合集。相較於逐集等待更新，這種長影片的形式省去了搜尋下一集的過程，觀眾不需要反覆操作，就能持續觀看。</p>
+<p>賴妹妹則有不同的經驗。她透過社群平台接觸短劇片段，點進作品後，可能因為自動播放和相似內容推薦而繼續觀看，有時花上約兩個小時。兩人的觀看方式雖然不同，卻都顯示短劇的觀看時間不只取決於單集長度，也受到作品如何被剪輯、發布，就能跨越平台帶來的水土不服，在許多人的社群首頁綻放。</p>
+</article></div><div class="ceo-reading-step" data-step="4"><article class="ceo-panel side-left" data-step-panel="4">
+<p class="panel-kicker">時間的三種分類</p>
+<h3>最後是「侵蝕」。</h3>
+<p>當觀看時間超出預期，受到影響的可能是原本安排好的事情。阿梅也提到，觀看短劇確實占用了自己的運動時間，但他並不認為生活因此失序，工作和學習仍然能如常完成。所以觀看帶來的影響不一定是生活全面失控，也可能只是原本要做的事被延後，或運動、休息等時間，逐漸被影片取代。</p>
+</article></div></div></div>
+</section>
+<div aria-hidden="true" class="episode-transition" data-target="6">
+<div>
+<span>06</span>
+<h3>視覺說服與觀看習慣</h3>
+</div>
+</div>
+<section class="episode light" data-ep="6" id="ep-visual">
+<div class="wrap">
+<h2>
        視覺說服與觀看習慣
       </h2>
-      <div class="section-label" id="visual-heading">
+<div class="section-label" id="visual-heading">
        04 / AI短劇的視覺說服
       </div>
-      <div class="cards four" id="visual">
-      </div>
-      <div class="section-label" id="attention-heading">
+<div class="cards four" id="visual">
+</div>
+<div class="section-label" id="attention-heading">
        05 / 不求完美的不專心觀眾
       </div>
-      <div class="cards" id="attention">
-      </div>
-      <div class="section-label" id="data-heading">
+<div class="cards" id="attention">
+</div>
+<div class="section-label" id="data-heading">
        DATA / 數據與流動彈幕
       </div>
-      <div class="chart" id="chart">
-       <div class="chart-head">
-        <strong>
+<div class="chart" id="chart">
+<div class="chart-head">
+<strong>
          數據圖表互動樣式
         </strong>
-        <span>
+<span>
          示意資料，非研究數據
         </span>
-       </div>
-       <div class="chart-body" id="chart-body">
-       </div>
-       <div aria-hidden="true" id="bullet-layer">
-       </div>
-       <p aria-live="polite" id="chart-detail">
+</div>
+<div class="chart-body" id="chart-body">
+</div>
+<div aria-hidden="true" id="bullet-layer">
+</div>
+<p aria-live="polite" id="chart-detail">
         滑鼠移至柱體，或點擊／鍵盤選取，查看解釋彈幕。
        </p>
-      </div>
-     </div>
-    </section>
-    <div aria-hidden="true" class="episode-transition" data-target="7">
-     <div>
-      <span>07</span>
-      <h3>AI短劇的生產與產業衝擊</h3>
-     </div>
-    </div>
-    <section class="episode light editorial-episode" data-ep="7" id="ep-data">
-     <div class="wrap editorial-wrap production-report-wrap">
-      <article class="editorial-copy production-copy">
-       <p>觀眾在螢幕前感受到的懸念、雷同與「停不下來」，背後是一套標準化的生產方式。而觀眾願意包容的那些粗糙畫面，也正被技術快速補上。要理解這些短劇為何發展成現在的樣子，得把目光轉向它們的主要產地──中國。</p>
-       <p>學者張藍姍指出，早期AI生成的畫面常常前後對不上：同一個角色換個場景就變了臉，場景之間也接不起來，中國業界因此常將其戲稱為「PPT動畫」。2026年起，Seedance 2.0、可靈、Vidu等影片生成模型陸續升級，聲音和畫面同步、對嘴、角色一致性都大幅改善，AI短劇也開始有了專業影音的質感。</p>
+</div>
+</div>
+</section>
 
-       <section class="report-module module-opportunity">
-        <div class="module-head">
-         <p class="module-eyebrow">創作機會</p>
-         <h3>替IP試水溫，也替創新找出口</h3>
-        </div>
-        <div class="ip-ladder" aria-label="IP 開發路徑示意">
-         <div class="ip-step"><span>01</span><strong>原作／小說</strong><p>被擱置的文本先成為可測試的故事素材。</p></div>
-         <div class="ip-arrow">→</div>
-         <div class="ip-step"><span>02</span><strong>AI 短片上架</strong><p>以低成本製作短劇，上線觀察點閱與討論。</p></div>
-         <div class="ip-arrow">→</div>
-         <div class="ip-step"><span>03</span><strong>市場反應</strong><p>爆紅與否，決定題材是否值得再投資。</p></div>
-         <div class="ip-arrow">→</div>
-         <div class="ip-step"><span>04</span><strong>IP 增值</strong><p>原著能見度與後續商業價值同步提高。</p></div>
-        </div>
-        <p>在傳統影視產業，把一部小說拍成動畫或影集需要大筆資金和專業團隊，許多作品因此一直被擱在一旁。張藍姍認為，AI短劇可以當作IP開發的第一站：先用低成本做成短片上架，測試市場反應，一旦爆紅，原著的能見度和商業價值也會跟著提高。</p>
-        <p>門檻降低，受惠的不只是IP持有者，也包含沒有資源、能力獨立製作影視作品的人。曾經強烈反對AI的A小姐有創作背景，但她看久了也開始反思：有些人劇本已經寫好，「可是沒有錢找人拍，也不會作曲、不會畫畫」，對他們來說，AI確實是把構想具體化的好工具。</p>
-        <p>AI也能做出真人做不到的畫面。習慣在零碎時間滑AI劇的阿梅說，她覺得AI劇比真人短劇好看，因為電腦做的「可以超越正常人」，演得出真人演不出的劇情和動作。張藍姍也認為，成本低、上線快，讓創作者能測試大型製作商不敢碰的題材和敘事方式，就算失敗，代價也不大。</p>
-       </section>
+<section class="episode light editorial-episode" data-ep="7" id="ep-data">
+<div class="wrap editorial-wrap production-report-wrap">
+<article class="editorial-copy production-copy">
+<p>觀眾在螢幕前感受到的懸念、雷同與「停不下來」，背後是一套標準化的生產方式。而觀眾願意包容的那些粗糙畫面，也正被技術快速補上。要理解這些短劇為何發展成現在的樣子，得把目光轉向它們的主要產地──中國。</p>
+<p>學者張藍姍指出，早期AI生成的畫面常常前後對不上：同一個角色換個場景就變了臉，場景之間也接不起來，中國業界因此常將其戲稱為「PPT動畫」。2026年起，Seedance 2.0、可靈、Vidu等影片生成模型陸續升級，聲音和畫面同步、對嘴、角色一致性都大幅改善，AI短劇也開始有了專業影音的質感。</p>
+<section class="report-module module-opportunity">
+<div class="module-head">
 
-       <section class="report-module module-pipeline">
-        <div class="module-head">
-         <p class="module-eyebrow">企業端製作</p>
-         <h3>四道工序的流水線</h3>
-        </div>
-        <p>張藍姍的研究把中國AI短劇的製作歸納成四個步驟。</p>
-        <div class="pipeline-grid">
-         <article class="pipeline-card"><span>01</span><h4>拆解原作</h4><p>挑出改編 IP，以 AI 找高潮情節與情緒點，再由人類編劇定稿。</p></article>
-         <article class="pipeline-card"><span>02</span><h4>排節奏</h4><p>套進「3秒、10秒、30秒」公式，讓每集起伏標準化。</p></article>
-         <article class="pipeline-card"><span>03</span><h4>生成影像</h4><p>人機協作決定畫風與分鏡，大量產出，再人工修整瑕疵。</p></article>
-         <article class="pipeline-card"><span>04</span><h4>依數據修改</h4><p>依完整觀看率、互動率與付費轉換率調整下一集內容。</p></article>
-        </div>
-        <p>第一步是拆解原作。團隊挑出要改編的IP，用AI工具找出高潮情節和情緒點，把整部故事切成一集一集的單元，最後由人類編劇定稿。</p>
-        <p>第二步是排節奏。主創團隊把這些單元套進開頭提到的「3秒、10秒、30秒」公式，讓每一集的情緒起伏都標準化。</p>
-        <p>第三步是人機協作生成影像。團隊先和AI一起決定畫風、設計角色、畫分鏡，再用文生圖、文生影片模型大量產出畫面，接著配音、剪輯，AI生成的瑕疵畫面由人工替換或修整。</p>
-        <p>第四步是上線後依照數據修改。作品發布後，完整觀看率、互動率、付費轉換率會即時回饋給創作者，作為調整下一集的依據。觀眾也能感覺到這個循環。高一的賴妹妹說，在抖音點進短劇專區後，一部播完就會自動跳下一部，「沒辦法不讓你走」。</p>
-        <p>這套流程降低了動畫製作的門檻，產業也因此分出不同角色。平台握有IP、流量和分潤規則。大型製作公司有資源和成熟流程，專拍市場已經驗證過的主流題材，穩定產出爆紅作品，拿走大部分收益。中小型工作室靠靈活和低成本競爭，但缺少IP和流量，收入只能看平台臉色。網路小說作者、二次元愛好者等個人創作者賺得最少，品質也參差不齊，卻最敢嘗試小眾內容，是少數能打破同質化的力量。</p>
-       </section>
+<h3>創作機會<br/>替IP試水溫，也替創新找出口</h3>
+</div>
+<div aria-label="IP 開發路徑示意" class="ip-ladder">
+<div class="ip-step"><div class="flow-card-head"><span>01</span><strong>原作／小說</strong></div><p>被擱置的文本先成為可測試的故事素材。</p></div>
 
-       <section class="report-module module-drawcard">
-        <div class="module-head">
-         <p class="module-eyebrow">產業衝擊</p>
-         <h3>抽卡勞動、套路循環與記不住的內容</h3>
-        </div>
-        <p>效率提高了，問題也跟著出現。首先是創作者的工作內容變了。AI生成結果隨機，想要一張符合劇情的好畫面，就像在卡牌遊戲裡抽稀有卡，業界因此把這項工作叫做「抽卡」：一次又一次輸入提示詞、大量生成圖片、逐格挑出能用的畫面。張藍姍形容，這種勞動比較接近生產線上的品管員，而不是藝術創作者。</p>
-        <div class="drawcard-lab">
-         <div class="drawcard-head">
-          <strong>抽卡勞動模擬</strong>
-          <button id="drawcard-btn" type="button">再抽一次</button>
-         </div>
-         <p class="drawcard-prompt">固定提示詞：一名穿著黑色西裝的總裁，坐在辦公室裡。</p>
-         <div class="drawcard-grid" id="drawcard-grid"></div>
-         <p class="drawcard-note" id="drawcard-note">每次生成都不太一樣，創作者得從中挑出能用的畫面。</p>
-        </div>
-        <p>不過A小姐認為，關鍵在於人投入了多少。她把用AI創作的人分成兩種：一種是把兩三句話丟給AI，生出來沒問題就算了；另一種是自己寫劇本、畫分鏡，像導演一樣描述每個畫面在幾分幾秒該怎麼呈現。她認為後者保留了「思考與糾結的過程」，價值也比較高。</p>
-        <p>其次是平台的影響力。平台不必規定創作者要拍什麼，只要透過流量補貼、演算法推薦和分潤規則，創作者自然會往最能衝數據的方向靠攏。觀眾很快就看出了套路。D先生以前追過好幾年網路小說，他發現一看完某部劇，同類型的就一直冒出來，例如被新主管開除的職場劇，或是穿越加上「系統」的故事，只是換了主角名字。賴妹妹也說，平台推給她的下一部，「劇情一模一樣，只是換了人、換了背景」。</p>
-        <p>套路之下，邏輯也常常被犧牲。D先生舉例，他常看到主角的車位被霸占，主角就把對方的車關在車庫裡的劇情。「看起來很爽，但這對嗎？」他反問，「你覺得他們會先請律師看看合不合理嗎？」</p>
-        <p>張藍姍的結論是，當整個產業比的是產量和速度，而不是作品的思想和文化影響力，中國AI短劇就會陷入「高產出、低留存」的困局。A小姐從成本的角度解釋：以前拍一部片要投入十萬元，寫不好的劇本根本不會被拍出來；現在成本降到幾百元，大量沒有營養的內容就跟著出現。受訪觀眾的經驗也印證了這一點。阿梅說她看了很多部，卻想不起幾部的名字，看的當下會笑，「做個事就忘了」。D先生想跟朋友分享一部劇，回頭卻怎麼也找不到，因為「這種劇太多了，不知道要用什麼關鍵字找」。</p>
-        <p>內容多到看不完，卻很少有作品能被記住，更難成為大家的話題。</p>
-       </section>
-      </article>
-     </div>
-    </section>
-    <div aria-hidden="true" class="episode-transition" data-target="8">
-     <div>
-      <span>08</span>
-      <h3>短劇封面與題材</h3>
-     </div>
-    </div>
-    <section class="episode production" data-ep="8" id="ep3">
-     <div class="wrap">
-      <div class="eyebrow">
+<div class="ip-step"><div class="flow-card-head"><span>02</span><strong>AI 短片上架</strong></div><p>以低成本製作短劇，上線觀察點閱與討論。</p></div>
+
+<div class="ip-step"><div class="flow-card-head"><span>03</span><strong>市場反應</strong></div><p>爆紅與否，決定題材是否值得再投資。</p></div>
+
+<div class="ip-step"><div class="flow-card-head"><span>04</span><strong>IP 增值</strong></div><p>原著能見度與後續商業價值同步提高。</p></div>
+</div>
+<p>在傳統影視產業，把一部小說拍成動畫或影集需要大筆資金和專業團隊，許多作品因此一直被擱在一旁。張藍姍認為，AI短劇可以當作IP開發的第一站：先用低成本做成短片上架，測試市場反應，一旦爆紅，原著的能見度和商業價值也會跟著提高。</p>
+<p>門檻降低，受惠的不只是IP持有者，也包含沒有資源、能力獨立製作影視作品的人。曾經強烈反對AI的A小姐有創作背景，但她看久了也開始反思：有些人劇本已經寫好，「可是沒有錢找人拍，也不會作曲、不會畫畫」，對他們來說，AI確實是把構想具體化的好工具。</p>
+<p>AI也能做出真人做不到的畫面。習慣在零碎時間滑AI劇的阿梅說，她覺得AI劇比真人短劇好看，因為電腦做的「可以超越正常人」，演得出真人演不出的劇情和動作。張藍姍也認為，成本低、上線快，讓創作者能測試大型製作商不敢碰的題材和敘事方式，就算失敗，代價也不大。</p>
+</section>
+<section class="report-module module-pipeline">
+<div class="module-head">
+
+<h3>企業端製作<br/>四道工序的流水線</h3>
+</div>
+<p>張藍姍的研究把中國AI短劇的製作歸納成四個步驟。</p>
+<div class="pipeline-grid">
+<article class="pipeline-card"><div class="flow-card-head"><span>01</span><h4>拆解原作</h4></div><p>挑出改編 IP，以 AI 找高潮情節與情緒點，再由人類編劇定稿。</p></article>
+<article class="pipeline-card"><div class="flow-card-head"><span>02</span><h4>排節奏</h4></div><p>套進「3秒、10秒、30秒」公式，讓每集起伏標準化。</p></article>
+<article class="pipeline-card"><div class="flow-card-head"><span>03</span><h4>生成影像</h4></div><p>人機協作決定畫風與分鏡，大量產出，再人工修整瑕疵。</p></article>
+<article class="pipeline-card"><div class="flow-card-head"><span>04</span><h4>依數據修改</h4></div><p>依完整觀看率、互動率與付費轉換率調整下一集內容。</p></article>
+</div>
+<p>第一步是拆解原作。團隊挑出要改編的IP，用AI工具找出高潮情節和情緒點，把整部故事切成一集一集的單元，最後由人類編劇定稿。</p>
+<p>第二步是排節奏。主創團隊把這些單元套進開頭提到的「3秒、10秒、30秒」公式，讓每一集的情緒起伏都標準化。</p>
+<p>第三步是人機協作生成影像。團隊先和AI一起決定畫風、設計角色、畫分鏡，再用文生圖、文生影片模型大量產出畫面，接著配音、剪輯，AI生成的瑕疵畫面由人工替換或修整。</p>
+<p>第四步是上線後依照數據修改。作品發布後，完整觀看率、互動率、付費轉換率會即時回饋給創作者，作為調整下一集的依據。觀眾也能感覺到這個循環。高一的賴妹妹說，在抖音點進短劇專區後，一部播完就會自動跳下一部，「沒辦法不讓你走」。</p>
+<p>這套流程降低了動畫製作的門檻，產業也因此分出不同角色。平台握有IP、流量和分潤規則。大型製作公司有資源和成熟流程，專拍市場已經驗證過的主流題材，穩定產出爆紅作品，拿走大部分收益。中小型工作室靠靈活和低成本競爭，但缺少IP和流量，收入只能看平台臉色。網路小說作者、二次元愛好者等個人創作者賺得最少，品質也參差不齊，卻最敢嘗試小眾內容，是少數能打破同質化的力量。</p>
+</section>
+<section class="report-module module-drawcard">
+<div class="module-head">
+
+<h3>產業衝擊<br/>抽卡勞動、套路循環與記不住的內容</h3>
+</div>
+<p>效率提高了，問題也跟著出現。首先是創作者的工作內容變了。AI生成結果隨機，想要一張符合劇情的好畫面，就像在卡牌遊戲裡抽稀有卡，業界因此把這項工作叫做「抽卡」：一次又一次輸入提示詞、大量生成圖片、逐格挑出能用的畫面。張藍姍形容，這種勞動比較接近生產線上的品管員，而不是藝術創作者。</p>
+<div class="drawcard-lab">
+<div class="drawcard-head">
+<strong>抽卡勞動模擬</strong>
+<button id="drawcard-btn" type="button">再抽一次</button>
+</div>
+<p class="drawcard-prompt">固定提示詞：一名穿著黑色西裝的總裁，坐在辦公室裡。</p>
+<div class="drawcard-grid" id="drawcard-grid"></div>
+<p class="drawcard-note" id="drawcard-note">每次生成都不太一樣，創作者得從中挑出能用的畫面。</p>
+</div>
+<p>不過A小姐認為，關鍵在於人投入了多少。她把用AI創作的人分成兩種：一種是把兩三句話丟給AI，生出來沒問題就算了；另一種是自己寫劇本、畫分鏡，像導演一樣描述每個畫面在幾分幾秒該怎麼呈現。她認為後者保留了「思考與糾結的過程」，價值也比較高。</p>
+<p>其次是平台的影響力。平台不必規定創作者要拍什麼，只要透過流量補貼、演算法推薦和分潤規則，創作者自然會往最能衝數據的方向靠攏。觀眾很快就看出了套路。D先生以前追過好幾年網路小說，他發現一看完某部劇，同類型的就一直冒出來，例如被新主管開除的職場劇，或是穿越加上「系統」的故事，只是換了主角名字。賴妹妹也說，平台推給她的下一部，「劇情一模一樣，只是換了人、換了背景」。</p>
+<p>套路之下，邏輯也常常被犧牲。D先生舉例，他常看到主角的車位被霸占，主角就把對方的車關在車庫裡的劇情。「看起來很爽，但這對嗎？」他反問，「你覺得他們會先請律師看看合不合理嗎？」</p>
+<p>張藍姍的結論是，當整個產業比的是產量和速度，而不是作品的思想和文化影響力，中國AI短劇就會陷入「高產出、低留存」的困局。A小姐從成本的角度解釋：以前拍一部片要投入十萬元，寫不好的劇本根本不會被拍出來；現在成本降到幾百元，大量沒有營養的內容就跟著出現。受訪觀眾的經驗也印證了這一點。阿梅說她看了很多部，卻想不起幾部的名字，看的當下會笑，「做個事就忘了」。D先生想跟朋友分享一部劇，回頭卻怎麼也找不到，因為「這種劇太多了，不知道要用什麼關鍵字找」。</p>
+<p>內容多到看不完，卻很少有作品能被記住，更難成為大家的話題。</p>
+</section>
+</article>
+</div>
+</section>
+<div aria-hidden="true" class="episode-transition" data-target="8">
+<div>
+<span>08</span>
+<h3>短劇封面與題材</h3>
+</div>
+</div>
+<section class="episode production" data-ep="8" id="ep3">
+<div class="wrap">
+<div class="eyebrow">
        EP 08 / THE MACHINE
       </div>
-      <h2>
+<h2>
        短劇是如何被製造的？
       </h2>
-      <p class="intro">
+<p class="intro">
        從封面、題材到生產流程。
       </p>
-     </div>
-     <div class="poster-stage" id="poster-stage">
-      <div class="poster-columns" id="poster-columns">
-      </div>
-      <div class="poster-overlay">
-       <span>
+</div>
+<div class="poster-stage" id="poster-stage">
+<div class="poster-columns" id="poster-columns">
+</div>
+<div class="poster-overlay">
+<span>
         THE FEED
        </span>
-       <h3>
+<h3>
         看不完的短劇
        </h3>
-       <small>
+<small>
         封面素材為提供的截圖裁切示意
        </small>
-      </div>
-     </div>
-     <div class="wrap">
-      <div class="section-label">
+</div>
+</div>
+<div class="wrap">
+<div class="section-label">
        01 / 題材分類
       </div>
-     </div>
-     <div class="wall-scroll" id="wall-scroll">
-      <div class="wall-sticky">
-       <div id="wordwall">
-       </div>
-       <div class="wall-ui">
-        <div class="eyebrow">
+</div>
+<div class="wall-scroll" id="wall-scroll">
+<div class="wall-sticky">
+<div id="wordwall">
+</div>
+<div class="wall-ui">
+<div class="eyebrow">
          GENRE / 滑動辨識題材
         </div>
-        <h3 id="genre-name">
+<h3 id="genre-name">
          短劇名稱文字牆
         </h3>
-        <div class="genre-tabs" id="genre-tabs">
-        </div>
-        <p class="note">
+<div class="genre-tabs" id="genre-tabs">
+</div>
+<p class="note">
          暫以示意名稱呈現，後續替換為實際片名。
         </p>
-       </div>
-      </div>
-     </div>
-     <div class="wrap">
-      <div class="section-label">
+</div>
+</div>
+</div>
+<div class="wrap">
+<div class="section-label">
        02 / 生產過程
       </div>
-      <div class="process" id="process">
-      </div>
-      <div class="section-label">
+<div class="process" id="process">
+</div>
+<div class="section-label">
        03 / 創作生態
       </div>
-      <div class="cards four" id="ecosystem">
-      </div>
-      <div class="section-label">
+<div class="cards four" id="ecosystem">
+</div>
+<div class="section-label">
        04 / 挑戰
       </div>
-      <div class="cards two" id="challenges">
-      </div>
-     </div>
-    </section>
-    <div aria-hidden="true" class="episode-transition" data-target="11">
-     <div>
-      <span>11</span>
-      <h3>下一集的代價</h3>
-     </div>
-    </div>
-    <section class="episode light" data-ep="11" id="ep4">
-     <div class="wrap">
-      <div class="eyebrow">
+<div class="cards two" id="challenges">
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="episode-transition" data-target="11">
+<div>
+<span>11</span>
+<h3>下一集的代價</h3>
+</div>
+</div>
+<section class="episode light" data-ep="11" id="ep4">
+<div class="wrap">
+<div class="eyebrow">
        EP 11 / THE PRICE
       </div>
-      <h2>
+<h2>
        下一集的代價
       </h2>
-      <p class="intro">
+<p class="intro">
        款項、仿冒平台與使用者風險。
       </p>
-      <div class="section-label">
+<div class="section-label">
        01 / 款項
       </div>
-      <div class="pay-layout">
-       <div class="pay-phone">
-        <span>
+<div class="pay-layout">
+<div class="pay-phone">
+<span>
          EP 11 / LOCKED
         </span>
-        <div class="lock">
+<div class="lock">
          ▣
         </div>
-        <h3>
+<h3>
          解鎖下一集
         </h3>
-        <div class="pay-price">
+<div class="pay-price">
          NT$ —
         </div>
-        <button id="pay-demo">
+<button id="pay-demo">
          查看付費流程示意
         </button>
-        <small>
+<small>
          互動示意，不會扣款
         </small>
-       </div>
-       <div class="stack" id="payments">
-       </div>
-      </div>
-      <div class="section-label">
+</div>
+<div class="stack" id="payments">
+</div>
+</div>
+<div class="section-label">
        02 / 仿冒紅果
       </div>
-      <div class="cards two" id="fraud">
-      </div>
-     </div>
-    </section>
-    <div aria-hidden="true" class="episode-transition" data-target="13">
-     <div>
-      <span>13</span>
-      <h3>結尾</h3>
-     </div>
-    </div>
-    <section class="episode light ending-section" data-ep="13" id="ep13">
-     <div class="wrap">
-      <div class="eyebrow">
+<div class="cards two" id="fraud">
+</div>
+</div>
+</section>
+
+<section class="episode light ending-section" data-ep="13" id="ep13">
+<div class="wrap">
+<div class="eyebrow">
        EP 13 / ENDING
       </div>
-      <h2>
+<h2>
        結尾
       </h2>
-      <div class="ending-copy">
-       <p>
+<div class="ending-copy">
+<p>
         這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
        </p>
-       <p>
+<p>
         這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
        </p>
-       <p>
+<p>
         這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
        </p>
-       <p>
+<p>
         這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
        </p>
-       <p>
+<p>
         這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。這是結尾內容。
        </p>
-      </div>
-     </div>
-    </section>
-    <div aria-hidden="true" class="ending-breath">
-    </div>
-    <div aria-hidden="true" class="episode-transition" data-target="14">
-     <div>
-      <span>14</span>
-      <h3>參考資料</h3>
-     </div>
-    </div>
-    <section class="episode light references-section" data-ep="14" id="ep14">
-     <div class="wrap">
-      <div class="eyebrow">
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="ending-breath">
+</div>
+
+<section class="episode light references-section" data-ep="14" id="ep14">
+<div class="wrap">
+<div class="eyebrow">
        EP 14 / REFERENCES
       </div>
-      <h2>
+<h2>
        參考資料
       </h2>
-      <div class="reference-list">
-       <article class="reference-item">
-        <h3>
+<div class="reference-list">
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-       <article class="reference-item">
-        <h3>
+</article>
+<article class="reference-item">
+<h3>
          當影像流水線走到極致——中國AI短劇是怎樣煉成的？
         </h3>
-        <a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
+<a href="https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad" rel="noopener noreferrer" target="_blank">
          https://www.bbc.com/zhongwen/articles/c0ey9jyw37po/trad
         </a>
-       </article>
-      </div>
-     </div>
-    </section>
-   </main>
-   <aside aria-label="章節集數" class="episode-rail">
-    <div class="rail-inner">
-     <div class="rail-tabs">
-      <button class="selected" id="rail-episodes">
+</article>
+</div>
+</div>
+</section>
+</main>
+<aside aria-label="章節集數" class="episode-rail">
+<div class="rail-inner">
+<div class="rail-tabs">
+<button class="selected" id="rail-episodes">
        影片
       </button>
-      <button id="rail-comments">
+<button id="rail-comments">
        評論
       </button>
-     </div>
-     <div class="rail-meta">
-      <span>
+</div>
+<div class="rail-meta">
+<span>
        選擇集數
       </span>
-      <span>
+<span>
        共 14 集
       </span>
-     </div>
-     <div id="rail-list">
-     </div>
-     <div hidden="" id="rail-comment-list">
-     </div>
-     <div class="rail-foot">
-      <span id="rail-current">
+</div>
+<div id="rail-list">
+</div>
+<div hidden="" id="rail-comment-list">
+</div>
+<div class="rail-foot">
+<span id="rail-current">
        EP 01 / 14
       </span>
-      <div class="cinema-track">
-       <i id="rail-fill">
-       </i>
-      </div>
-     </div>
-    </div>
-   </aside>
-  </div>
-  <footer class="credits">
-   <p>
+<div class="cinema-track">
+<i id="rail-fill">
+</i>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<footer class="credits">
+<p>
     製作團隊｜董博安、邱彥銘、張子儀
    </p>
-  </footer>
-  <dialog id="pay-dialog">
-   <h3>
+</footer>
+<dialog id="pay-dialog">
+<h3>
     付費流程示意
    </h3>
-   <p>
+<p>
     每週扣款 → 先低後高 → 客服問題與停卡
    </p>
-   <p class="note">
+<p class="note">
     此為待研究的議題，不代表所有短劇平台的收費方式。
    </p>
-   <form method="dialog">
-    <button class="play">
+<form method="dialog">
+<button class="play">
      關閉
     </button>
-   </form>
-  </dialog>
-  <div class="player">
-   <a aria-label="上一集" href="#opening" id="prev">
+</form>
+</dialog>
+<div class="player">
+<a aria-label="上一集" href="#opening" id="prev">
     ◀
    </a>
-   <span id="player-label">
+<span id="player-label">
     EP 00　序幕
    </span>
-   <div class="player-track">
-    <i id="player-progress">
-    </i>
-   </div>
-   <a aria-label="下一集" href="#ep1" id="next-ep">
+<div class="player-track">
+<i id="player-progress">
+</i>
+</div>
+<a aria-label="下一集" href="#ep1" id="next-ep">
     ▶
    </a>
-   <button aria-pressed="false" id="motion">
+<button aria-pressed="false" id="motion">
     暫停動態
    </button>
-  </div>
- </body>
+</div>
+</body>
 </html>
