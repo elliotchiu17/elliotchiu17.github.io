@@ -218,3 +218,27 @@ body.rail-visible>.episode-rail{opacity:1;transform:none;visibility:visible;poin
 @media(max-width:1000px){.production-copy .ip-ladder,.production-copy .pipeline-grid{width:min(100%,880px)}}
 @media(max-width:850px){.cinema-opening{height:270svh}body>.episode-rail{display:none}#ep14{padding-right:0}.rescue-scene{display:block}.rescue-backdrop{height:clamp(200px,48vw,360px);z-index:2}.rescue-image{background-position:left center}.rescue-shade{display:none}.rescue-flow{display:block;padding:30px 5% 90px;min-height:0}.rescue-flow .rescue-copy{width:100%;margin:auto}.interview-cinema-bridge{height:28svh}.rescue-dark-entry,.rescue-dark-exit{height:35svh}}
 @media(prefers-reduced-motion:reduce){body>.episode-rail{transition:none}.rescue-image{opacity:1}}
+
+/* v10: compact cinematic transitions, preserve the established flow-card layouts. */
+.report-shell .interview-section{padding-bottom:30px}
+.interview-cinema-bridge{height:clamp(24px,7vh,75px)}
+#ep-visual{padding-bottom:0;background:#e9e5de}
+#ep-visual .rescue-lead{width:100%;max-width:none;padding:75px max(6%,calc((100% - 860px)/2)) 24px;box-sizing:border-box;background:linear-gradient(to bottom,#e9e5de 0%,#e9e5de 88%,#d0ceca 94%,#090d12 100%)}
+#ep-visual .rescue-lead .editorial-copy{margin:auto;max-width:860px}
+#ep-visual .rescue-lead p:last-child{margin-bottom:34px}
+.rescue-flow{padding-top:clamp(24px,5vh,55px);padding-bottom:32px;min-height:calc(100svh - 108px)}
+.rescue-flow .rescue-copy h2{font-family:var(--serif);font-size:clamp(1.65rem,2.5vw,2.5rem);line-height:1.45;color:#f0ece4;margin:0 0 28px}
+#ep-visual .rescue-follow{width:100%;max-width:none;background:#090d12;color:#f0ece4;padding:55px max(6%,calc((100% - 860px)/2)) 70px;box-sizing:border-box}
+#ep-visual .rescue-follow h2,#ep-visual .rescue-follow p{color:#f0ece4}
+.market-report .editorial-wrap{padding-top:70px;padding-bottom:60px}
+.v10-pay-layout{width:min(1080px,100%);margin:40px auto 55px;align-items:start;grid-template-columns:minmax(230px,1fr) minmax(0,1.8fr)}
+.pay-episodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px 0 20px}
+.pay-phone .pay-episode{position:relative;display:grid;place-items:center;background:#393a3f;color:#ded8ce;min-height:52px;border-radius:7px;font-size:20px;font-weight:700;letter-spacing:0}
+.pay-phone .pay-episode.available{background:#ddd6c9;color:#242321}
+.pay-episode sup{position:absolute;top:2px;right:3px;font:700 9px/1.2 sans-serif;color:#ddd6c9}
+.payment-report .item{padding:24px;background:#f7f4ee;color:#292421;border:1px solid #29242115;border-radius:14px}
+.payment-report .item h3{font-family:var(--serif);font-size:clamp(1.3rem,1.7vw,1.6rem);margin:0 0 12px;color:#292421}
+.payment-report .item p{font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.9;margin:0;color:#292421;text-align:left}
+.fraud-report{scroll-margin-top:80px}
+.bill-table{width:100%;border-collapse:collapse;margin:22px 0;text-align:left;font-variant-numeric:tabular-nums}.bill-table th,.bill-table td{padding:12px 8px;border-bottom:1px solid #8885}.bill-table th:last-child,.bill-table td:last-child{text-align:right}
+@media(max-width:850px){.interview-cinema-bridge{height:35px}.rescue-flow{padding:22px 5% 24px;min-height:0}#ep-visual .rescue-lead,#ep-visual .rescue-follow{padding-left:5%;padding-right:5%}.v10-pay-layout{grid-template-columns:1fr}.v10-pay-layout .pay-phone{margin:auto;width:min(100%,340px)}}
