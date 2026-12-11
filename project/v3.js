@@ -7,7 +7,14 @@ const paths=Array.from({length:100},(_,i)=>`cover/${String(i+1).padStart(3,'0')}
 const frame=$('.cinema-frame'),zoom=$('#cover-zoom'),video=$('#feature-video'),play=$('#video-play'),status=$('#video-status');let picked=null,origin=null,openingDismissed=false;
 function pick(){const f=frame.getBoundingClientRect();const visible=all('#opening-covers img').filter(im=>{const r=im.getBoundingClientRect();return r.top>=f.top+8&&r.bottom<=f.bottom-8&&r.left>=f.left&&r.right<=f.right&&r.width>0});picked=visible[Math.floor(Math.random()*visible.length)]||all('#opening-covers img')[0];const r=picked.getBoundingClientRect();origin={x:r.left-f.left,y:r.top-f.top,w:r.width,h:r.height};}
 // 將影片上傳為 project/video/intro.mp4，或修改下方路徑。只在點擊時載入。
-const VIDEO_SRC='video/intro.mp4';play.onclick=async()=>{openingDismissed=true;schedule();status.textContent='';video.hidden=false;play.hidden=true;if(!video.getAttribute('src'))video.src=VIDEO_SRC;try{await video.play()}catch(e){video.hidden=true;play.hidden=false;status.textContent='影片尚未上傳或目前無法播放。'}};video.addEventListener('error',()=>{video.hidden=true;play.hidden=false;status.textContent='影片尚未上傳或目前無法播放。'});video.addEventListener('ended',()=>{status.textContent='播放完畢，向下滑動閱讀報導。'});
+// 影片路徑：project/video/intro.mp4。保留手動播放及原生控制列。
+const VIDEO_SRC=video.dataset.src||'video/intro.mp4';
+function videoError(){
+ const code=video.error?.code;const msg=code===3?'影片解碼失敗，請確認為 H.264 / AAC MP4。':code===4?'找不到影片或格式不支援，請確認檔名、部署及編碼。':code===2?'影片下載失敗，請確認網路或部署。':'影片未能播放，請重試。';
+ video.hidden=true;play.hidden=false;status.replaceChildren(document.createTextNode(msg+' '));const link=document.createElement('a');link.href=VIDEO_SRC;link.target='_blank';link.rel='noopener';link.textContent='直接開啟影片檔';status.append(link);
+}
+play.onclick=()=>{openingDismissed=true;schedule();status.textContent='';video.hidden=false;play.hidden=true;video.src=new URL(VIDEO_SRC,document.baseURI).href;video.load();video.play().catch(e=>{if(e.name!=='AbortError')videoError()});};
+video.addEventListener('error',videoError);video.addEventListener('playing',()=>{status.textContent=''});video.addEventListener('ended',()=>{status.textContent='播放完畢，向下滑動閱讀報導。'});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.22});all('.chat-message').forEach(e=>observer.observe(e));
 let active=-1,queued=false;const header=$('.top');function update(){queued=false;const hide=scrollY<24&&!header.matches(':focus-within');header.classList.toggle('intro-hidden',hide);header.inert=hide;document.body.classList.toggle('at-opening-top',hide);if(hide){menu.hidden=true;$('#menu').setAttribute('aria-expanded','false')} const h=innerHeight,r=$('#cinema-opening').getBoundingClientRect(),f=clamp(-r.top/Math.max(1,r.height-h+50));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('paused');
@@ -60,8 +67,16 @@ $('#current').textContent=pad(i+1);$('#player-label').textContent=`EP ${pad(i+1)
  }
 })();
 
-// v8: optional transparent portrait files; no broken-image icons before upload.
-document.querySelectorAll('.interview-portrait img').forEach(img=>{const id=img.closest('[data-person]').dataset.person;const paths=[`assets/portraits/受訪者${id}.png`,`assets/portraits/受訪者照片${id}.png`,`assets/portraits/${id}.png`];let i=0;const ready=()=>{if(img.naturalWidth){img.hidden=false;img.parentElement.classList.add('has-portrait')}};const retry=()=>{if(++i<paths.length)img.src=paths[i];else{img.hidden=true;img.parentElement.classList.remove('has-portrait')}};img.addEventListener('load',ready);img.addEventListener('error',retry);if(img.complete){if(img.naturalWidth)ready();else retry()}});
+// v10.5：先綁定事件再指定 src，避免 hidden + lazy 造成載入停滯。
+document.querySelectorAll('.interview-portrait img').forEach(img=>{
+ const id=img.closest('[data-person]').dataset.person;
+ const paths=[img.dataset.src,`assets/portraits/受訪者照片${id}.png`,`assets/portraits/${id}.png`];
+ let i=0;const parent=img.parentElement;
+ img.loading='eager';
+ img.onload=()=>{if(img.naturalWidth>0){img.hidden=false;parent.classList.add('has-portrait')}};
+ img.onerror=()=>{if(++i<paths.length)img.src=new URL(paths[i],document.baseURI).href;else{img.hidden=true;parent.classList.remove('has-portrait')}};
+ img.src=new URL(paths[0],document.baseURI).href;
+});
 
 // v9: the night scene gradually emerges from darkness as the reader enters.
 (()=>{const scene=document.querySelector('#rescue-scene');if(!scene)return;let busy=false;function update(){busy=false;const r=scene.getBoundingClientRect(),h=innerHeight;const p=Math.max(0,Math.min(1,(h-r.top)/(h*.82)));scene.style.setProperty('--rescue-reveal',p); }function schedule(){if(!busy){busy=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update()})();
