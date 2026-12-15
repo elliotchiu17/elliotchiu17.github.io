@@ -399,3 +399,25 @@ body.in-comments .player{visibility:hidden;pointer-events:none}body.in-comments 
 .time-card-close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:#f0ece4;font-size:28px;cursor:pointer;padding:4px 10px}
 @media(max-width:850px){#ceo-storyboard .ceo-layer{background-size:contain;background-position:center!important;transform:none!important}.time-object-card{padding:24px}}
 @media(prefers-reduced-motion:reduce){#ceo-storyboard .time-hotspot{animation:none}}
+
+/* v12.3 — 四大主題、全幅開場、時間熱點與名詞補充 */
+.v11-opening .title-banner{height:100vh;height:100svh;min-height:100vh;min-height:100svh;box-sizing:border-box;padding:24px 6vw;display:grid;place-items:center}
+.chapter-title{height:100vh;height:100svh;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:76px 7vw 28px;background:#191a1d;color:#f0ece4}
+.chapter-title h2{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,4.8vw,4.6rem);line-height:1.4;margin:0;max-width:1150px}
+body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
+#ceo-storyboard .time-hotspot{border:0;box-shadow:none;background:none;animation:none;isolation:isolate;overflow:visible}
+#ceo-storyboard .time-hotspot::before{content:'';position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(ellipse,#ffe6a9b8 0%,#ffda8c75 32%,#ffce6940 53%,transparent 74%);animation:time-beacon 2.8s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes time-beacon{0%,100%{opacity:.72;transform:translate(0,0) scale(.91)}45%{opacity:1;transform:translate(2px,-2px) scale(1.13)}65%{opacity:.94;transform:translate(-2px,1px) scale(1.06)}}
+#ceo-storyboard .time-hotspot:hover{outline:none;box-shadow:none}#ceo-storyboard .time-hotspot:hover::before{opacity:1;animation:none;transform:scale(1.18)}
+#ceo-storyboard .time-hotspot:focus-visible{outline:2px dashed #fff0c9;outline-offset:4px}
+#ceo-storyboard .ceo-panel .time-hint{font-size:clamp(13px,1vw,16px);letter-spacing:.035em;color:#d6c5a7;opacity:.9;margin-top:20px;line-height:1.6}
+#time-card-copy{white-space:pre-line}.time-object-card{width:min(610px,calc(100vw - 40px))}
+#six-topic-3 .term-popovers{display:grid!important;gap:0;margin:0;}
+#six-topic-3 .term-popover{display:grid!important;grid-template-rows:0fr;opacity:0;overflow:hidden;transition:grid-template-rows .32s ease,opacity .25s ease,margin .32s ease;margin:0;padding:0;border:0;background:none;box-shadow:none;pointer-events:none}
+#six-topic-3 .term-popover.open{grid-template-rows:1fr;opacity:1;margin:12px 0 20px;pointer-events:auto}
+#six-topic-3 .term-inner{min-height:0;overflow:hidden}
+#six-topic-3 .term-content{background:#faf6eb;border:1px solid #dbcda7;border-radius:14px;padding:18px 20px;color:#352c24}
+#six-topic-3 .term-content p,#six-topic-3 .term-content h3{color:#352c24!important;text-shadow:none!important}
+.attention-game iframe{margin:0;height:clamp(560px,85svh,900px);width:100%;display:block;border:0;border-radius:12px}
+@media(max-width:650px){.attention-game iframe{height:850px}.chapter-title h2{font-size:clamp(1.9rem,7vw,3rem)}}
+@media(prefers-reduced-motion:reduce){#ceo-storyboard .time-hotspot::before{animation:none}#six-topic-3 .term-popover{transition:none}}
