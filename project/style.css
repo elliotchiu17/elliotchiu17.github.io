@@ -515,3 +515,53 @@ body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
   .fraud-sms-body p{font-size:1rem;-webkit-line-clamp:4}
   .pay-inline-note{font-size:.88rem}
 }
+
+/* v12.8 — aligned reading columns, full-bleed game, dismissible notices, color-coded navigation */
+#ep14{padding-inline:0!important}
+.report-shell #ep13 .wrap,.report-shell #ep14 .references-wrap{
+  width:min(860px,88%)!important;max-width:860px!important;margin-inline:auto!important;
+  padding-inline:0!important;transform:none!important
+}
+.report-shell #ep14 .references-wrap>h2,.report-shell #ep14 .reference-list{width:100%;max-width:none;margin-inline:0!important}
+#attention-game{width:100vw;max-width:none;margin:26px calc(50% - 50vw) 30px}
+#attention-game #attention-frame{display:block!important;width:100%;max-width:none;height:calc(100svh - 58px)!important;min-height:560px;aspect-ratio:auto;border:0;border-radius:0;margin:0}
+@media(max-width:700px){
+  #attention-game #attention-frame{height:var(--mobile-game-height,760px)!important;min-height:560px}
+}
+/* Preserve existing episode links; seven color families distinguish article groups. */
+#episodes{width:min(360px,94vw);padding:10px;max-height:calc(100svh - 85px)}
+#episodes .rail-entry{--group:#a8a39b;--group-bg:#353435;min-height:44px;margin:3px 0;padding:6px 9px;gap:12px;border:1px solid transparent;background:var(--group-bg);color:#f1ede6}
+#episodes .rail-entry[data-group="0"]{--group:#d2c6ab;--group-bg:#39372f}
+#episodes .rail-entry[data-group="1"]{--group:#b8c9b2;--group-bg:#303b35}
+#episodes .rail-entry[data-group="2"]{--group:#a5c7c9;--group-bg:#2c3a40}
+#episodes .rail-entry[data-group="3"]{--group:#c1b3db;--group-bg:#393444}
+#episodes .rail-entry[data-group="4"]{--group:#e0aa97;--group-bg:#47342f}
+#episodes .rail-entry[data-group="5"]{--group:#d4bc83;--group-bg:#423b2d}
+#episodes .rail-entry[data-group="6"]{--group:#b9c1cc;--group-bg:#343941}
+#episodes .rail-entry[data-group="1"]:nth-child(2),#episodes .rail-entry:nth-child(4),#episodes .rail-entry:nth-child(6),#episodes .rail-entry:nth-child(7),#episodes .rail-entry:nth-child(11),#episodes .rail-entry:nth-child(12){margin-top:8px}
+#episodes .rail-entry b{background:var(--group);color:#232323;width:34px;height:34px;font-size:17px;border-radius:5px;flex:none}
+#episodes .rail-entry span{font-size:15px;line-height:1.4}
+#episodes .rail-entry:hover,#episodes .rail-entry.active{border-color:var(--group)}
+#episodes .rail-entry.active{background:var(--group);color:#202020;font-weight:700;box-shadow:inset 0 0 0 1px #19191955}
+#episodes .rail-entry.active b{background:#242629;color:var(--group)}
+/* The SMS notifications are browser-page overlays, not real device notifications. */
+#fraud-notifications{position:fixed;inset:clamp(66px,8vh,84px) auto auto 50%;width:min(780px,92vw);transform:translateX(-50%);z-index:30;gap:9px;pointer-events:none;visibility:hidden}
+#fraud-notifications.is-visible{visibility:visible}
+#fraud-notifications .fraud-sms{position:relative;pointer-events:none;touch-action:pan-y;user-select:none;cursor:grab;padding:13px 46px 13px 18px;border-radius:17px;box-shadow:0 12px 36px #0004;transition:transform .28s ease,opacity .28s ease;transform:translateY(-140%);opacity:0}
+#fraud-notifications.is-visible .fraud-sms:not(.dismissed){pointer-events:auto;transform:translate(var(--drag-x,0px),0);opacity:1}
+#fraud-notifications.is-visible .fraud-sms-b:not(.dismissed){transition-delay:.10s}
+#fraud-notifications .fraud-sms.dragging{transition:none!important;cursor:grabbing}
+#fraud-notifications .fraud-sms.dismissed{transform:translateX(-115%);opacity:0;pointer-events:none;transition-delay:0s}
+#fraud-notifications .fraud-sms[hidden]{display:none!important}
+#fraud-notifications .fraud-sms-top{font-size:.82rem;margin-bottom:4px}
+#fraud-notifications .fraud-sms-body strong{font-size:clamp(1rem,1.6vw,1.3rem);margin-bottom:4px}
+#fraud-notifications .fraud-sms-body p{font-size:clamp(.9rem,1.2vw,1.02rem);font-weight:600;margin:0;line-height:1.5;-webkit-line-clamp:unset;display:block}
+.fraud-dismiss{position:absolute;right:10px;top:9px;width:30px;height:30px;border:0;border-radius:50%;background:#dedbd5;color:#45413c;font-size:21px;line-height:1}
+.fraud-swipe-hint{margin:0;text-align:center;color:#fff;background:#222d;padding:5px 13px;justify-self:center;border-radius:20px;font-size:.82rem;opacity:0}
+#fraud-notifications.is-visible .fraud-swipe-hint{opacity:1}
+.pay-shell-copy #pay-demo{color:#242321;background:#ddd6c9;padding:12px 18px;border-radius:7px;font-weight:800}
+.pay-shell-copy>span{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2vw,27px);color:#f0ece4}
+@media(max-width:700px){#fraud-notifications{top:64px;width:94vw;gap:6px}#fraud-notifications .fraud-sms{padding:10px 38px 10px 12px}#fraud-notifications .fraud-sms-body p{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){#fraud-notifications .fraud-sms{transition:none!important}}
+
+@media(max-height:660px) and (min-width:701px){#fraud-notifications .fraud-sms{padding-block:8px}#fraud-notifications .fraud-sms-body p{font-size:.86rem}#fraud-notifications .fraud-sms-body strong{font-size:1rem}}

@@ -6,8 +6,8 @@
   <title>
    AI短劇如何影響當今社會？
   </title>
-  <link href="style.css?v=12.7" rel="stylesheet"/>
-  <script defer="" src="app.js?v=12.7">
+  <link href="style.css?v=12.8" rel="stylesheet"/>
+  <script defer="" src="app.js?v=12.8">
   </script>
  </head>
  <body>
@@ -16,14 +16,14 @@
     AI短劇如何影響當今社會？
    </a>
    <button aria-controls="episodes" aria-expanded="false" id="menu">
-    集數
+    段落
     <span id="current">
      00
     </span>
     / 12 ☰
    </button>
   </header>
-  <nav aria-label="集數選單" hidden="" id="episodes">
+  <nav aria-label="段落選單" hidden="" id="episodes">
   </nav>
   <div class="episode v11-opening" data-ep="1" id="cinema-opening">
    <div class="title-banner">
@@ -1234,50 +1234,7 @@
       </article>
       <div class="pay-layout v10-pay-layout">
        <div class="pay-phone">
-        <div aria-hidden="true" class="fraud-notifications" id="fraud-notifications">
-         <article class="fraud-sms fraud-sms-a">
-          <div class="fraud-sms-top">
-           <span>
-            訊息
-           </span>
-           <span>
-            現在
-           </span>
-          </div>
-          <div class="fraud-sms-body">
-           <strong>
-            +886 912-345-678
-           </strong>
-           <p>
-            親愛的客戶您好:謝謝您使用郵政VISA金融卡於12/18 11:30 消費新臺幣99元，如有疑義,請撥打卡片背面...
-           </p>
-          </div>
-          <div class="fraud-sms-foot">
-           滑動來打開
-          </div>
-         </article>
-         <article class="fraud-sms fraud-sms-b">
-          <div class="fraud-sms-top">
-           <span>
-            訊息
-           </span>
-           <span>
-            現在
-           </span>
-          </div>
-          <div class="fraud-sms-body">
-           <strong>
-            +886 912-345-678
-           </strong>
-           <p>
-            親愛的客戶您好:謝謝您使用郵政VISA金融卡於12/18 11:30 消費新臺幣1300元，如有疑義,請撥打卡片背面...
-           </p>
-          </div>
-          <div class="fraud-sms-foot">
-           滑動來打開
-          </div>
-         </article>
-        </div>
+
         <div class="pay-shell-copy">
          <span>
           訂閱看完整劇集
@@ -1312,8 +1269,9 @@
           NT$ 99
          </div>
          <p class="pay-inline-note">
-          觀眾滑到這裡時，畫面上方會跳出兩則扣款通知，模擬「低價試看 → 高額續扣」的風險。
+          將通知左滑以移除
          </p>
+         <button id="pay-demo" type="button">查看未來扣款帳單</button>
          <small>
           互動示意，不會扣款
          </small>
@@ -1599,5 +1557,47 @@
     </section>
    </main>
   </div>
+        <div aria-hidden="true" inert="" class="fraud-notifications" id="fraud-notifications">
+         <article class="fraud-sms fraud-sms-a">
+          <button class="fraud-dismiss" type="button" aria-label="移除第一則通知">×</button>
+          <div class="fraud-sms-top">
+           <span>
+            訊息
+           </span>
+           <span>
+            現在
+           </span>
+          </div>
+          <div class="fraud-sms-body">
+           <strong>
+            +886 912-345-678
+           </strong>
+           <p>
+            親愛的客戶您好:謝謝您使用郵政VISA金融卡於12/18 11:30 消費新臺幣99元，如有疑義,請撥打卡片背面...
+           </p>
+          </div>
+         </article>
+         <article class="fraud-sms fraud-sms-b">
+          <button class="fraud-dismiss" type="button" aria-label="移除第二則通知">×</button>
+          <div class="fraud-sms-top">
+           <span>
+            訊息
+           </span>
+           <span>
+            現在
+           </span>
+          </div>
+          <div class="fraud-sms-body">
+           <strong>
+            +886 912-345-678
+           </strong>
+           <p>
+            親愛的客戶您好:謝謝您使用郵政VISA金融卡於12/18 11:30 消費新臺幣1300元，如有疑義,請撥打卡片背面...
+           </p>
+          </div>
+         </article>
+         <p class="fraud-swipe-hint">將通知左滑以移除</p>
+        </div>
+  <dialog id="pay-dialog"><h3>未來扣款帳單</h3><p class="note">假設首週 NT$ 99，第二週起每週 NT$ 1,300，未取消續訂的情境示意。非任何平台實際報價，不會扣款。</p><table class="bill-table"><thead><tr><th>扣款時間</th><th>金額</th></tr></thead><tbody><tr><td>第 1 週</td><td>NT$ 99</td></tr><tr><td>第 2 週</td><td>NT$ 1,300</td></tr><tr><td>第 3 週</td><td>NT$ 1,300</td></tr><tr><td>第 4 週</td><td>NT$ 1,300</td></tr></tbody><tfoot><tr><th>四週合計</th><th>NT$ 3,999</th></tr></tfoot></table><form method="dialog"><button class="play">關閉</button></form></dialog>
  </body>
 </html>
