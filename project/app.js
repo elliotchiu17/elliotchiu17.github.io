@@ -30,18 +30,18 @@ let active=-1,queued=false;function update(){queued=false;const h=innerHeight,hi
    ['001','角色一致','五官與服裝都穩定','可用畫面'],['002','構圖成功','鏡位與提示詞相符','可用畫面'],['003','情緒到位','人物表情符合需求','可用畫面'],
    ['004','人物不一致','相貌與設定不同','需重做'],['005','人物不一致','角色五官與設定不同','需重做'],['006','人物不一致','角色外觀不一致','需重做'],
    ['007','手部瑕疵','手部形態不自然','需修整'],['008','肢體瑕疵','肢體形態不自然','需修整'],
-   ['009','服裝不符','西裝設定不符','需重做'],['010','服裝不符','衣著與提示詞不同','需重做'],
-   ['011','場景不符','辦公室設定不符','需重做'],['012','構圖不符','鏡位與需求不同','需修整']
+   ['009','服裝不符','古裝與現代街景不搭','需重做'],
+   ['011','場景不符','說好是辦公室，卻在古建築庭院','需重做'],['012','構圖不符','鏡位與需求不同','需修整']
   ];
   function shuffle(){
    const fixed=[...grid.querySelectorAll(".compare-card")];grid.replaceChildren();const arr=[...pool];for(let i=arr.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[arr[i],arr[k]]=[arr[k],arr[i]];}
    arr.slice(0,2).forEach(([id,title,desc,quality],idx)=>{
     const card=document.createElement('article');card.className='drawcard-card';
     card.innerHTML=`<div class="drawcard-thumb"><span>圖片 ${id} 預留</span></div><div class="drawcard-meta"><strong>${title}</strong><p>${desc}</p><span class="drawcard-quality">${quality}</span></div>`;
-    const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=title;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/drawcard/${id}.png`;thumb.prepend(img);grid.append(card);
+    const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=title;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/drawcard/${id}.jpg`;thumb.prepend(img);grid.append(card);
    });
    if(fixed.length){grid.append(...fixed);return;}
-   for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/drawcard/compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.png`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');grid.append(card);}
+   for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/drawcard/compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');grid.append(card);}
 
   }
   btn.addEventListener('click',shuffle); shuffle();
@@ -168,15 +168,19 @@ document.querySelectorAll('.interview-portrait img').forEach(img=>{
  window.addEventListener('resize',layout);layout();
 })();
 
-// v12.5：三個手機共用一組影片，第一台為同步時鐘及唯一聲音來源。
-(()=>{const root=document.querySelector('.sync-feed');if(!root)return;const vs=[...root.querySelectorAll('video')],master=vs[0],play=root.querySelector('#sync-play'),sound=root.querySelector('#sync-sound'),status=root.querySelector('#sync-status');let order=[1,2,3,4].sort(()=>Math.random()-.5),idx=0,bad=new Set(),active=false,wanted=true,loaded=false,token=0;
+// v13.0：三支手機各播自己的影片（Facebook、YouTube、Instagram），第一台為同步時鐘及唯一聲音來源。
+(()=>{const root=document.querySelector('.sync-feed');if(!root)return;const vs=[...root.querySelectorAll('video')],master=vs[0],play=root.querySelector('#sync-play'),sound=root.querySelector('#sync-sound'),status=root.querySelector('#sync-status');
+const SRC=['assets/feeds/facebook-reels.mp4','assets/feeds/youtube.mp4','assets/feeds/instagram-reels.mp4'];let active=false,wanted=true,loaded=false;
 const pause=()=>vs.forEach(v=>v.pause());
-function start(){if(!active||!wanted||document.hidden||!vs.every(v=>v.readyState>=2))return;Promise.allSettled(vs.map(v=>v.play())).then(()=>{play.textContent=master.paused?'播放短片':'暫停短片'});}
-function load(dir=1){const t=++token;pause();let attempts=0;while(bad.has(order[idx])&&attempts<order.length){idx=(idx+dir+order.length)%order.length;attempts++;}if(attempts===order.length){status.textContent='短片素材待上傳';return;}const src=`assets/feeds/shared/${String(order[idx]).padStart(2,'0')}.mp4`;status.textContent='';vs.forEach((v,i)=>{v.parentElement.querySelector('.sync-placeholder').hidden=false;v.onloadeddata=()=>{if(t!==token)return;v.parentElement.querySelector('.sync-placeholder').hidden=true;if(vs.every(x=>x.readyState>=2))start();};v.onerror=()=>{if(t!==token)return;bad.add(order[idx]);idx=(idx+dir+order.length)%order.length;load(dir);};v.src=src;v.load();});}
-function change(dir){wanted=true;idx=(idx+dir+order.length)%order.length;load(dir);}
-play.onclick=()=>{wanted=master.paused;if(wanted){if(bad.size===order.length){bad.clear();load();}else start();}else pause();play.textContent=wanted?'暫停短片':'播放短片';};sound.onclick=()=>{master.muted=!master.muted;sound.textContent=master.muted?'開啟聲音':'關閉聲音';};
-master.addEventListener('timeupdate',()=>{if(master.paused)return;vs.slice(1).forEach(v=>{if(v.readyState>=2&&Math.abs(v.currentTime-master.currentTime)>.18)v.currentTime=master.currentTime;});});master.addEventListener('waiting',()=>vs.slice(1).forEach(v=>v.pause()));master.addEventListener('playing',()=>vs.slice(1).forEach(v=>{if(active&&wanted){v.currentTime=master.currentTime;v.play().catch(()=>{});}}));
-root.querySelectorAll('.sync-phone').forEach(p=>{let y=null,last=0;p.addEventListener('pointerdown',e=>{y=e.clientY;p.setPointerCapture(e.pointerId);});p.addEventListener('pointercancel',()=>y=null);p.addEventListener('pointerup',e=>{if(y===null)return;const d=e.clientY-y;y=null;if(Math.abs(d)>30)change(d<0?1:-1);});p.addEventListener('wheel',e=>{e.preventDefault();if(Date.now()-last<450||Math.abs(e.deltaY)<10)return;last=Date.now();change(e.deltaY>0?1:-1);},{passive:false});p.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();change(e.key==='ArrowUp'?1:-1);}});});
+const label=()=>{play.textContent=(wanted&&!master.paused)?'暫停短片':'播放短片'};
+function start(){if(!active||!wanted||document.hidden||!vs.every(v=>v.readyState>=2))return;Promise.allSettled(vs.map(v=>v.play())).then(label);}
+function load(){status.textContent='';vs.forEach((v,i)=>{const ph=v.parentElement.querySelector('.sync-placeholder'),ui=v.parentElement.querySelector('.sync-ui');v.onloadeddata=()=>{if(ph)ph.hidden=true;if(ui)ui.hidden=true;if(vs.every(x=>x.readyState>=2))start();};v.onerror=()=>{status.textContent='短片載入失敗，請重新整理頁面。';};v.src=SRC[i];v.load();});}
+play.onclick=()=>{wanted=master.paused;if(wanted)start();else pause();label();};
+sound.onclick=()=>{master.muted=!master.muted;sound.textContent=master.muted?'開啟聲音':'關閉聲音';};
+master.addEventListener('timeupdate',()=>{if(master.paused)return;vs.slice(1).forEach(v=>{if(v.readyState>=2&&Math.abs(v.currentTime-master.currentTime)>.18)v.currentTime=master.currentTime;});});
+master.addEventListener('waiting',()=>vs.slice(1).forEach(v=>v.pause()));
+master.addEventListener('playing',()=>vs.slice(1).forEach(v=>{if(active&&wanted){v.currentTime=master.currentTime;v.play().catch(()=>{});}}));
+root.querySelectorAll('.sync-phone').forEach(p=>{p.addEventListener('click',()=>play.click());p.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();play.click();}});});
 root.querySelectorAll('.sync-overlay').forEach(img=>{img.onload=()=>{img.hidden=false;img.previousElementSibling.hidden=true;};img.src=img.dataset.src;});
 new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loaded=true;load();}else if(active)start();else pause();},{threshold:.2}).observe(root.querySelector('.sync-devices'));document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else start();});})();
 // 訪談引言進場：標題及人物身分維持不動。
@@ -187,3 +191,301 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
 // v12.7：榜單互動與詐騙通知動態
 (()=>{const root=document.querySelector('.rankviz-shell');if(!root)return;const legends=[...root.querySelectorAll('.rankviz-legend,[data-cat].rankviz-metric,[data-cat].rankviz-bubble')].filter(Boolean);const panels=[...root.querySelectorAll('.rankviz-panel')];const CAT_NAME={short:'短劇', 'ai-short':'AI 短劇／互動小說', 'ai-chat':'AI 角色聊天', other:'其他娛樂 App'};function activate(cat='all'){root.dataset.activeCat=cat;root.querySelectorAll('.rankviz-legend').forEach(btn=>btn.classList.toggle('is-active',btn.dataset.cat===cat||(cat==='all'&&btn.dataset.cat==='all')));}legends.forEach(el=>{const cat=el.dataset.cat||'all';el.addEventListener('pointerenter',()=>activate(cat));el.addEventListener('focus',()=>activate(cat));el.addEventListener('pointerleave',()=>activate('all'));el.addEventListener('blur',()=>activate('all'));});panels.forEach(panel=>{const detail=panel.querySelector('.rankviz-order-head strong');panel.querySelectorAll('.rank-cell').forEach(cell=>{cell.addEventListener('pointerenter',()=>{detail.textContent=`第 ${cell.textContent} 名｜${CAT_NAME[cell.dataset.cat]||cell.dataset.cat}`;});cell.addEventListener('focus',()=>{detail.textContent=`第 ${cell.textContent} 名｜${CAT_NAME[cell.dataset.cat]||cell.dataset.cat}`;});cell.addEventListener('pointerleave',()=>{detail.textContent='將滑鼠移到圓點或分類上查看對應名次';});cell.addEventListener('blur',()=>{detail.textContent='將滑鼠移到圓點或分類上查看對應名次';});});});})();
 (()=>{const box=document.getElementById('fraud-notifications'),anchor=document.querySelector('#ep4 .v10-pay-layout');if(!box||!anchor)return;const cards=[...box.querySelectorAll('.fraud-sms')];let inView=false;function sync(){const visible=inView&&cards.some(c=>!c.classList.contains('dismissed'));box.classList.toggle('is-visible',visible);box.inert=!visible;box.setAttribute('aria-hidden',String(!visible));}function dismiss(card){if(card.classList.contains('dismissed'))return;card.classList.remove('dragging');card.classList.add('dismissed');card.inert=true;card.setAttribute('aria-hidden','true');setTimeout(()=>{card.hidden=true;sync()},280);}cards.forEach(card=>{let start=null;const close=card.querySelector('.fraud-dismiss');close.addEventListener('click',()=>dismiss(card));card.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;start={x:e.clientX,y:e.clientY,id:e.pointerId};card.setPointerCapture(e.pointerId);card.classList.add('dragging');});card.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;const dx=Math.min(0,e.clientX-start.x);card.style.setProperty('--drag-x',dx+'px');});function finish(e,cancel=false){if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;card.classList.remove('dragging');card.style.removeProperty('--drag-x');if(!cancel&&dx<-Math.min(95,card.offsetWidth*.18)&&Math.abs(dx)>Math.abs(dy))dismiss(card);}card.addEventListener('pointerup',e=>finish(e));card.addEventListener('pointercancel',e=>finish(e,true));card.addEventListener('lostpointercapture',e=>{if(start)finish(e,true)});});new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();},{threshold:0,rootMargin:'-18% 0px -25% 0px'}).observe(anchor);})();
+
+
+// v13.0：數據區（娛樂類 App 榜單分布，三頁）
+(() => {
+  const TOTAL = 45;
+  const CATS = [
+    {id:'short',    name:'短劇',             free:16, gross:6},
+    {id:'ai-short', name:'AI 短劇／互動小說', free:2,  gross:3},
+    {id:'ai-chat',  name:'AI 角色聊天',       free:3,  gross:12},
+    {id:'other',    name:'其他娛樂 App',      free:24, gross:24}
+  ];
+  const COMBO = {id:'combo', name:'短劇相關合計', members:['short','ai-short'], free:18, gross:9};
+  const pct = n => (n / TOTAL * 100).toFixed(1).replace(/\.0$/, '');
+  const BOARD_NAME = {free:'熱門免費榜', gross:'營收最高榜'};
+
+  // 每一頁只講一件事
+  const PAGES = [
+    { key:'free', boards:['free'], kicker:'PAGE 1／3　熱門免費榜｜排行榜第 1–45 名',
+      title:'免費榜每 5 席，就有 <em style="--hl:#e8503f55">2 席</em>是短劇相關',
+      badge:{free:'前 10 名中，有 5 個是短劇 App'},
+      hero:{big:'40%', small:'短劇相關 18 席', hc:'var(--c-short)', hc2:'var(--c-ai-short)'},
+      line:{short:'前 10 名就有 5 個','ai-short':'2 席・滑過看詳解','ai-chat':'只有 3 席',other:'占了一半以上',combo:'合計 18 席・滑過看詳解'},
+      detail:{
+        head:'短劇相關合計 18 席，占 40%，前 10 名就有 5 席。',
+        paras:[
+          '很多短劇平台裡，本來就同時放著 AI 短劇，所以這兩類放在一起看。18 席裡，一般短劇占 16 席，以 AI 短劇／互動小說為主的 App 有 2 席。',
+          '這類劇一集只有一到三分鐘，開場三秒就要抓住人，十秒內要讓人想知道後面怎麼了。平台靠免費內容把人留下來、再用廣告賺錢，所以免費榜上看得到它們，並不意外。']},
+      core:['免費榜<b>前 10 名</b>中，短劇 App 占 <b>5</b> 席','前 45 名中，短劇與 AI 短劇／互動小說合計 <b>18 席</b>','短劇相關類別合計占 <b>40%</b>','其他娛樂 App 占 <b>24 席（53.3%）</b>'] },
+    { key:'gross', boards:['gross'], kicker:'PAGE 2／3　營收最高榜｜排行榜第 1–45 名',
+      title:'營收榜上，<em style="--hl:#2c4fa355">AI 角色聊天</em>占了 12 席',
+      badge:{gross:'短劇相關只剩 9 席（20%）'},
+      hero:{big:'26.7%', small:'AI 角色聊天 12 席', hc:'var(--c-ai-chat)', hc2:'#7ea0ff'},
+      line:{short:'比免費榜少 10 席','ai-short':'3 席・滑過看詳解','ai-chat':'占比第二高',other:'占了一半以上',combo:'合計 9 席・滑過看詳解'},
+      detail:{
+        head:'到了營收榜，短劇相關只剩 9 席，比免費榜少了一半。',
+        paras:[
+          '一般短劇 6 席，以 AI 短劇／互動小說為主的 App 有 3 席，占了三分之一。很多短劇平台本來就包含 AI 短劇，兩類合起來看，才是短劇整體在營收榜上的位置。',
+          '不少平台會先開放前幾集讓人試看，再用劇情的懸念引導付費解鎖或訂閱。榜單上的席次落差也呼應這一點：從「追下去」到「付錢」，是另一道門檻。']},
+      core:['營收榜中，AI 角色聊天 App 占 <b>12 席（26.7%）</b>','短劇與 AI 短劇／互動小說合計 <b>9 席（20%）</b>','其他娛樂 App 占 <b>24 席（53.3%）</b>'] },
+    { key:'compare', boards:['free','gross'], kicker:'PAGE 3／3　兩張榜單對照',
+      title:'同樣 45 席，下載榜看<em style="--hl:#e8503f55">短劇</em>，營收榜看 <em style="--hl:#2c4fa355">AI 角色聊天</em>',
+      badge:{free:'短劇相關 18 席（40%）', gross:'短劇相關 9 席（20%）'},
+      hero:{big:'18→9', small:'短劇相關席次', hc:'var(--c-short)', hc2:'var(--c-ai-short)', compare:true},
+      line:{short:'16 → 6 席','ai-short':'2 → 3 席・滑過看詳解','ai-chat':'3 → 12 席',other:'兩榜都是 24 席',combo:'18 → 9 席・滑過看詳解'},
+      detail:{
+        head:'短劇相關，從免費榜 18 席掉到營收榜 9 席，占比從 40% 降到 20%。',
+        paras:[
+          '一般短劇是 16 席掉到 6 席，少了 10 席；以 AI 短劇／互動小說為主的 App 則是 2 席變 3 席，多了 1 席。因為很多短劇平台本來就包含 AI 短劇，合起來看，整體的變化是席次少了一半。',
+          '後面會談到，AI 讓製作成本降了八到九成，作品愈來愈多，真正能被看見、有機會回本的，卻只是少數。']},
+      core:['免費榜前 45 名，短劇相關占 <b>18 席（40%）</b>','營收榜前 45 名，短劇相關占 <b>9 席（20%）</b>','營收榜中，AI 角色聊天占 <b>12 席（26.7%）</b>','兩榜的其他娛樂 App 都是 <b>24 席（53.3%）</b>'] }
+  ];
+  const HEROCOLOR = {short:['var(--c-short)','#ff9a85'], 'ai-short':['var(--c-ai-short)','#ffd57a'], 'ai-chat':['var(--c-ai-chat)','#7ea0ff'], other:['#9a917f','#d9d0bf'], combo:['var(--c-short)','var(--c-ai-short)']};
+
+  const host = document.getElementById('rv-pages');
+  const rootsReady = [];
+
+  PAGES.forEach(P => {
+    const root = document.createElement('section');
+    root.className = 'rv'; root.setAttribute('aria-label', P.kicker);
+    root.style.setProperty('--nb', P.boards.length);
+    root.innerHTML = `
+      <header class="rv-head"><div><div class="rv-kicker">${P.kicker}　GOOGLE PLAY｜2026/11/17</div><h2 class="rv-title">${P.title}</h2></div>
+        <div class="rv-hint"><i></i>滑過方塊、黑色標籤或右側條目，同色一起亮起</div></header>
+      <div class="rv-stage"><div class="rv-frame" aria-hidden="true"></div>
+        <div class="rv-main"><div class="rv-boards"></div>
+          <aside class="rv-side">
+            <div class="rv-hero" aria-live="polite"><div class="rings"></div><div class="rv-orb"><div><b></b><small></small></div></div></div>
+            <div class="rv-rows"></div>
+          </aside></div></div>
+      <div class="rv-foot"><div class="rv-idle"><div class="rv-idle-track"></div></div><div class="rv-read" aria-live="polite"></div></div>`;
+    host.append(root);
+
+    // 榜單
+    const boards = root.querySelector('.rv-boards');
+    P.boards.forEach(key => {
+      const el = document.createElement('article'); el.className = 'rv-board'; el.dataset.board = key;
+      el.innerHTML = `<h3>${BOARD_NAME[key]}<small>45 席</small></h3><span class="rv-badge">${P.badge[key]}</span><div class="rv-waffle"></div>
+        <div class="rv-lead"><div class="rv-bar"></div><svg aria-hidden="true"></svg><div class="rv-tags"></div></div>`;
+      boards.append(el);
+      const waffle = el.querySelector('.rv-waffle'), bar = el.querySelector('.rv-bar'), tags = el.querySelector('.rv-tags');
+      let i = 0;
+      CATS.forEach(c => {
+        for (let k = 1; k <= c[key]; k++) {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'rv-sq'; b.dataset.cat = c.id; b.style.setProperty('--i', i++);
+          b.setAttribute('aria-label', `${BOARD_NAME[key]}｜${c.name}｜第 ${k} 席，共 ${c[key]} 席`); waffle.append(b);
+        }
+        const s = document.createElement('span'); s.className = 'rv-seg'; s.dataset.cat = c.id; s.style.setProperty('--n', c[key]); bar.append(s);
+        const t = document.createElement('button'); t.type = 'button'; t.className = 'rv-tag'; t.dataset.cat = c.id;
+        t.innerHTML = `<b>${pct(c[key])}%</b><small>${c[key]} 席</small>`; t.setAttribute('aria-label', `${c.name} ${c[key]} 席，${pct(c[key])}%`); tags.append(t);
+      });
+    });
+
+    // 右側條目
+    const rows = root.querySelector('.rv-rows');
+    const mkRow = (c, extra = '') => {
+      const r = document.createElement('button'); r.type = 'button'; r.className = 'rv-row ' + extra; r.dataset.cat = c.id;
+      const nums = P.boards.map(k => `${P.boards.length > 1 ? (k === 'free' ? '免費 ' : '營收 ') : '席次 '}<b>${c[k]}</b>（${pct(c[k])}%）`).join('　');
+      const isAI = c.id === 'combo';
+      let body = `<div class="rv-line">${P.line[c.id]}</div>`;
+      if (isAI) {
+        const msg = P.detail.head;
+        body = `<div class="rv-line">${P.line[c.id]}</div>
+          <div class="rv-detail"><div class="rv-mq"><div class="rv-mq-track" style="--dur:${Math.max(16, msg.length * .34)}s"><span>${msg}</span><span aria-hidden="true">${msg}</span></div></div>
+          ${P.detail.paras.map(t => `<p>${t}</p>`).join('')}</div>`;
+      }
+      r.innerHTML = `<div class="rv-row-top"><span class="rv-row-name"><i></i>${isAI ? '短劇 ＋ AI 短劇／互動小說' : c.name}${isAI ? '<em class="rv-star">詳解</em>' : ''}</span><span class="rv-nums">${nums}</span></div>${body}`;
+      rows.append(r);
+    };
+    mkRow(COMBO, 'combo'); mkRow(CATS[2]); mkRow(CATS[3]);
+
+    // 底部跑馬燈
+    const line = P.core.map(t => `<span>◆ ${t}</span>`).join('');
+    root.querySelector('.rv-idle-track').innerHTML = line + line + line;
+
+    // 大數字（預設值）
+    const hero = root.querySelector('.rv-hero'), orb = root.querySelector('.rv-orb');
+    const setHero = (big, small, hc, hc2) => { orb.querySelector('b').textContent = big; orb.querySelector('small').textContent = small; hero.style.setProperty('--hc', hc); hero.style.setProperty('--hc2', hc2); };
+    setHero(P.hero.big, P.hero.small, P.hero.hc, P.hero.hc2);
+
+    // 拉線
+    const drawLines = () => root.querySelectorAll('.rv-lead').forEach(lead => {
+      const svg = lead.querySelector('svg'), L = lead.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${L.width} ${L.height}`); svg.innerHTML = '';
+      lead.querySelectorAll('.rv-seg').forEach(seg => {
+        const tag = lead.querySelector(`.rv-tag[data-cat="${seg.dataset.cat}"]`), a = seg.getBoundingClientRect(), b = tag.getBoundingClientRect();
+        const x1 = a.left + a.width / 2 - L.left, y1 = a.bottom - L.top, x2 = b.left + b.width / 2 - L.left, y2 = b.top - L.top, ym = (y1 + y2) / 2;
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', `M${x1} ${y1} C${x1} ${ym},${x2} ${ym},${x2} ${y2}`); p.dataset.cat = seg.dataset.cat; svg.append(p);
+      });
+    });
+    new ResizeObserver(drawLines).observe(root); drawLines(); setTimeout(drawLines, 300);
+
+    // 聚焦
+    const read = root.querySelector('.rv-read'), members = id => id === 'combo' ? COMBO.members : [id];
+    function show(id) {
+      if (!id) { root.classList.remove('is-focus', 'is-detail'); setHero(P.hero.big, P.hero.small, P.hero.hc, P.hero.hc2); return; }
+      const set = members(id);
+      root.querySelectorAll('.rv-sq,.rv-seg,.rv-row,.rv-tag,.rv-lead path').forEach(el => el.classList.toggle('on', set.includes(el.dataset.cat) || el.dataset.cat === id));
+      const d = id === 'combo' ? COMBO : CATS.find(c => c.id === id), [h1, h2] = HEROCOLOR[id];
+      if (P.hero.compare) {
+        const diff = d.gross - d.free; setHero(diff === 0 ? '持平' : (diff > 0 ? '+' + diff : '−' + (-diff)), d.name, h1, h2);
+        read.innerHTML = `<span class="rv-chip" data-cat="${id}"><i></i>${d.name}</span>
+          <span class="rv-big"><span class="rv-lab">熱門免費榜</span>${d.free}<small>席 ${pct(d.free)}%</small></span><span class="rv-arrow">→</span>
+          <span class="rv-big"><span class="rv-lab">營收最高榜</span>${d.gross}<small>席 ${pct(d.gross)}%</small></span>
+          <span class="rv-delta">${diff === 0 ? '兩榜持平' : (diff > 0 ? `營收榜 +${diff} 席` : `營收榜 −${-diff} 席`)}</span>`;
+      } else {
+        const k = P.boards[0]; setHero(pct(d[k]) + '%', `${d.name} ${d[k]} 席`, h1, h2);
+        read.innerHTML = `<span class="rv-chip" data-cat="${id}"><i></i>${d.name}</span><span class="rv-big"><span class="rv-lab">${BOARD_NAME[k]}</span>${d[k]}<small>席　占 ${pct(d[k])}%（共 45 席）</small></span>`;
+      }
+      root.classList.toggle('is-detail', id === 'combo');
+      root.classList.add('is-focus');
+    }
+    let cur = '', tm; const set = raw => { const id = (raw === 'short' || raw === 'ai-short') ? 'combo' : raw; clearTimeout(tm); if (id === cur) return; cur = id; show(id); };
+    const tgt = e => e.target.closest('.rv-sq,.rv-tag,.rv-row'), stage = root.querySelector('.rv-stage');
+    stage.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const el = tgt(e); if (el) set(el.dataset.cat); });
+    stage.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; tm = setTimeout(() => set(''), 90); });
+    stage.addEventListener('focusin', e => { const el = tgt(e); if (el) set(el.dataset.cat); });
+    stage.addEventListener('focusout', () => { tm = setTimeout(() => set(''), 90); });
+    stage.addEventListener('click', e => { const el = tgt(e); if (!el) { set(''); return; } set(cur === (['short','ai-short'].includes(el.dataset.cat) ? 'combo' : el.dataset.cat) && e.pointerType === 'touch' ? '' : el.dataset.cat); });
+    root._set = set;
+
+    // 進場
+    const enter = () => { root.classList.add('in'); setTimeout(() => { root.classList.add('ready'); drawLines(); }, 1400); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { enter(); io.disconnect(); } }, {threshold: .25}); io.observe(root); setTimeout(() => { if (!root.classList.contains('in')) enter(); }, 1500); } else enter();
+  });
+})();
+
+/* v13.4：短影音使用與時間感受（海報式：手機裝資料 × 註解引線） */
+(function(){
+  const old=document.querySelector('#ep-traits .time-survey'); if(!old) return;
+  // from：從第幾格開始填（over 從頭、其餘從末端往回填）；aim：引線指向的格子
+  const ROWS=[
+    {k:'watch',side:'L',n:78,pct:'78.46%',name:'過去三個月看過短影音',sub:'每 100 位民眾，約 78 位',cls:'c-w',from:0,aim:0,
+     say:'每 100 位台灣民眾，約 78 位過去三個月看過短影音。留下來的小人，就是他們。'},
+    {k:'over',side:'L',n:44,pct:'56.09%',name:'看的時間經常超過預期',sub:'使用者中，約 44／100 人',cls:'c-r',from:0,aim:43,
+     say:'在這 78 位使用者裡，有 56.09% 說自己看的時間經常超過原先預期。'},
+    {k:'unaware',side:'R',n:44,pct:'56.38%',name:'常在不自覺中開始滑',sub:'使用者中，約 44／100 人',cls:'c-a',from:34,aim:39,
+     say:'56.38% 常常在沒有決定要滑的情況下，手已經滑起來了。'},
+    {k:'delay',side:'R',n:28,pct:'36.22%',name:'曾因此耽誤其他事情',sub:'使用者中，約 28／100 人',cls:'c-b',from:50,aim:59,
+     say:'還有 36.22% 承認，曾經因此耽誤了其他事情。'}
+  ];
+  const fig=document.createElement('figure'); fig.className='tp'; fig.id='tp';
+  fig.setAttribute('aria-label','短影音使用與時間感受：互動數據圖');
+  const TIE=['#0c0c0e','#262b52','#4a1d1d','#1d3a2a','#0c0c0e'], SUIT=['#1d1e22','#26272c','#17181b','#2b2c33']; const BASE=['#ee5a46','#f5ad2b','#f2d21b','#3fae5a','#5f8cf0','#e0409a','#f08a3c']; let cells=''; for(let i=0;i<100;i++){{const rot=((i*13)%9)-4, sx=(0.92+((i*7)%8)*0.02).toFixed(2), tie=TIE[(i*5+Math.floor(i/7))%TIE.length], su=SUIT[(i*3+Math.floor(i/5))%SUIT.length], s1=((i*11)%5)*0.5-1, s2=((i*17)%4)*0.6;
+    cells+='<i class="tp-cell" data-i="'+i+'" style="--d:'+(i*9)+'ms;--base:'+BASE[(i*37+Math.floor(i/3)*11+(i%4)*5)%BASE.length]+';--tie:'+tie+';--suit:'+su+'"><svg viewBox="0 0 20 28" aria-hidden="true"><path class="su" d="M0 28V22.5Q0 17.6 5.6 16L10 14.6 14.4 16Q20 17.6 20 22.5V28Z"/><path class="sh" d="M7 15.2 10 14.4 13 15.2 10 23Z"/><path class="ti" d="M9.1 16.2h1.8l.8 5.6L10 24.6 8.3 21.8Z"/><g transform="rotate('+rot+' 10 15)"><g class="hd" filter="url(#tp-brush)"><rect class="ne" x="8.2" y="12.4" width="3.6" height="3.4" rx="1"/><ellipse class="ea" cx="4.9" cy="8.6" rx="1" ry="1.6"/><ellipse class="ea" cx="15.1" cy="8.6" rx="1" ry="1.6"/><ellipse class="fa" cx="10" cy="8" rx="'+(5.2*sx).toFixed(2)+'" ry="6.4"/></g><path class="st1" d="M'+(5.8+s2*0.3).toFixed(1)+' '+(4.6+s1*0.3).toFixed(1)+'Q10 '+(3.2+s1*0.4).toFixed(1)+' '+(14.2-s2*0.3).toFixed(1)+' '+(5.4+s1*0.2).toFixed(1)+'"/><path class="st2" d="M'+(6.2).toFixed(1)+' '+(9.6+s1*0.3).toFixed(1)+'Q10 '+(11.2+s1*0.3).toFixed(1)+' '+(13.8).toFixed(1)+' '+(9.4+s2*0.2).toFixed(1)+'"/></g></svg></i>';}}
+  const rowHTML=r=>'<button type="button" class="tp-row '+r.cls+'" role="tab" data-k="'+r.k+'" aria-selected="false">'+
+      '<span class="tp-pct">'+r.pct+'</span><span class="tp-txt"><b>'+r.name+'</b><em>'+r.sub+'</em></span></button>';
+  fig.innerHTML=
+   '<div class="tp-card" data-state="all">'+
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tp-brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>'+
+    '<svg class="tp-lines" aria-hidden="true"><path class="tp-path"/><circle class="tp-dot" r="6"/></svg>'+
+    '<div class="tp-head"><div><div class="tp-eyebrow">短影音使用與時間感受</div>'+
+      '<h3 class="tp-title">說好只滑一下，時間去哪了？</h3></div>'+
+      '<div class="tp-note"><span>每個人頭＝100 位台灣民眾中的 1 位</span></div></div>'+
+    '<div class="tp-stage">'+
+      '<div class="tp-col tp-L" role="tablist" aria-label="選一個數字，看對應的小人">'+ROWS.filter(r=>r.side==='L').map(rowHTML).join('')+'</div>'+
+      '<div class="tp-mid">'+
+        '<div class="tp-phone" aria-hidden="true">'+
+          '<div class="tp-screen">'+
+            '<div class="tp-grid">'+cells+'</div>'+
+                      '</div></div>'+
+      '</div>'+
+      '<div class="tp-col tp-R">'+ROWS.filter(r=>r.side==='R').map(rowHTML).join('')+'</div>'+
+    '</div>'+
+    '<p class="tp-say" aria-live="polite"></p>'+
+    '<div class="tp-ticker" aria-hidden="true"><div class="tp-tick"></div></div>'+
+    '<small class="tp-src">資料來源：台灣網路資訊中心《2025 台灣網路報告》。人數為換算示意：以 100 位民眾計，後三項＝78.46 × 各項比例，四捨五入；三項彼此會重疊，不能相加，也不是 AI 短劇專屬統計。</small>'+
+   '</div>';
+  old.replaceWith(fig);
+
+  const $=s=>fig.querySelector(s), $$=s=>[...fig.querySelectorAll(s)];
+  const cellEls=$$('.tp-cell'), rowEls=$$('.tp-row'), say=$('.tp-say'), tick=$('.tp-tick'), card=$('.tp-card');
+  const svg=$('.tp-lines'), path=$('.tp-path'), dot=$('.tp-dot');
+  const COL={watch:'#8d8672',over:'#ee5a46',unaware:'#f5ad2b',delay:'#5f8cf0'};
+  let cur='watch', touched=false, timer=null;
+
+  function line(r){
+    if(innerWidth<=900){path.removeAttribute('d');dot.style.display='none';return;}
+    const cr=card.getBoundingClientRect(), b=$('.tp-row[data-k="'+r.k+'"]').getBoundingClientRect(), c=cellEls[r.aim].getBoundingClientRect();
+    const x1=(r.side==='L'?b.right:b.left)-cr.left, y1=b.top+b.height/2-cr.top;
+    const x2=c.left+c.width/2-cr.left, y2=c.top+c.height/2-cr.top;
+    const mx=(x1+x2)/2, bend=(r.side==='L'?1:-1)*40;
+    path.setAttribute('d','M'+x1+' '+y1+' C'+(x1+bend*2)+' '+y1+','+(mx+bend)+' '+y2+','+x2+' '+y2);
+    const col=COL[r.k]; path.style.stroke=col; dot.style.fill=col; dot.style.display='';
+    dot.setAttribute('cx',x2); dot.setAttribute('cy',y2);
+    const len=path.getTotalLength(); path.style.transition='none'; path.style.strokeDasharray=len; path.style.strokeDashoffset=len;
+    path.getBoundingClientRect(); path.style.transition='stroke-dashoffset .7s ease'; path.style.strokeDashoffset=0;
+  }
+  const ALL_SAY='這是 100 位台灣民眾，每一張臉都是其中一位。點一個數字，看看有幾位。';
+  function set(k){
+    if(k==='all'){
+      cur='all'; card.dataset.state='all';
+      cellEls.forEach(c=>c.classList.remove('hl-w','hl-r','hl-a','hl-b','gone'));
+      rowEls.forEach(b=>{b.classList.remove('on');b.setAttribute('aria-selected',false);});
+      say.textContent=ALL_SAY; const t=ALL_SAY+'　／　'; tick.textContent=t+t+t+t;
+      path.removeAttribute('d'); dot.style.display='none'; return;
+    }
+    const r=ROWS.find(x=>x.k===k); if(!r) return; cur=k; card.dataset.state=k;
+    cellEls.forEach((c,i)=>{
+      c.classList.remove('hl-w','hl-r','hl-a','hl-b','gone');
+      if(k==='watch'){ if(i<78) c.classList.add('hl-w'); else c.classList.add('gone'); }
+      else if(i>=r.from && i<r.from+r.n) c.classList.add('hl-'+r.cls.slice(2));
+      else c.classList.add('gone');
+    });
+    rowEls.forEach(b=>{const on=b.dataset.k===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on);});
+    say.textContent=r.say; const t=r.say+'　／　'; tick.textContent=t+t+t+t;
+    line(r);
+  }
+  set('all');
+  addEventListener('resize',()=>{const r=ROWS.find(x=>x.k===cur); if(r) line(r);});
+  function stop(){touched=true; if(timer){clearInterval(timer);timer=null;}}
+  rowEls.forEach(b=>['mouseenter','focus','click'].forEach(ev=>b.addEventListener(ev,()=>{stop();set(b.dataset.k);})));
+  // 滑過手機格子：依位置切換說法
+  cellEls.forEach((c,i)=>c.addEventListener('mouseenter',()=>{
+    if(c.classList.contains('gone')) return; stop();
+    if(i>=78){return;} set(i>=50?'delay':i>=34?'unaware':i<44?'over':'watch');
+  }));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const order=['watch','over','unaware','delay']; let oi=0;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{es.forEach(e=>{
+      if(e.isIntersecting && !fig.dataset.seen){fig.classList.add('tp-in'); fig.dataset.seen=1; setTimeout(()=>{if(!touched) set('watch');},2200);}
+      if(reduce) return;
+      if(e.isIntersecting && e.intersectionRatio>=.5 && !touched && !timer){timer=setInterval(()=>{oi=(oi+1)%order.length;set(order[oi]);},3800);}
+      else if(!e.isIntersecting && timer){clearInterval(timer);timer=null;}
+    });},{threshold:[0,.5]}).observe(fig);
+  } else fig.classList.add('tp-in');
+})();
+
+/* v14.0：互動區塊釘住（sticky top）——捲到時停留一段，不會一下滑掉 */
+(function(){
+  const HEADER=58, DWELL=.6;                 // 頁首高度；停留距離＝可視高度的 60%
+  const targets=['.sync-feed','figure.tp','.rv','.attention-game','.drawcard-lab'];
+  function wrap(el){
+    if(!el||el.closest('.pin-track')) return;
+    const track=document.createElement('div'); track.className='pin-track';
+    const stage=document.createElement('div'); stage.className='pin-stage';
+    el.parentNode.insertBefore(track,el); track.appendChild(stage); stage.appendChild(el);
+  }
+  function layout(){
+    const avail=innerHeight-HEADER;
+    document.querySelectorAll('.pin-track').forEach(t=>{
+      const s=t.firstElementChild; t.style.height=''; s.classList.remove('is-pinned');
+      const h=s.offsetHeight;
+      if(innerWidth>900 && h>0 && h<=avail+2){
+        t.style.height=Math.round(h+avail*DWELL)+'px'; s.classList.add('is-pinned');
+      }
+    });
+  }
+  function init(){
+    targets.forEach(sel=>document.querySelectorAll(sel).forEach(wrap));
+    layout();
+    addEventListener('resize',()=>{clearTimeout(init.t);init.t=setTimeout(layout,120);});
+    addEventListener('load',layout);
+    setTimeout(layout,800); setTimeout(layout,2500);       // 圖片與影片載入後高度可能變動
+  }
+  if(document.readyState==='loading') addEventListener('DOMContentLoaded',()=>setTimeout(init,0)); else setTimeout(init,0);
+})();
