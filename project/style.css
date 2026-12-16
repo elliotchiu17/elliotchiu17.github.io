@@ -565,3 +565,9 @@ body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
 @media(prefers-reduced-motion:reduce){#fraud-notifications .fraud-sms{transition:none!important}}
 
 @media(max-height:660px) and (min-width:701px){#fraud-notifications .fraud-sms{padding-block:8px}#fraud-notifications .fraud-sms-body p{font-size:.86rem}#fraud-notifications .fraud-sms-body strong{font-size:1rem}}
+
+
+/* v12.9 — reference URLs and public comments */
+#ep14 .reference-item a{font-family:"Times New Roman",Times,serif}
+#reader-form button:disabled{opacity:.55;cursor:not-allowed}
+#reader-comments .reader-comment-time{display:block;font-size:13px;color:#bcb7af;margin:4px 0 8px;font-variant-numeric:tabular-nums}

@@ -67,7 +67,74 @@ document.querySelectorAll('.interview-portrait img').forEach(img=>{
 (()=>{const buttons=[...document.querySelectorAll('.highlight-term')],cards=[...document.querySelectorAll('.term-popover')];let active=null,timer;const fine=matchMedia('(hover:hover) and (pointer:fine)');function set(b){clearTimeout(timer);active=b;buttons.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));cards.forEach(c=>{const open=b?.dataset.termTarget===c.id;c.classList.toggle('open',open);c.inert=!open;c.setAttribute('aria-hidden',String(!open))})}function later(){clearTimeout(timer);timer=setTimeout(()=>set(null),650)}buttons.forEach(b=>{b.addEventListener('pointerenter',e=>{if(fine.matches&&e.pointerType==='mouse')set(b)});b.addEventListener('pointerleave',()=>{if(fine.matches)later()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))set(b)});b.addEventListener('click',e=>{if(!fine.matches||e.detail===0)set(active===b?null:b);else set(b)});});cards.forEach(c=>{c.addEventListener('pointerenter',()=>clearTimeout(timer));c.addEventListener('pointerleave',later)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(null)});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.highlight-term,.term-popover'))set(null)});})();
 (()=>{const story=document.getElementById('pipeline-story');if(!story)return;const steps=[...story.querySelectorAll('.pipeline-copy-step')];let queued=false;const update=()=>{queued=false;let active=1;const line=window.innerHeight*.42;steps.forEach(step=>{if(step.getBoundingClientRect().top<=line)active=Number(step.dataset.step)||active});story.dataset.activeStep=String(active)};const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();})();
 (()=>{const boards={free:['short','short','other','short','other','ai-short','short','other','short','other','ai-chat','other','short','other','other','short','other','ai-short','other','short','other','other','short','other','short','other','ai-chat','short','other','short','other','other','short','ai-chat','other','other','short','other','other','short','other','other','other','other','other'],gross:['ai-chat','ai-chat','short','ai-chat','other','ai-short','ai-chat','short','other','ai-chat','other','short','other','ai-chat','other','other','other','ai-chat','ai-short','other','short','other','other','ai-chat','other','other','other','other','short','other','ai-chat','other','ai-short','other','other','other','ai-chat','other','other','ai-chat','other','short','other','other','other']};document.querySelectorAll('.rank-matrix').forEach(node=>{const key=node.dataset.matrix;const seq=boards[key]||[];node.replaceChildren();seq.forEach((type,i)=>{const cell=document.createElement('div');cell.className=`rank-cell ${type}`;cell.textContent=String(i+1).padStart(2,'0');cell.dataset.cat=type;cell.setAttribute('aria-label',`第 ${i+1} 名：${type}`);cell.title=`第 ${i+1} 名`;node.append(cell);});});})();
-(()=>{const form=document.querySelector('#reader-form'),root=document.querySelector('#reader-comments'),input=document.querySelector('#reader-text');let items=[];try{items=JSON.parse(localStorage.getItem('shortdrama-comments')||'[]');if(!Array.isArray(items))items=[]}catch{}function render(){root.replaceChildren();items.forEach(value=>{const a=document.createElement('article');a.className='rail-comment';const h=document.createElement('h3'),p=document.createElement('p');h.textContent='匿名讀者';p.textContent=String(value);a.append(h,p);root.append(a)})}render();form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;items.push(value);try{localStorage.setItem('shortdrama-comments',JSON.stringify(items))}catch{form.querySelector('small').textContent='無法儲存，留言僅於目前頁面顯示。'}input.value='';render()})})();
+// v12.9 — Google Sheets public comments. Configure the deployed /exec URL in index.html.
+(()=>{
+ const form=document.querySelector('#reader-form'),root=document.querySelector('#reader-comments'),input=document.querySelector('#reader-text'),status=document.querySelector('#reader-status');
+ if(!form||!root||!input||!status)return;
+ const submit=form.querySelector('button[type="submit"]');
+ const endpoint=(document.querySelector('meta[name="comments-api"]')?.content||'').trim();
+ let api;
+ try{const url=new URL(endpoint);if(url.protocol==='https:'&&url.hostname==='script.google.com'&&/^\/(?:macros|a\/macros\/[^/]+)\/s\/[^/]+\/exec\/?$/.test(url.pathname)&&!url.username&&!url.password)api=url.href;}catch{}
+ const notice='匿名留言可能公開顯示，請勿填寫個人資料。';
+ function setStatus(message){status.textContent=message}
+ if(!api){submit.disabled=true;input.disabled=true;setStatus('評論功能尚未連線。');return}
+ let sending=false,loading=false,loaded=false,visible=false,lastLoad=0;
+ async function request(method='GET',data){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+   try{
+     const url=new URL(api);
+     if(method==='GET')url.searchParams.set('_t',String(Date.now()));
+     const options={method,mode:'cors',credentials:'omit',redirect:'follow',signal:controller.signal};
+     if(method==='POST'){options.headers={'Content-Type':'text/plain;charset=UTF-8'};options.body=JSON.stringify(data)}
+     const response=await fetch(url,options);
+     if(!response.ok)throw new Error('HTTP '+response.status);
+     const result=await response.json();
+     if(result.success!==true)throw new Error(result.message||'服務暫時無法使用');
+     return result;
+   }finally{clearTimeout(timer)}
+ }
+ function render(comments){
+   const fragment=document.createDocumentFragment();
+   for(const entry of comments.slice(0,100)){
+     if(!entry||typeof entry.comment!=='string'||!entry.comment.trim())continue;
+     const a=document.createElement('article');a.className='rail-comment';
+     const h=document.createElement('h3'),p=document.createElement('p');
+     h.textContent='匿名讀者';p.textContent=entry.comment;
+     a.append(h);
+     if(typeof entry.timestamp==='string'&&entry.timestamp){const t=document.createElement('time');t.className='reader-comment-time';t.textContent=entry.timestamp;a.append(t)}
+     a.append(p);fragment.append(a);
+   }
+   root.replaceChildren(fragment);
+ }
+ async function refresh({quiet=false}={}){
+   if(loading)return false;
+   loading=true;
+   try{const result=await request();if(!Array.isArray(result.comments))throw new Error('Invalid comments');render(result.comments);loaded=true;lastLoad=Date.now();if(!quiet&&!sending)setStatus(notice);return true}
+   catch{if(!quiet&&!sending)setStatus('評論暫時無法載入，請稍後重新整理。');return false}
+   finally{loading=false}
+ }
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!sending&&(!loaded||Date.now()-lastLoad>30000))refresh();},{rootMargin:'300px 0px'});
+   observer.observe(document.querySelector('#comment-finale')||form);
+ }else{visible=true;refresh()}
+ setInterval(()=>{if(visible&&!document.hidden&&!sending)refresh({quiet:true})},30000);
+ document.addEventListener('visibilitychange',()=>{if(visible&&!document.hidden&&!sending)refresh({quiet:true})});
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();if(sending)return;
+   const value=input.value.trim();if(!value||value.length>1000){setStatus('請輸入 1 至 1000 字的評論。');return}
+   sending=true;submit.disabled=true;input.readOnly=true;submit.textContent='送出中…';setStatus('正在送出評論…');
+   try{
+     const result=await request('POST',{comment:value});
+     input.value='';
+     const published=result.status==='公開';
+     // Wait for an in-flight read before requesting the server's latest list.
+     for(let i=0;loading&&i<200;i++)await new Promise(resolve=>setTimeout(resolve,100));
+     const refreshed=await refresh({quiet:true});
+     setStatus(published?(refreshed?'評論已送出。':'評論已送出，請稍後重新整理查看。'):'評論已送出，待審核後顯示。');
+   }catch(error){setStatus('無法確認送出結果，請先重新整理確認，避免重複留言。');}
+   finally{sending=false;submit.disabled=false;input.readOnly=false;submit.textContent='送出'}
+ });
+})();
 
 
 // 時間物件：依背景圖 cover/contain 的實際縮放及裁切定位。
