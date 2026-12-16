@@ -1130,3 +1130,50 @@ section.chapter-title[aria-label]{background:#090d12!important}
 .dc-gate.is-locked .dc-gate-lock{margin-top:0}
 body.dc-locked .dc-after{display:none!important}
 .dc-gate.is-locked .dc-gate-lock{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin:10px auto 0!important}
+
+/* v16.1：圖片從頭頂開始取景，不再切到頭 */
+.drawcard-thumb img,.compare-layer img,.compare-grid .compare-layer img{object-fit:cover!important;object-position:50% 0%!important}
+.compare-grid .compare-view{aspect-ratio:4/5}
+@media(max-height:820px) and (min-width:981px){.compare-grid .compare-view{aspect-ratio:1/1}}
+
+/* v16.2：滑進短劇的世界——直、橫、直三個螢幕拼成同一張大畫面 */
+.sync-devices{grid-template-columns:540fr 800fr 540fr!important;column-gap:1.6%!important;align-items:stretch!important;max-width:1040px!important}
+.sync-device{display:flex!important;flex-direction:column}
+.sync-device .sync-phone{margin-block:auto}
+.sync-device.yt .sync-screen{aspect-ratio:2/1}
+.sync-device.yt .sync-phone{border-radius:clamp(10px,1.8vw,24px)}
+@media(max-height:820px){.sync-devices{max-width:900px!important}}
+.pin-stage.is-pinned>.feed-demo>.sync-devices{max-width:clamp(520px,calc((100svh - 418px)*2.0417 + 40px),1040px)!important}
+.sync-device.yt{justify-content:center}
+.sync-device.yt .sync-phone{margin-block:0}
+
+/* v17：章節黑幕一律純黑硬邊；封面多停留 60vh；分心遊戲全螢幕提醒 */
+.ch-gap,.ch-gap.pre,.ch-gap.post{background:#090d12!important}
+.ch-hold{height:60vh;height:60svh;min-height:260px}
+html.gm-locked .gm-after{display:none!important}
+html.gm-lock,html.gm-lock body{overflow:hidden!important}
+html.gm-lock header.top,html.gm-lock body>.episode-rail,html.gm-lock #fraud-notifications{visibility:hidden!important}
+.attention-game.gm-take{position:fixed!important;margin:0!important;max-width:none!important;z-index:9600;background:#090d12;overflow:hidden;transition:top .6s cubic-bezier(.2,.8,.2,1),left .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 100vmax rgba(0,0,0,.0)}
+.attention-game.gm-take.gm-full{box-shadow:0 0 0 100vmax rgba(0,0,0,.92)}
+#attention-game.gm-take #attention-frame{position:absolute!important;left:0;right:0;top:46px;width:100%!important;height:calc(100% - 46px)!important;min-height:0!important;border-radius:0!important}
+.attention-game.gm-take a.game-direct{display:none!important}
+.gm-ph{display:block;width:100%}
+.gm-bar{display:none;position:absolute;left:0;right:0;top:0;height:46px;z-index:5;align-items:center;gap:10px;padding:0 16px;background:#e9e5de;color:#12100f;font-size:.95rem}
+.gm-take .gm-bar{display:flex}
+.gm-bar strong{font-weight:700;letter-spacing:.04em}
+.gm-bar .gm-sub{color:#5b5752;font-size:.85rem;margin-left:auto}
+.gm-bar svg{flex:none;animation:gm-pulse 1.4s ease-in-out infinite}
+.gm-skip{margin-left:12px;border:1px solid #12100f;background:none;border-radius:999px;padding:5px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.gm-toast{display:none;position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%) scale(.9);padding:18px 38px;border-radius:999px;background:#e9e5de;color:#12100f;font-family:var(--serif);font-size:clamp(1.4rem,4vw,2.4rem);font-weight:700;letter-spacing:.2em;pointer-events:none;opacity:0}
+.gm-take .gm-toast{display:block}
+.gm-toast.show{animation:gm-toast 1.9s ease forwards}
+@keyframes gm-toast{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@keyframes gm-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:700px){.gm-bar{font-size:.82rem;padding:0 10px}.gm-bar .gm-sub{display:none}}
+@media(prefers-reduced-motion:reduce){.attention-game.gm-take{transition:none}.gm-bar svg,.gm-toast.show{animation:none}.gm-toast.show{opacity:1}}
+
+/* v17.1：結尾直接用那張紙當框，沒有黑框、沒有「結尾」標題 */
+.report-shell #ep13.ending-section{background:#e9e5de!important;padding:clamp(40px,8vh,90px) 0 clamp(30px,6vh,70px)!important}
+.report-shell #ep13 .wrap{width:min(1100px,94%)!important;max-width:1100px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.report-shell #ep13 .sb-stack{margin-top:0}
+.report-shell .ending-breath{background:#e9e5de!important}

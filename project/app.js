@@ -212,7 +212,7 @@ document.querySelectorAll('.interview-portrait img').forEach(img=>{
 
 // v13.0：三支手機各播自己的影片（Facebook、YouTube、Instagram），第一台為同步時鐘及唯一聲音來源。
 (()=>{const root=document.querySelector('.sync-feed');if(!root)return;const vs=[...root.querySelectorAll('video')],master=vs[0],play=root.querySelector('#sync-play'),sound=root.querySelector('#sync-sound'),status=root.querySelector('#sync-status');
-const SRC=['assets/feed-facebook-reels.mp4?v=16','assets/feed-youtube.mp4?v=16','assets/feed-instagram-reels.mp4?v=16'];let active=false,wanted=true,loaded=false;
+const SRC=['assets/feed-facebook-reels.mp4?v=17','assets/feed-youtube.mp4?v=17','assets/feed-instagram-reels.mp4?v=17'];let active=false,wanted=true,loaded=false;
 const pause=()=>vs.forEach(v=>v.pause());
 const label=()=>{play.textContent=(wanted&&!master.paused)?'暫停短片':'播放短片'};
 function start(){if(!active||!wanted||document.hidden||!vs.every(v=>v.readyState>=2))return;Promise.allSettled(vs.map(v=>v.play())).then(label);}
@@ -597,13 +597,13 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
   let prev=null;for(let k=i-1;k>=0;k--){if(real(arr[k])){prev=arr[k];break}}
   const next=arr[i+1];
   if(prev&&!prev.matches('section.chapter-title')){
-   main.insertBefore(gap('pre',bg(prev),BLACK),el);   // 上一段 → 黑幕
+   main.insertBefore(gap('pre',BLACK,BLACK),el);   // 上一段 → 黑幕
    main.insertBefore(fog('down'),el);                   // 黑幕 → 封面（封面最上緣柔霧）
   }
   if(next&&real(next)){
    main.insertBefore(hold(),next);                      // 封面完整停留
    main.insertBefore(fog('up'),next);                   // 封面最下緣柔霧
-   main.insertBefore(gap('post',BLACK,bg(next)),next);  // 黑幕 → 下一段
+   main.insertBefore(gap('post',BLACK,BLACK),next);  // 黑幕 → 下一段
   }
  });
 })();
@@ -673,4 +673,75 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
   document.body.classList.remove('dc-locked');
   window.dispatchEvent(new Event('resize'));
  },{once:true});
+})();
+
+// v17：走到「分心遊戲」時，小螢幕突然放大成全螢幕提醒玩家；玩完（到結尾畫面）才解開，並先把後面的內容收起來。
+(()=>{
+ const box=document.getElementById('attention-game'),frame=document.getElementById('attention-frame');
+ if(!box||!frame)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const root=document.documentElement;
+ let done=false,taking=false,ph=null,poll=null,saved=[],t0=0;
+ // 後面的內容收起來（避免用選單或鍵盤跳過去）
+ const tagged=[];
+ for(let n=box;n&&n!==document.documentElement;n=n.parentElement){
+  for(let s=n.nextElementSibling;s;s=s.nextElementSibling){
+   if(s.matches('script,style,link,template,noscript'))continue;
+   if(getComputedStyle(s).position==='fixed')continue;
+   s.classList.add('gm-after');tagged.push(s);
+  }
+ }
+ root.classList.add('gm-locked');
+ const bar=document.createElement('div');bar.className='gm-bar';bar.setAttribute('role','status');
+ bar.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>先玩一下這個小遊戲，才能繼續往下看</strong><span class="gm-sub">玩到最後的結尾畫面，就會自動解開</span><button type="button" class="gm-skip" hidden>我玩完了，繼續</button>';
+ const toast=document.createElement('div');toast.className='gm-toast';toast.setAttribute('aria-hidden','true');toast.textContent='輪到你了';
+ box.append(bar,toast);
+ const skip=bar.querySelector('.gm-skip');
+ const reached=()=>{try{const p=frame.contentDocument.querySelector('#panel');return !!p&&p.textContent.includes('這是一段觀看體驗，不是研究結果')}catch(e){return false}};
+ function release(){
+  if(done)return;done=true;clearInterval(poll);window.removeEventListener('message',onMsg);
+  const finish=()=>{
+   box.classList.remove('gm-take','gm-full');box.removeAttribute('style');
+   if(ph&&ph.parentNode)ph.remove();
+   saved.forEach(([n,z])=>{n.style.removeProperty('z-index');if(z)n.style.zIndex=z});
+   root.classList.remove('gm-lock','gm-locked');
+   tagged.forEach(s=>s.classList.remove('gm-after'));
+   bar.remove();toast.remove();
+   window.dispatchEvent(new Event('resize'));
+  };
+  if(!taking){finish();return;}
+  box.classList.remove('gm-full');
+  const r=ph.getBoundingClientRect();
+  Object.assign(box.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
+  if(reduce)finish();else setTimeout(finish,650);
+ }
+ function onMsg(e){if(e.origin===location.origin&&e.data==='game-done')release();}
+ function takeover(){
+  if(done||taking)return;taking=true;t0=Date.now();
+  const r=box.getBoundingClientRect();
+  ph=document.createElement('div');ph.className='gm-ph';ph.style.height=r.height+'px';box.parentNode.insertBefore(ph,box);
+  for(let n=box.parentElement;n&&n!==document.body;n=n.parentElement){
+   if(getComputedStyle(n).position!=='static'){saved.push([n,n.style.zIndex]);n.style.setProperty('z-index','9500','important');}
+  }
+  box.classList.add('gm-take');
+  Object.assign(box.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
+  void box.offsetWidth;
+  root.classList.add('gm-lock');
+  requestAnimationFrame(()=>{box.classList.add('gm-full');Object.assign(box.style,{top:'0px',left:'0px',width:'100vw',height:'100dvh'});});
+  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1900);
+  window.addEventListener('message',onMsg);
+  poll=setInterval(()=>{
+   if(reached())release();
+   else{
+    const s=Date.now()-t0;
+    // 保險：遊戲載不進來，或玩很久都沒有結尾訊號，不會讓人卡死
+    let ok=true;try{ok=!!frame.contentDocument.querySelector('#hero')}catch(e){ok=true}
+    if(!ok&&s>12000)release();
+    if(s>90000)skip.hidden=false;
+   }
+  },400);
+  skip.onclick=release;
+ }
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!done&&!taking&&e.isIntersecting&&e.intersectionRatio>=.45)takeover()})},{threshold:[.45,.6,.8]});
+ io.observe(box);
 })();
