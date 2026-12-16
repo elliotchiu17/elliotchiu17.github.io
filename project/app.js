@@ -38,10 +38,10 @@ let active=-1,queued=false;function update(){queued=false;const h=innerHeight,hi
    arr.slice(0,2).forEach(([id,title,desc,quality],idx)=>{
     const card=document.createElement('article');card.className='drawcard-card';
     card.innerHTML=`<div class="drawcard-thumb"><span>圖片 ${id} 預留</span></div><div class="drawcard-meta"><strong>${title}</strong><p>${desc}</p><span class="drawcard-quality">${quality}</span></div>`;
-    const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=title;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/drawcard/${id}.jpg`;thumb.prepend(img);grid.append(card);
+    const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=title;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/dc-${id}.jpg`;thumb.prepend(img);grid.append(card);
    });
    if(fixed.length){grid.append(...fixed);return;}
-   for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/drawcard/compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');grid.append(card);}
+   for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');grid.append(card);}
 
   }
   btn.addEventListener('click',shuffle); shuffle();
@@ -170,7 +170,7 @@ document.querySelectorAll('.interview-portrait img').forEach(img=>{
 
 // v13.0：三支手機各播自己的影片（Facebook、YouTube、Instagram），第一台為同步時鐘及唯一聲音來源。
 (()=>{const root=document.querySelector('.sync-feed');if(!root)return;const vs=[...root.querySelectorAll('video')],master=vs[0],play=root.querySelector('#sync-play'),sound=root.querySelector('#sync-sound'),status=root.querySelector('#sync-status');
-const SRC=['assets/feeds/facebook-reels.mp4','assets/feeds/youtube.mp4','assets/feeds/instagram-reels.mp4'];let active=false,wanted=true,loaded=false;
+const SRC=['assets/feed-facebook-reels.mp4','assets/feed-youtube.mp4','assets/feed-instagram-reels.mp4'];let active=false,wanted=true,loaded=false;
 const pause=()=>vs.forEach(v=>v.pause());
 const label=()=>{play.textContent=(wanted&&!master.paused)?'暫停短片':'播放短片'};
 function start(){if(!active||!wanted||document.hidden||!vs.every(v=>v.readyState>=2))return;Promise.allSettled(vs.map(v=>v.play())).then(label);}
