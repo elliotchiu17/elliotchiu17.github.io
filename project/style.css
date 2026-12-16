@@ -571,3 +571,10 @@ body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
 #ep14 .reference-item a{font-family:"Times New Roman",Times,serif}
 #reader-form button:disabled{opacity:.55;cursor:not-allowed}
 #reader-comments .reader-comment-time{display:block;font-size:13px;color:#bcb7af;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+
+
+/* v12.9 — final reference typography and empty sample-comment area */
+#final-comments:empty{display:none}
+#ep14 .reference-item h3{font-size:clamp(calc(1.15rem - 2px),calc(2vw - 2px),calc(1.55rem - 2px))}
+#ep14 .reference-item p{font-size:calc(1rem - 2px)}
+#ep14 .reference-item a{font-size:calc(1rem + 3px)}
