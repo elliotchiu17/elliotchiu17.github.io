@@ -1110,3 +1110,23 @@ section.chapter-title[data-chapter] .chapter-no::after{background:var(--acc-d)}
 .sb-anim .sb-row .pen.solid.dot{stroke-dasharray:none;stroke-dashoffset:0;opacity:0}
 .sb-anim .sb-row.in .pen.solid.dot,.sb-anim .sb-row.in .pen.dot{animation:sb-fade .4s .5s forwards}
 .sb-anim .sb-row .pen.dot{stroke-dasharray:none;stroke-dashoffset:0;opacity:0}
+
+/* v16：黑色統一（#090d12）、章節交界黑幕 20vh、封面完整停留 20vh */
+section.chapter-title[aria-label]{background:#090d12!important}
+.ch-gap{display:block;height:20vh;height:20svh;min-height:110px;position:relative;z-index:1;pointer-events:none}
+.ch-gap.pre{background:linear-gradient(to bottom,var(--a) 0,color-mix(in srgb,var(--a) 55%,var(--z)) 18%,var(--z) 45%,var(--z) 100%)}
+.ch-gap.post{background:linear-gradient(to bottom,var(--a) 0,var(--a) 72%,color-mix(in srgb,var(--a) 55%,var(--z)) 86%,var(--z) 100%)}
+.ch-hold{display:block;height:20vh;height:20svh;min-height:110px;pointer-events:none;background:transparent;position:relative;z-index:1}
+.comic-band .cf .sm{background:linear-gradient(to bottom,transparent 0,color-mix(in srgb,var(--c) 5%,transparent) 14%,color-mix(in srgb,var(--c) 18%,transparent) 30%,color-mix(in srgb,var(--c) 40%,transparent) 48%,color-mix(in srgb,var(--c) 66%,transparent) 66%,color-mix(in srgb,var(--c) 88%,transparent) 84%,var(--c) 100%)}
+/* 「演算法…鉤子」到「美感不是唯一」：多留一段黑幕再進下一幕 */
+.rescue-hold{display:block;height:24vh;height:24svh;min-height:130px;background:#090d12}
+#ep-visual .rescue-lead{background:linear-gradient(to bottom,#e9e5de 0%,#e9e5de 76%,#090d12 100%)!important;padding-bottom:clamp(70px,14vh,150px)!important}
+/* 遊戲說明（抽卡區上方） */
+.drawcard-rules{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 18px;padding:14px 18px;background:#151619;color:#f4efe7;border-radius:4px}
+.drawcard-rules b{font-family:'Noto Serif TC','Songti TC',serif;font-size:1.02rem;letter-spacing:.14em;color:#e6e9ee}
+.drawcard-rules p{margin:0;font-size:1rem;color:#f4efe7;text-align:start}
+/* 真正鎖住：解鎖前，抽卡區後面的內容全部收起來 */
+.dc-gate.is-locked .dc-gate-body{display:none!important}
+.dc-gate.is-locked .dc-gate-lock{margin-top:0}
+body.dc-locked .dc-after{display:none!important}
+.dc-gate.is-locked .dc-gate-lock{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin:10px auto 0!important}

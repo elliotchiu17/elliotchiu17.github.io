@@ -49,12 +49,13 @@ let active=-1,queued=false;function update(){queued=false;const h=innerHeight,hi
   function goSilver(card){setTimeout(()=>card.classList.add('silver'),reduce?0:650);}
   function status(){
    const g=slots.filter(s=>s.silver).length;
-   if(note)note.textContent=done?`四張銀卡集滿，一共抽了 ${tries} 次。後面的內容解鎖了。`:`銀卡 ${g}／${SLOTS}　已抽 ${tries} 次　（銀卡會保留，其他的繼續抽）`;
+   if(note)note.textContent=done?`四張銀卡集滿，一共抽了 ${tries} 次。後面的內容解鎖了。`:`銀卡 ${g}／${SLOTS}　已抽 ${tries} 次`;
   }
   function unlock(){
    done=true;btn.disabled=true;btn.textContent='已集滿';
    if(gate){gate.classList.remove('is-locked');gate.classList.add('is-open');if(gateBody)gateBody.removeAttribute('inert');}
    status();
+   document.dispatchEvent(new Event('dc-unlock'));
   }
   function draw(){
    const shown=new Set(slots.filter(s=>s.silver).map(s=>s.it[0]));
@@ -85,7 +86,7 @@ let active=-1,queued=false;function update(){queued=false;const h=innerHeight,hi
  // 生成差異：獨立一塊，兩組左右拖曳比較
  const cg=document.getElementById('compare-grid');
  if(cg&&!cg.querySelector('.compare-card')){
-  for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');cg[n===1?'prepend':'append'](card);}
+  for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg?v=16`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');cg[n===1?'prepend':'append'](card);}
  }
 })();
 
@@ -211,7 +212,7 @@ document.querySelectorAll('.interview-portrait img').forEach(img=>{
 
 // v13.0：三支手機各播自己的影片（Facebook、YouTube、Instagram），第一台為同步時鐘及唯一聲音來源。
 (()=>{const root=document.querySelector('.sync-feed');if(!root)return;const vs=[...root.querySelectorAll('video')],master=vs[0],play=root.querySelector('#sync-play'),sound=root.querySelector('#sync-sound'),status=root.querySelector('#sync-status');
-const SRC=['assets/feed-facebook-reels.mp4','assets/feed-youtube.mp4','assets/feed-instagram-reels.mp4'];let active=false,wanted=true,loaded=false;
+const SRC=['assets/feed-facebook-reels.mp4?v=16','assets/feed-youtube.mp4?v=16','assets/feed-instagram-reels.mp4?v=16'];let active=false,wanted=true,loaded=false;
 const pause=()=>vs.forEach(v=>v.pause());
 const label=()=>{play.textContent=(wanted&&!master.paused)?'暫停短片':'播放短片'};
 function start(){if(!active||!wanted||document.hidden||!vs.every(v=>v.readyState>=2))return;Promise.allSettled(vs.map(v=>v.play())).then(label);}
@@ -584,16 +585,26 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
   const m=getComputedStyle(h).color.match(/\d+/g)||[0,0,0];const lum=(+m[0]+ +m[1]+ +m[2])/3;
   h.classList.add(lum>150?'sub-acc-d':'sub-acc');
  });
- // 交界：封面前後插入零高度的柔霧帶；只落在封面「沒有字」的上下緣，字出現前會先淡出。
+ // 交界（v16）：內容 → 黑幕(20vh) → 封面；封面完整停留 20vh → 黑幕(20vh) → 下一段內容。黑色全站統一。
+ const BLACK='#090d12';
  const bg=el=>getComputedStyle(el).backgroundColor;
- const real=el=>el&&!el.matches('.comic-band')&&el.getBoundingClientRect().height>100;
- const mk=(dir,color)=>{const b=document.createElement('div');b.className='comic-band '+dir;b.setAttribute('aria-hidden','true');b.innerHTML='<div class="cf" style="--c:'+color+'"><i class="bl"></i><i class="sm"></i></div>';return b;};
+ const real=el=>el&&!el.matches('.comic-band,.ch-gap,.ch-hold')&&el.getBoundingClientRect().height>100;
+ const fog=dir=>{const b=document.createElement('div');b.className='comic-band '+dir;b.setAttribute('aria-hidden','true');b.innerHTML='<div class="cf" style="--c:'+BLACK+'"><i class="bl"></i><i class="sm"></i></div>';return b;};
+ const gap=(kind,a,z)=>{const d=document.createElement('div');d.className='ch-gap '+kind;d.setAttribute('aria-hidden','true');d.style.setProperty('--a',a);d.style.setProperty('--z',z);return d;};
+ const hold=()=>{const d=document.createElement('div');d.className='ch-hold';d.setAttribute('aria-hidden','true');return d;};
  [...main.children].forEach((el,i,arr)=>{
   if(!el.matches('section.chapter-title[aria-label]'))return;
   let prev=null;for(let k=i-1;k>=0;k--){if(real(arr[k])){prev=arr[k];break}}
   const next=arr[i+1];
-  if(prev&&!prev.matches('section.chapter-title'))main.insertBefore(mk('down',bg(prev)),el);   // 上一章內容 → 這章封面
-  if(next&&real(next))main.insertBefore(mk('up',bg(next)),next);                              // 封面 → 這章內容
+  if(prev&&!prev.matches('section.chapter-title')){
+   main.insertBefore(gap('pre',bg(prev),BLACK),el);   // 上一段 → 黑幕
+   main.insertBefore(fog('down'),el);                   // 黑幕 → 封面（封面最上緣柔霧）
+  }
+  if(next&&real(next)){
+   main.insertBefore(hold(),next);                      // 封面完整停留
+   main.insertBefore(fog('up'),next);                   // 封面最下緣柔霧
+   main.insertBefore(gap('post',BLACK,bg(next)),next);  // 黑幕 → 下一段
+  }
  });
 })();
 
@@ -626,7 +637,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
 // v15.7：封面的字在柔霧／簾幕靠近前先淡出，避免霧蓋在字上。
 (()=>{
  const covers=[...document.querySelectorAll('section.chapter-title[aria-label]')];
- const items=covers.map(c=>({c,band:c.nextElementSibling&&c.nextElementSibling.matches('.comic-band.up')?c.nextElementSibling:null,kids:[...c.children]})).filter(o=>o.band);
+ const items=covers.map(c=>({c,band:(()=>{let s=c.nextElementSibling;for(let n=0;s&&n<4;n++,s=s.nextElementSibling)if(s.matches('.comic-band.up'))return s;return null})(),kids:[...c.children]})).filter(o=>o.band);
  if(!items.length)return;
  let tick=false;
  const run=()=>{tick=false;
@@ -641,4 +652,25 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
  };
  const req=()=>{if(!tick){tick=true;requestAnimationFrame(run)}};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);run();
+})();
+
+// v16：解鎖前，抽卡區後面的所有內容「真的」收起來（不是模糊），集滿四張銀卡才打開。
+(()=>{
+ const gate=document.getElementById('dc-gate');if(!gate||!gate.classList.contains('is-locked'))return;
+ const skip='script,style,link,template,noscript';
+ const tagged=[];let n=gate;
+ while(n&&n!==document.documentElement){
+  for(let s=n.nextElementSibling;s;s=s.nextElementSibling){
+   if(s.matches(skip))continue;
+   const pos=getComputedStyle(s).position;if(pos==='fixed')continue;
+   s.classList.add('dc-after');s.setAttribute('aria-hidden','true');tagged.push(s);
+  }
+  n=n.parentElement;
+ }
+ document.body.classList.add('dc-locked');
+ document.addEventListener('dc-unlock',()=>{
+  tagged.forEach(s=>{s.classList.remove('dc-after');s.removeAttribute('aria-hidden')});
+  document.body.classList.remove('dc-locked');
+  window.dispatchEvent(new Event('resize'));
+ },{once:true});
 })();

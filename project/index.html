@@ -8,8 +8,8 @@
   </title>
   <!-- Google Apps Script：將 content 內的空白換成正式部署網址（以 /exec 結尾）。 -->
   <meta name="comments-api" content="https://script.google.com/macros/s/AKfycbxAU_iRsYLfKRu4UfUUUF6spncqNXCUBRUTmZ7t_Sfew2Iqota_O1Ngvd0PwYkG9SoSkg/exec"/>
-  <link href="style.css?v=15.8" rel="stylesheet"/>
-  <script defer="" src="app.js?v=14.9">
+  <link href="style.css?v=16.0" rel="stylesheet"/>
+  <script defer="" src="app.js?v=15.0">
   </script>
  </head>
  <body>
@@ -557,7 +557,8 @@
        </section>
       </article>
      </div>
-     <div class="rescue-scene" id="rescue-scene">
+     <div class="rescue-hold" aria-hidden="true"></div>
+<div class="rescue-scene" id="rescue-scene">
       <div aria-hidden="true" class="rescue-backdrop">
        <div class="rescue-image">
        </div>
@@ -587,9 +588,7 @@
      <div class="wrap editorial-wrap six-text-wrap rescue-follow">
       <article class="editorial-copy episode-six-copy">
        <section class="six-topic" id="six-topic-3">
-        <h2>
-         觀眾真的有全神貫注嗎？
-        </h2>
+        
         <div class="attention-game" id="attention-game">
          <iframe allow="autoplay; fullscreen" id="attention-frame" sandbox="allow-scripts allow-same-origin" src="assets/game-new.html?v=14.1" title="觀眾注意力互動小遊戲">
          </iframe>
@@ -870,7 +869,25 @@
         <p>
          效率提高了，問題也跟著出現。首先是創作者的工作內容變了。AI生成結果隨機，想要一張符合劇情的好畫面，就像在卡牌遊戲裡抽稀有卡，中國業界因此把這項工作叫做「抽卡」：一次又一次輸入提示詞、大量生成圖片、逐格挑出能用的畫面。張藍姍形容，這種勞動比較接近生產線上的品管員，而不是藝術創作者。
         </p>
-        <div class="drawcard-lab">
+        <div class="compare-lab" id="compare-lab">
+          <div class="drawcard-head">
+           <strong>
+            生成差異
+           </strong>
+          </div>
+          <div class="compare-grid" id="compare-grid">
+           <div class="compare-mid">
+            <p class="compare-mid-k">
+             同一個角色，兩次生成
+            </p>
+            <p>
+             左右拖曳滑桿，比較兩次生成結果：髮型、服裝、道具、神情，每次都可能不一樣。
+            </p>
+           </div>
+          </div>
+         </div>
+        <div class="drawcard-lab"><div class="drawcard-rules"><b>遊戲說明</b><p>集滿四張銀卡，解鎖後面的內容。</p><p>按「再抽一次」開始抽卡。</p></div>
+
          <div class="drawcard-head">
           <strong>
            抽卡勞動模擬
@@ -888,24 +905,7 @@
            銀卡 0／4　已抽 0 次
           </p>
          </div>
-         <div class="compare-lab" id="compare-lab">
-          <div class="drawcard-head">
-           <strong>
-            生成差異
-           </strong>
-          </div>
-          <div class="compare-grid" id="compare-grid">
-           <div class="compare-mid">
-            <p class="compare-mid-k">
-             同一個角色，兩次生成
-            </p>
-            <p>
-             左右拖曳滑桿，比較兩次生成結果：髮型、服裝、道具、神情，每次都可能不一樣。
-            </p>
-           </div>
-          </div>
-         </div>
-        <div class="dc-gate" id="dc-gate">
+         <div class="dc-gate" id="dc-gate">
          <div class="dc-gate-body" id="dc-gate-body">
          <p>
          不過A小姐認為，關鍵在於人投入了多少。她把用AI創作的人分成兩種：一種是把兩三句話丟給AI，生出來沒問題就算了；另一種是自己寫劇本、畫分鏡，像導演一樣描述每個畫面在幾分幾秒該怎麼呈現。她認為後者保留了「思考與糾結的過程」，價值也比較高。
@@ -929,7 +929,7 @@
          <div class="dc-gate-lock" id="dc-gate-lock">
           <svg aria-hidden="true" height="22" viewbox="0 0 24 24" width="22"><rect fill="none" height="10" rx="2" stroke="currentColor" stroke-width="2" width="14" x="5" y="11"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
           <strong>集滿四張銀卡，解鎖後面的內容</strong>
-          <span id="dc-gate-hint">上方「抽卡勞動模擬」，按「再抽一次」。</span>
+          <span id="dc-gate-hint">請回到上方「抽卡勞動模擬」，按「再抽一次」。</span>
          </div>
         </div>
         <div aria-label="娛樂類 App 榜單分布" class="rv-pages" id="rv-pages">
