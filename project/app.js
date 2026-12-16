@@ -27,24 +27,65 @@ let active=-1,queued=false;function update(){queued=false;const h=innerHeight,hi
  if(grid&&btn){
   // 依照實際圖片內容修改這份清單；檔名及描述一一對應。
   const pool=[
+   ['compare-01-a','場景吻合','教室與角色設定相符','可用畫面'],
    ['001','角色一致','五官與服裝都穩定','可用畫面'],['002','構圖成功','鏡位與提示詞相符','可用畫面'],['003','情緒到位','人物表情符合需求','可用畫面'],
    ['004','人物不一致','相貌與設定不同','需重做'],['005','人物不一致','角色五官與設定不同','需重做'],['006','人物不一致','角色外觀不一致','需重做'],
    ['007','手部瑕疵','手部形態不自然','需修整'],['008','肢體瑕疵','肢體形態不自然','需修整'],
    ['009','服裝不符','古裝與現代街景不搭','需重做'],
    ['011','場景不符','說好是辦公室，卻在古建築庭院','需重做'],['012','構圖不符','鏡位與需求不同','需修整']
   ];
-  function shuffle(){
-   const fixed=[...grid.querySelectorAll(".compare-card")];grid.replaceChildren();const arr=[...pool];for(let i=arr.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[arr[i],arr[k]]=[arr[k],arr[i]];}
-   arr.slice(0,2).forEach(([id,title,desc,quality],idx)=>{
-    const card=document.createElement('article');card.className='drawcard-card';
-    card.innerHTML=`<div class="drawcard-thumb"><span>圖片 ${id} 預留</span></div><div class="drawcard-meta"><strong>${title}</strong><p>${desc}</p><span class="drawcard-quality">${quality}</span></div>`;
-    const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=title;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/dc-${id}.jpg`;thumb.prepend(img);grid.append(card);
-   });
-   if(fixed.length){grid.append(...fixed);return;}
-   for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');grid.append(card);}
-
+  // 隨機抽卡：抽到「可用」的卡會變成銀卡並鎖定，集滿四張銀卡才算成功，解鎖後面的內容。
+  const note=document.getElementById('drawcard-note'),gate=document.getElementById('dc-gate'),gateBody=document.getElementById('dc-gate-body'),gateHint=document.getElementById('dc-gate-hint');
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SLOTS=4;let slots=[],tries=0,dry=0,done=false;
+  if(gate){gate.classList.add('is-locked');if(gateBody)gateBody.setAttribute('inert','');}
+  const good=it=>it[3]==='可用畫面';
+  function makeCard(it){
+   const [id,title,desc]=it;const card=document.createElement('article');card.className='drawcard-card';
+   card.innerHTML=`<div class="drawcard-thumb"><span>圖片 ${id} 預留</span></div><div class="drawcard-meta"><strong>${title}</strong><p>${desc}</p></div>`;
+   const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=title;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/dc-${id}.jpg`;thumb.prepend(img);
+   return card;
   }
-  btn.addEventListener('click',shuffle); shuffle();
+  function goSilver(card){setTimeout(()=>card.classList.add('silver'),reduce?0:650);}
+  function status(){
+   const g=slots.filter(s=>s.silver).length;
+   if(note)note.textContent=done?`四張銀卡集滿，一共抽了 ${tries} 次。後面的內容解鎖了。`:`銀卡 ${g}／${SLOTS}　已抽 ${tries} 次　（銀卡會保留，其他的繼續抽）`;
+  }
+  function unlock(){
+   done=true;btn.disabled=true;btn.textContent='已集滿';
+   if(gate){gate.classList.remove('is-locked');gate.classList.add('is-open');if(gateBody)gateBody.removeAttribute('inert');}
+   status();
+  }
+  function draw(){
+   const shown=new Set(slots.filter(s=>s.silver).map(s=>s.it[0]));
+   const open=[];slots.forEach((s,i)=>{if(!s.silver)open.push(i)});
+   let cand=pool.filter(p=>!shown.has(p[0]));
+   for(let n=cand.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[cand[n],cand[k]]=[cand[k],cand[n]];}
+   // 連續好幾次都抽不到銀卡時，補一張保底，避免玩家卡太久。
+   if(dry>=3&&!cand.slice(0,open.length).some(good)){const gi=cand.findIndex(good);if(gi>-1){const [g]=cand.splice(gi,1);cand.unshift(g);}}
+   let gained=0;
+   open.forEach((slotIdx,n)=>{
+    const it=cand[n],card=makeCard(it);
+    const old=slots[slotIdx]&&slots[slotIdx].card;
+    if(old&&old.parentNode===grid)grid.replaceChild(card,old);else grid.append(card);
+    slots[slotIdx]={it,card,silver:good(it)};
+    if(good(it)){gained++;goSilver(card);}
+   });
+   dry=gained?0:dry+1;
+  }
+  function pull(){
+   if(done)return;tries++;
+   if(!slots.length){grid.replaceChildren();slots=Array.from({length:SLOTS},()=>({silver:false}));}
+   draw();status();
+   if(slots.every(s=>s.silver))setTimeout(unlock,reduce?0:1100);
+  }
+  btn.addEventListener('click',pull);pull();
+ }
+
+ // 生成差異：獨立一塊，兩組左右拖曳比較
+ const cg=document.getElementById('compare-grid');
+ if(cg&&!cg.querySelector('.compare-card')){
+  for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');cg[n===1?'prepend':'append'](card);}
  }
 })();
 
@@ -463,7 +504,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
 /* v14.0：互動區塊釘住（sticky top）——捲到時停留一段，不會一下滑掉 */
 (function(){
   const HEADER=58, DWELL=.6;                 // 頁首高度；停留距離＝可視高度的 60%
-  const targets=['.sync-feed','figure.tp','.rv','.attention-game','.drawcard-lab'];
+  const targets=['.sync-feed','figure.tp','.rv','.attention-game','.drawcard-lab','.compare-lab'];
   function wrap(el){
     if(!el||el.closest('.pin-track')) return;
     const track=document.createElement('div'); track.className='pin-track';
@@ -488,4 +529,116 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
     setTimeout(layout,800); setTimeout(layout,2500);       // 圖片與影片載入後高度可能變動
   }
   if(document.readyState==='loading') addEventListener('DOMContentLoaded',()=>setTimeout(init,0)); else setTimeout(init,0);
+})();
+
+// v15.3：章節封面視差。滑鼠往右→鏡頭左移（背景往右），反之亦然；觸控裝置改成緩慢自動漂移；捲動時背景稍慢於文字。
+(()=>{
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const els=[...document.querySelectorAll('section.chapter-title[aria-label], .title-banner')];
+ if(!els.length) return;
+ const noHover=window.matchMedia&&matchMedia('(hover: none)').matches;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const S=els.map(el=>({el,nx:0,ny:0,x:0,y:0,vis:false,banner:el.classList.contains('title-banner')}));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const s=S.find(o=>o.el===e.target);if(s)s.vis=e.isIntersecting}),{threshold:0});
+ S.forEach(s=>{
+  io.observe(s.el);
+
+ });
+ // 用整個視窗的滑鼠位置，避免被左右浮動元素擋住而中斷。
+ let mx=-1,my=-1;window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;},{passive:true});document.addEventListener('mouseleave',()=>{mx=-1;my=-1;});
+ let t0=performance.now();
+ function tick(now){
+  requestAnimationFrame(tick);
+  if(document.hidden) return;
+  const tt=(now-t0)/1000;
+  for(const s of S){
+   if(!s.vis) continue;
+   const r=s.el.getBoundingClientRect(),W=r.width,H=r.height;
+   let nx=0,ny=0;
+   if(mx>=0&&my>=r.top&&my<=r.bottom){nx=clamp(mx/innerWidth-.5,-.5,.5);ny=clamp((my-r.top)/H-.5,-.5,.5);}
+   if(noHover){nx=Math.sin(tt/4.2)*.38;ny=Math.cos(tt/5.6)*.18;}
+   const off=(r.top+H/2)-innerHeight/2;
+   const sy=s.banner?0:clamp(-off*.05,-H*.03,H*.03);
+   const tx=nx*.12*W*(s.banner?.8:1);
+   const ty=ny*.05*H+sy;
+   s.x+=(tx-s.x)*.085;s.y+=(ty-s.y)*.085;
+   s.el.style.setProperty('--px',s.x.toFixed(2)+'px');
+   s.el.style.setProperty('--py',s.y.toFixed(2)+'px');
+  }
+ }
+ requestAnimationFrame(tick);
+})();
+
+// v15.4：章節標記、小標配色、章節交界的漫畫漸層。
+(()=>{
+ const main=document.querySelector('main');if(!main)return;
+ const kids=[...main.children];let ch=0;
+ kids.forEach(el=>{
+  if(el.matches('section.chapter-title[aria-label]')){ch++;el.dataset.chapter=ch;return;}
+  if(ch&&el.matches('section.episode')&&!el.matches('.ending-section,.references-section'))el.dataset.chapter=ch;
+ });
+ // 小標：每章不同顏色；依原本文字亮暗選擇淺底或深底的色階。
+ const SKIP='.tp-title,.rv-title,.sync-feed h3,.sync-device h4,.chapter-title h2';
+ main.querySelectorAll('[data-chapter] h2,[data-chapter] h3').forEach(h=>{
+  if(h.closest('section.chapter-title')||h.matches(SKIP)||h.closest('.sync-feed')||!h.textContent.trim())return;
+  const m=getComputedStyle(h).color.match(/\d+/g)||[0,0,0];const lum=(+m[0]+ +m[1]+ +m[2])/3;
+  h.classList.add(lum>150?'sub-acc-d':'sub-acc');
+ });
+ // 交界：封面前後插入零高度的柔霧帶；只落在封面「沒有字」的上下緣，字出現前會先淡出。
+ const bg=el=>getComputedStyle(el).backgroundColor;
+ const real=el=>el&&!el.matches('.comic-band')&&el.getBoundingClientRect().height>100;
+ const mk=(dir,color)=>{const b=document.createElement('div');b.className='comic-band '+dir;b.setAttribute('aria-hidden','true');b.innerHTML='<div class="cf" style="--c:'+color+'"><i class="bl"></i><i class="sm"></i></div>';return b;};
+ [...main.children].forEach((el,i,arr)=>{
+  if(!el.matches('section.chapter-title[aria-label]'))return;
+  let prev=null;for(let k=i-1;k>=0;k--){if(real(arr[k])){prev=arr[k];break}}
+  const next=arr[i+1];
+  if(prev&&!prev.matches('section.chapter-title'))main.insertBefore(mk('down',bg(prev)),el);   // 上一章內容 → 這章封面
+  if(next&&real(next))main.insertBefore(mk('up',bg(next)),next);                              // 封面 → 這章內容
+ });
+})();
+
+// v15.5：分鏡表逐格「畫」出來。
+(()=>{
+ const sb=document.getElementById('storyboard');if(!sb)return;
+ if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window))return;
+ sb.classList.add('sb-anim');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
+ sb.querySelectorAll('.sb-row').forEach(r=>io.observe(r));
+})();
+
+// v15.6：分鏡表紙張邊緣做成不規則（手撕感），三張紙各自不同。
+(()=>{
+ const sb=document.getElementById('storyboard');if(!sb)return;
+ const mk=(seed,amp,n)=>{
+  let s=seed;const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+  const edge=()=>{const a=[];let v=r()*amp;for(let i=0;i<=n;i++){v+=(r()-.5)*amp*.9;v=Math.max(0,Math.min(amp,v));if(r()<.08)v=r()*amp*1.6;a.push(Math.min(amp*1.6,v))}return a};
+  const T=edge(),R=edge(),B=edge(),L=edge(),p=[];
+  for(let i=0;i<=n;i++)p.push((i/n*100).toFixed(2)+'% '+T[i].toFixed(1)+'px');
+  for(let i=1;i<=n;i++)p.push('calc(100% - '+R[i].toFixed(1)+'px) '+(i/n*100).toFixed(2)+'%');
+  for(let i=n-1;i>=0;i--)p.push((i/n*100).toFixed(2)+'% calc(100% - '+B[i].toFixed(1)+'px)');
+  for(let i=n-1;i>0;i--)p.push(L[i].toFixed(1)+'px '+(i/n*100).toFixed(2)+'%');
+  return 'polygon('+p.join(',')+')';
+ };
+ const set=(el,seed,amp)=>{if(el)el.style.clipPath=mk(seed,amp,44)};
+ set(sb,11,6);set(document.querySelector('.sb-under.u1'),23,7);set(document.querySelector('.sb-under.u2'),37,8);
+})();
+
+// v15.7：封面的字在柔霧／簾幕靠近前先淡出，避免霧蓋在字上。
+(()=>{
+ const covers=[...document.querySelectorAll('section.chapter-title[aria-label]')];
+ const items=covers.map(c=>({c,band:c.nextElementSibling&&c.nextElementSibling.matches('.comic-band.up')?c.nextElementSibling:null,kids:[...c.children]})).filter(o=>o.band);
+ if(!items.length)return;
+ let tick=false;
+ const run=()=>{tick=false;
+  items.forEach(o=>{
+   const cr=o.c.getBoundingClientRect();if(cr.bottom<0||cr.top>innerHeight){return}
+   const fog=o.band.querySelector('.cf').offsetHeight;
+   const fogTop=o.band.getBoundingClientRect().top-fog;
+   let tb=0;o.kids.forEach(k=>{tb=Math.max(tb,k.getBoundingClientRect().bottom)});
+   const p=Math.max(0,Math.min(1,(tb+24-fogTop)/110));
+   o.kids.forEach(k=>{k.style.opacity=(1-p).toFixed(3)});
+  });
+ };
+ const req=()=>{if(!tick){tick=true;requestAnimationFrame(run)}};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);run();
 })();
