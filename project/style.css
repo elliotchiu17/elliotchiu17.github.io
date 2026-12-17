@@ -310,7 +310,7 @@ body.opening-rail .v11-opening .wall-sticky{padding-right:calc(var(--v9-rail,300
 .v11-opening #wordwall .word.on{opacity:1;text-shadow:0 0 12px color-mix(in srgb,var(--genre) 45%,transparent)}
 .v11-opening #wordwall .word.all{opacity:.66}
 .v11-opening #wordwall .v11-word{display:inline-block}
-.time-entry-wrap{padding-bottom:32px}.time-intro-copy h2{margin-bottom:28px}.time-intro-copy .time-survey{margin:26px 0}
+.time-entry-wrap{padding-bottom:32px}.report-shell .time-entry-wrap{padding-bottom:36px}.time-intro-copy .time-hook{margin:44px 0 0;padding-top:28px;border-top:1px solid #0000001f;font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.6}.time-intro-copy h2{margin-bottom:28px}.time-intro-copy .time-survey{margin:26px 0}
 .feed-demo-standalone{margin:0;padding:46px 5vw 56px}.feed-heading-wrap{max-width:920px;margin:0 auto 14px}.feed-standalone-title{font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(2rem,3vw,3rem);margin:0 0 10px}.feed-standalone-subtitle{margin:0;color:#c1baaf;font-size:1rem}
 .ceo-storyboard-triple{min-height:470svh}.ceo-storyboard-triple .ceo-reading-step{min-height:calc(100svh - 50px + 160px)}
 .ceo-storyboard-triple .ceo-panel h3{margin-bottom:20px}
@@ -323,12 +323,11 @@ body.opening-rail .v11-opening .wall-sticky{padding-right:calc(var(--v9-rail,300
 .highlight-term:hover,.highlight-term:focus-visible{background:linear-gradient(transparent 30%, color-mix(in srgb,var(--hl) 95%, transparent) 30%, color-mix(in srgb,var(--hl) 95%, transparent) 92%, transparent 92%)}
 .highlight-mark.passive{cursor:default}
 .term-popovers{display:grid;gap:14px;margin:18px 0 22px}.term-popover{border:1px solid #dbcda7;background:#fffdf3;border-radius:14px;padding:18px 20px;box-shadow:0 10px 24px rgba(0,0,0,.07)}.term-popover h3{font-size:1.18rem;margin:0 0 10px;color:#443b2d}.term-popover p{margin:0;color:#4c4640;line-height:1.9}
-.pipeline-story{margin:1.5rem 0 2rem}.pipeline-shell{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:34px;align-items:start}.pipeline-sticky{position:sticky;top:30px}.pipeline-tip{font-size:13px;letter-spacing:.08em;color:#745f4e;margin:0 0 14px}.pipeline-visual{display:grid;gap:12px}.pipeline-step{border:1px solid #d0c7bb;background:#f6f3ed;border-radius:18px;padding:18px 16px;transform:scale(.97);opacity:.45;transition:transform .35s ease,opacity .35s ease,box-shadow .35s ease,border-color .35s ease}.pipeline-step p{margin:14px 0 0;font-size:15px;line-height:1.65}.pipeline-copy-flow{display:grid;gap:24px}.pipeline-copy-step{min-height:66vh;border-left:2px solid #dbd2c7;padding:0 0 0 22px}.pipeline-copy-step h4{font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(1.55rem,2vw,2rem);margin:0 0 16px;color:#282421}.pipeline-copy-step p{margin:0;font-size:1.08rem;line-height:1.95}.pipeline-mini{font-size:.86rem;letter-spacing:.16em;color:#7c6655;margin:0 0 10px}
-#pipeline-story[data-active-step="1"] .pipeline-step[data-step="1"],#pipeline-story[data-active-step="2"] .pipeline-step[data-step="2"],#pipeline-story[data-active-step="3"] .pipeline-step[data-step="3"],#pipeline-story[data-active-step="4"] .pipeline-step[data-step="4"]{opacity:1;transform:scale(1);border-color:#8f7765;box-shadow:0 18px 32px rgba(83,66,50,.12)}
+.pipeline-story{margin:1.5rem 0 2rem}
 .rankboard{margin-top:30px;padding:26px;border:1px solid #d7d0c4;border-radius:24px;background:#fbfaf6}.rankboard-head h4{font-family:'Noto Serif TC','Songti TC',serif;font-size:clamp(1.6rem,2.2vw,2.2rem);margin:0 0 10px;color:#2a2520}.rankboard-head p{margin:0;color:#4d4640;line-height:1.9}.rank-legend{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 22px;font-size:14px;color:#564d45}.rank-legend span{display:flex;align-items:center;gap:8px}.rank-swatch{display:inline-block;width:14px;height:14px;border-radius:4px}.rank-swatch.short,.rank-bar .short,.rank-cell.short{background:var(--rank-a)}.rank-swatch.ai-short,.rank-bar .ai-short,.rank-cell.ai-short{background:var(--rank-b)}.rank-swatch.ai-chat,.rank-bar .ai-chat,.rank-cell.ai-chat{background:var(--rank-c)}.rank-swatch.other,.rank-bar .other,.rank-cell.other{background:var(--rank-d)}
 .rank-bars{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rank-bar-card{padding:18px;border-radius:18px;background:#f3efe7;border:1px solid #d6ccbf}.rank-bar-card h5,.rank-matrix-head h5{font-size:1.1rem;margin:0 0 12px;color:#2f2a24}.rank-bar{display:flex;min-height:56px;border-radius:14px;overflow:hidden}.rank-bar span{width:var(--w);display:grid;place-items:center;padding:6px 10px;font-weight:700;font-size:13px;color:#1f1a15;text-align:center}.rank-bar .short,.rank-bar .ai-short{color:#1e1813}.rank-bar-note{margin:12px 0 0;font-size:14px;color:#5a5047;line-height:1.7}.rank-matrices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.rank-matrix-card{padding:18px;border-radius:18px;background:#f3efe7;border:1px solid #d6ccbf}.rank-matrix-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:12px}.rank-matrix-head span{font-size:12px;color:#6c6258}.rank-matrix{display:grid;grid-template-columns:repeat(15,1fr);gap:6px}.rank-cell{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#241f1a;border:1px solid rgba(0,0,0,.06)}
-@media(max-width:980px){.pipeline-shell,.rank-bars,.rank-matrices{grid-template-columns:1fr}.pipeline-copy-step{min-height:48vh}.ceo-storyboard-triple .ceo-panel{width:100%}.ceo-storyboard-triple{min-height:auto}}
-@media(max-width:850px){.feed-demo-standalone{padding:30px 4vw 42px}.ceo-storyboard-triple .ceo-reading-step{padding:26px 5% 88px}.pipeline-sticky{position:relative;top:auto}.pipeline-copy-step{min-height:0;padding-left:16px}.rank-matrix{grid-template-columns:repeat(9,1fr)}}
+@media(max-width:980px){.rank-bars,.rank-matrices{grid-template-columns:1fr}.ceo-storyboard-triple .ceo-panel{width:100%}.ceo-storyboard-triple{min-height:auto}}
+@media(max-width:850px){.feed-demo-standalone{padding:30px 4vw 42px}.ceo-storyboard-triple .ceo-reading-step{padding:26px 5% 88px}.rank-matrix{grid-template-columns:repeat(9,1fr)}}
 
 /* v11.7 */
 .v11-opening #wordwall .word.on{color:var(--genre)!important;opacity:1;text-shadow:0 0 12px var(--genre)}
@@ -339,24 +338,16 @@ body.opening-rail .v11-opening .wall-sticky{padding-right:calc(var(--v9-rail,300
 #six-topic-3 .term-popover{background:#faf6eb;color:#352c24}
 #six-topic-3 .term-popover p,#six-topic-3 .term-popover h3{color:#352c24!important;text-shadow:none!important}
 .term-popover[hidden]{display:none!important}.term-popovers:not(:has(.term-popover:not([hidden]))){display:none}
-.pipeline-visual{gap:8px}.pipeline-step{padding:10px 14px}.pipeline-step .flow-card-head{min-height:32px}.pipeline-step .flow-card-head span{height:32px;width:32px;flex-basis:32px;font-size:20px;border-radius:50%}.pipeline-step p{margin:5px 0 0;font-size:clamp(13px,1.3vw,16px);line-height:1.4}.pipeline-tip{margin-bottom:8px}.pipeline-copy-step{min-height:clamp(180px,36vh,320px)}.pipeline-copy-flow{gap:12px}
 .rank-bars,.rank-matrices{grid-template-columns:minmax(0,1fr)}.rank-bar-card,.rank-matrix-card{min-width:0}.rank-bar{height:46px;min-height:46px}.rank-bar span{width:auto;min-width:0;padding:0}.rank-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:16px}.rank-details>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px}.rank-details strong{margin-left:auto;font-variant-numeric:tabular-nums}.rank-matrix{grid-template-columns:repeat(15,minmax(0,1fr));gap:6px}.rank-cell{border-radius:5px}.rank-data-note{font-size:14px!important;color:#6c6258;margin-top:20px}.rankboard{min-width:0;max-width:100%}.rank-matrix-head{flex-wrap:wrap}
 #comment-finale{min-height:100svh;padding:0 6vw}#comment-finale .comment-finale-sticky{visibility:visible!important;position:relative;top:auto;min-height:100svh;padding:80px 0 100px;max-width:1000px;margin:auto}#final-comments{margin:28px 0}#reader-form{display:grid;gap:12px;margin-top:30px}#reader-form label{font-family:var(--serif);font-size:26px;font-weight:700}#reader-form textarea{font:inherit;background:#27282b;border:1px solid #777;color:#f2eee6;border-radius:10px;padding:16px;min-height:120px;resize:vertical}#reader-form button{justify-self:end;border:0;background:#ddd6c9;color:#252321;border-radius:8px;padding:8px 28px;font-weight:700}#reader-form small{color:#bcb7af;font-size:13px}#reader-comments{display:grid;gap:12px}#reader-comments p{white-space:pre-wrap;overflow-wrap:anywhere}.credits{position:relative;z-index:2;background:#e9e5de;color:#292421;padding:55px 20px;text-align:center;justify-content:center}
-@media(max-height:720px) and (min-width:851px){.pipeline-step{padding:7px 12px}.pipeline-step p{font-size:12px}.pipeline-visual{gap:6px}.pipeline-tip{font-size:12px}.pipeline-sticky{top:12px}}
-@media(max-width:850px){.pipeline-copy-step{min-height:0}.rank-details{grid-template-columns:1fr}.rank-matrix{gap:4px}.rankboard{padding:15px}.rank-matrix-card,.rank-bar-card{padding:12px}#comment-finale .comment-finale-sticky{padding-top:45px}}
-
+@media(max-width:850px){.rank-details{grid-template-columns:1fr}.rank-matrix{gap:4px}.rankboard{padding:15px}.rank-matrix-card,.rank-bar-card{padding:12px}#comment-finale .comment-finale-sticky{padding-top:45px}}
 /* v11.8 — 舒展工序卡片、縮短章節留白、獨立評論頁 */
-.pipeline-sticky{top:20px}.pipeline-visual{gap:clamp(9px,1.5vh,16px)}
-.pipeline-step{padding:clamp(13px,2.25vh,24px) 19px;min-height:clamp(90px,17vh,140px);display:flex;flex-direction:column;justify-content:center}
-.pipeline-step .flow-card-head{min-height:36px}.pipeline-step .flow-card-head span{width:36px;height:36px;flex-basis:36px;font-size:23px}
-.production-copy .pipeline-step p{margin:8px 0 0;font-size:clamp(15px,1.2vw,18px);line-height:1.45}.pipeline-tip{margin:0 0 14px;line-height:1.5}
-@media(min-width:851px) and (max-height:760px){.pipeline-sticky{top:8px}.pipeline-step{min-height:0;padding:clamp(9px,1.8vh,15px) 16px}.pipeline-visual{gap:8px}.pipeline-tip{margin-bottom:8px}}
 .production-copy .module-drawcard{margin-bottom:0}.report-shell .production-report-wrap{padding-bottom:30px}#ep-data{padding-bottom:0;min-height:0}#ep9 .editorial-wrap{padding-top:42px}.rankboard{margin-bottom:0}
 #ep13{padding-bottom:0;min-height:0}#ep13 .wrap{padding-bottom:0}.ending-breath{height:clamp(24px,6vh,60px)}#ep14 .wrap{padding-top:38px;padding-bottom:48px}
 #comment-finale{padding:0 6vw 0;min-height:100svh;display:flex;flex-direction:column}#comment-finale .comment-finale-sticky{flex:1;width:100%;min-height:0;padding:55px 0 40px}
 #comment-finale .credits{position:sticky;bottom:0;z-index:22;margin:0 -6vw;width:calc(100% + 12vw);background:#191a1d;color:#e9e5de;border-top:1px solid #ffffff25;padding:12px 16px;font-size:clamp(14px,1.15vw,18px);line-height:1.5;min-height:44px}
 body.in-comments .player{visibility:hidden;pointer-events:none}body.in-comments .episode-rail{visibility:hidden!important;pointer-events:none!important}
-@media(max-width:850px){.pipeline-step{min-height:100px}.pipeline-sticky{position:relative;top:auto}#comment-finale .comment-finale-sticky{padding:42px 0 30px}}
+@media(max-width:850px){#comment-finale .comment-finale-sticky{padding:42px 0 30px}}
 
 /* v11.9 — 三段總裁分鏡：圖片左／右／左，文字右／左／右 */
 #ceo-storyboard.ceo-storyboard-triple{min-height:0;height:auto;}
@@ -365,18 +356,6 @@ body.in-comments .player{visibility:hidden;pointer-events:none}body.in-comments 
 #ceo-storyboard .ceo-reading-step:last-child{padding-bottom:clamp(40px,7vh,85px);min-height:calc(100svh - 50px);}
 #ceo-storyboard[data-active-step="1"] .ceo-gradient,#ceo-storyboard[data-active-step="3"] .ceo-gradient{background:linear-gradient(90deg,transparent 0%,transparent 39%,#070b1040 49%,#070b10dc 69%,#070b10f5 100%);}
 #ceo-storyboard[data-active-step="2"] .ceo-gradient{background:linear-gradient(90deg,#070b10f5 0%,#070b10dc 31%,#070b1040 51%,transparent 61%,transparent 100%);}
-/* 四道工序：將上下導覽列之間的剩餘高度平均分配給四格。 */
-@media(min-width:981px){
- #pipeline-story .pipeline-sticky{top:16px;height:calc(100svh - 54px - 32px);display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;}
- #pipeline-story .pipeline-tip{flex:0 0 auto;margin:0 0 clamp(12px,2.2vh,24px);font-size:clamp(14px,1.25vw,19px);line-height:1.5;}
- #pipeline-story .pipeline-visual{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(10px,1.65vh,18px);}
- #pipeline-story .pipeline-step{box-sizing:border-box;min-height:0;height:100%;padding:clamp(8px,1.7vh,24px) 20px;justify-content:center;}
- #pipeline-story .pipeline-step .flow-card-head{min-height:0;}
- #pipeline-story .pipeline-step .flow-card-head span{width:clamp(30px,4.8vh,46px);height:clamp(30px,4.8vh,46px);flex-basis:clamp(30px,4.8vh,46px);font-size:clamp(20px,2.9vh,27px);}
- #pipeline-story .pipeline-step p{margin:clamp(4px,1vh,10px) 0 0;font-size:clamp(14px,1.2vw,18px);line-height:1.4;}
-}
-@media(min-width:981px) and (max-height:540px){#pipeline-story .pipeline-sticky{height:auto;position:relative;top:auto;}#pipeline-story .pipeline-visual{grid-template-rows:repeat(4,minmax(86px,auto));}}
-@media(max-width:980px){#pipeline-story .pipeline-sticky{position:relative;top:auto;height:auto;}#pipeline-story .pipeline-step{min-height:110px;}}
 @media(max-width:850px){#ceo-storyboard .ceo-reading-step:last-child{min-height:0;padding-bottom:42px;}#ceo-storyboard .ceo-panel{width:100%;}}
 
 
@@ -426,7 +405,7 @@ body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
 .title-banner{position:relative;isolation:isolate;overflow:hidden}.title-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:url('assets/cover.gif?v=13.1') center/cover no-repeat}.title-banner h1{position:relative;z-index:1;text-shadow:0 2px 18px #0009}
 .sync-feed{background:#111519;color:#eee9df;padding:48px 4vw 56px;text-align:center}.sync-feed h3{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);margin:0 0 28px}.sync-devices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,40px);max-width:960px;margin:auto}.sync-device{min-width:0}.sync-device h4{font-size:clamp(12px,1.8vw,22px);margin:0 0 12px;color:#eee9df}.sync-phone{border:2px solid #747477;border-radius:clamp(13px,2.2vw,30px);padding:5px;background:#050608;touch-action:none;cursor:ns-resize;overflow:hidden}.sync-screen{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:clamp(9px,1.6vw,24px);background:#272b31}.sync-screen video,.sync-overlay,.sync-ui,.sync-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.sync-screen video{object-fit:cover}.sync-overlay,.sync-ui{pointer-events:none}.sync-overlay[hidden],.sync-ui[hidden],.sync-placeholder[hidden]{display:none!important}.sync-placeholder{display:grid;place-items:center;color:#aaa;font-size:clamp(9px,1.4vw,15px)}.sync-ui{color:#fff;text-shadow:0 1px 5px #000;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:clamp(8px,1.25vw,15px);padding:7% 6%;background:linear-gradient(#0007,transparent 24%,transparent 70%,#0009)}.sync-ui-actions{margin-left:auto;line-height:1.7;font-size:clamp(13px,2.3vw,25px)}.sync-ui-bottom{max-width:84%;line-height:1.5}.sync-ui-top{font-weight:700}.sync-hint{margin:22px 0 12px;color:#cfc5b8;font-size:clamp(13px,1.4vw,17px)}.sync-controls{display:flex;justify-content:center;gap:10px}.sync-controls button{border:1px solid #a9a29a;background:transparent;border-radius:8px;color:#eee9df;padding:8px 15px;cursor:pointer}.sync-feed #sync-status{font-size:13px;color:#bcb5aa;margin:8px 0 0}
 .report-shell .references-section .wrap{width:min(860px,88%);max-width:860px;margin-inline:auto!important;padding-inline:0!important;transform:none!important}.references-section .reference-list{width:100%;max-width:none}
-.drawcard-thumb,.compare-view{aspect-ratio:5/7}.compare-view{position:relative;overflow:hidden;background:#272c33;color:#eee9df}.compare-layer{position:absolute;inset:0;display:grid;place-items:center;background:#30343a}.compare-layer.after{clip-path:inset(0 0 0 var(--split));background:#48454a}.compare-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.compare-layer img[hidden]{display:none}.compare-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none}.compare-line::after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#252525;padding:7px 10px;box-shadow:0 2px 10px #0008}.compare-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.compare-view:focus-within{outline:2px solid #aa8b60;outline-offset:3px}
+.drawcard-thumb,.compare-view{aspect-ratio:5/7}.compare-view{position:relative;overflow:hidden;background:#272c33;color:#eee9df}.compare-layer{position:absolute;inset:0;display:grid;place-items:center;background:#30343a}.compare-layer.after{clip-path:inset(0 0 0 var(--split));background:#48454a}.compare-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.compare-layer img[hidden]{display:none}.compare-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none}.compare-line::after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#252525;padding:7px 10px;box-shadow:0 2px 10px #0008}.compare-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.compare-line{transition:left .08s linear}.compare-layer.after{transition:clip-path .08s linear}.compare-view:focus-within{outline:2px solid #aa8b60;outline-offset:3px}
 .interview-reveal.reveal-ready{opacity:0;transform:translateX(36px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}.portrait-right .interview-reveal.reveal-ready{transform:translateX(-36px)}.interview-reveal.reveal-ready.entered{opacity:1;transform:none}.interview-row{overflow:hidden}.attention-game iframe{height:clamp(560px,80svh,900px);width:100%;display:block!important;background:#12100f}.game-direct{margin-top:12px;font-size:14px}
 @media(max-width:600px){.sync-feed{padding-inline:10px}.sync-devices{gap:6px}.sync-phone{padding:2px}.sync-ui{font-size:8px}.sync-ui-actions{font-size:12px}.attention-game iframe{height:760px}}@media(prefers-reduced-motion:reduce){.interview-reveal.reveal-ready{opacity:1;transform:none;transition:none}.title-banner::before{background-image:none}}
 
@@ -559,8 +538,13 @@ body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
 .fraud-dismiss{position:absolute;right:10px;top:9px;width:30px;height:30px;border:0;border-radius:50%;background:#dedbd5;color:#45413c;font-size:21px;line-height:1}
 .fraud-swipe-hint{margin:0;text-align:center;color:#fff;background:#222d;padding:5px 13px;justify-self:center;border-radius:20px;font-size:.82rem;opacity:0}
 #fraud-notifications.is-visible .fraud-swipe-hint{opacity:1}
-.pay-shell-copy #pay-demo{color:#242321;background:#ddd6c9;padding:12px 18px;border-radius:7px;font-weight:800}
 .pay-shell-copy>span{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2vw,27px);color:#f0ece4}
+/* Paywall mock: cliffhanger hook, big price, deliberately faint auto-renew fine print */
+.v10-pay-layout .pay-shell-copy{margin-block:auto}
+.pay-cliffhanger{margin:-6px 0 0;font-size:.95rem;color:#e8c9a8;font-style:italic;letter-spacing:.04em}
+.pay-shell-copy h3{margin:0;font-size:1rem;font-weight:600;color:#cfd6d4;letter-spacing:.1em}
+.pay-shell-copy .pay-price{margin-top:-10px}
+.pay-fineprint{margin:-10px 0 0;font-size:.68rem;line-height:1.4;color:#d7dfde;opacity:.38;letter-spacing:.02em}
 @media(max-width:700px){#fraud-notifications{top:64px;width:94vw;gap:6px}#fraud-notifications .fraud-sms{padding:10px 38px 10px 12px}#fraud-notifications .fraud-sms-body p{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){#fraud-notifications .fraud-sms{transition:none!important}}
 
@@ -855,8 +839,8 @@ body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
 @media(max-width:900px){.chapter-title[aria-label="為什麼我們一集接著一集？"]{justify-items:center;align-content:start;padding:110px 7vw 28px}.chapter-title[aria-label="為什麼我們一集接著一集？"] h2{max-width:none}}
 
 /* v13.10：第一章底圖（街景動圖，已壓暗） */
-.chapter-title[aria-label="AI短劇，如何走進日常？"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch1-street.gif?v=13.11') center/cover no-repeat}
-.chapter-title[aria-label="AI短劇，如何走進日常？"] h2{text-shadow:0 2px 24px #000d}
+.chapter-title[aria-label="AI 短劇，如何走進日常？"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch1-street.gif?v=13.11') center/cover no-repeat}
+.chapter-title[aria-label="AI 短劇，如何走進日常？"] h2{text-shadow:0 2px 24px #000d}
 .chapter-title h2{text-wrap:balance}
 
 /* v13.12：四個章節標題位置統一（左中；手機版置頂置中） */
@@ -877,8 +861,7 @@ section.chapter-title[aria-label] h2{max-width:min(26vw,360px);font-size:clamp(1
 .wall-sticky button:hover:not(:disabled),.sync-feed .sync-controls button:hover,.attention-game a.game-direct:hover{background:#ece5d61f;border-color:#ece5d6}
 .wall-sticky button.active,.wall-sticky button[aria-pressed="true"],.wall-sticky button[aria-selected="true"]{background:#ece5d6;color:#161513;border-color:#ece5d6}
 .wall-sticky button:disabled{opacity:.35;cursor:default}
-#drawcard-btn,#pay-demo,.comment-finale button,#comment-finale button{border-radius:999px;font-weight:600;letter-spacing:.08em}
-#pay-demo{background:#161513;color:#ece5d6}
+#drawcard-btn,.comment-finale button,#comment-finale button{border-radius:999px;font-weight:600;letter-spacing:.08em}
 #comment-finale button{background:#ece5d6;color:#161513}
 
 /* v14.0：抽卡區改成報導圖版面（去掉 App 卡片感） */
@@ -937,8 +920,8 @@ section.chapter-title[aria-label] h2{max-width:min(26vw,360px);font-size:clamp(1
 .pin-stage.is-pinned>.feed-demo,.pin-stage.is-pinned>figure.tp{grid-template-columns:minmax(0,1fr)}
 
 /* v14.4：第三章底圖（工作室，已壓暗） */
-.chapter-title[aria-label="AI短劇是如何被製造的？"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch3-studio.jpg?v=14.4') center/cover no-repeat}
-.chapter-title[aria-label="AI短劇是如何被製造的？"] h2{text-shadow:0 2px 24px #000d}
+.chapter-title[aria-label="AI 短劇是如何被製造的？"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch3-studio.jpg?v=14.4') center/cover no-repeat}
+.chapter-title[aria-label="AI 短劇是如何被製造的？"] h2{text-shadow:0 2px 24px #000d}
 
 /* v14.5：第四章底圖（洗衣店動圖，已壓暗） */
 .chapter-title[aria-label="短劇熱潮背後的生意與風險"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch4-laundry.gif?v=14.5') center/cover no-repeat}
@@ -956,7 +939,6 @@ section.chapter-title[aria-label] h2{max-width:min(26vw,360px);font-size:clamp(1
 .compare-mid{text-align:left;color:#37322f}
 .compare-mid p{margin:0 0 10px;font-size:1rem;line-height:1.8;color:#5b5752;text-align:start}
 .compare-mid .compare-mid-k{font-family:var(--serif);font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:900;color:#222;line-height:1.5}
-.compare-mid .compare-mid-k::before{content:"— ";color:#a23d2c}
 .pin-stage>.drawcard-lab,.pin-stage>.compare-lab{margin-block:0!important}
 @media(max-width:980px){.drawcard-lab,.compare-lab{width:100%;margin-left:0!important}.drawcard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-grid{grid-template-columns:1fr 1fr}.compare-mid{grid-column:1/-1;order:-1}}
 @media(max-width:600px){.compare-grid{grid-template-columns:1fr}}
@@ -981,9 +963,9 @@ section.chapter-title[aria-label]{--px:0px;--py:0px;position:relative;isolation:
 section.chapter-title[aria-label]::before{content:"";position:absolute;inset:-7%;z-index:-2;background:var(--cbg) var(--cpos,center)/cover no-repeat;transform:translate3d(var(--px),var(--py),0);will-change:transform;pointer-events:none}
 section.chapter-title[aria-label]::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--cshade,none);pointer-events:none}
 section.chapter-title[aria-label]>*{translate:calc(var(--px) * -.22) calc(var(--py) * -.22)}
-section.chapter-title[aria-label="AI短劇，如何走進日常？"]{--cbg:url('assets/ch1-street.gif?v=13.11');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
+section.chapter-title[aria-label="AI 短劇，如何走進日常？"]{--cbg:url('assets/ch1-street.gif?v=13.11');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
 section.chapter-title[aria-label="為什麼我們一集接著一集？"]{--cbg:url('assets/why-binge.jpg?v=13.1');--cpos:center 42%;background:#0f0e0d!important}
-section.chapter-title[aria-label="AI短劇是如何被製造的？"]{--cbg:url('assets/ch3-studio.jpg?v=14.4');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
+section.chapter-title[aria-label="AI 短劇是如何被製造的？"]{--cbg:url('assets/ch3-studio.jpg?v=14.4');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
 section.chapter-title[aria-label="短劇熱潮背後的生意與風險"]{--cbg:url('assets/ch4-laundry.gif?v=14.5');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
 @media(max-width:900px){
  section.chapter-title[aria-label="為什麼我們一集接著一集？"]::before{inset:auto -7% -3% -7%;height:64%;background-size:cover;background-position:50% 100%}
@@ -1120,7 +1102,7 @@ section.chapter-title[aria-label]{background:#090d12!important}
 .comic-band .cf .sm{background:linear-gradient(to bottom,transparent 0,color-mix(in srgb,var(--c) 5%,transparent) 14%,color-mix(in srgb,var(--c) 18%,transparent) 30%,color-mix(in srgb,var(--c) 40%,transparent) 48%,color-mix(in srgb,var(--c) 66%,transparent) 66%,color-mix(in srgb,var(--c) 88%,transparent) 84%,var(--c) 100%)}
 /* 「演算法…鉤子」到「美感不是唯一」：多留一段黑幕再進下一幕 */
 .rescue-hold{display:block;height:24vh;height:24svh;min-height:130px;background:#090d12}
-#ep-visual .rescue-lead{background:linear-gradient(to bottom,#e9e5de 0%,#e9e5de 76%,#090d12 100%)!important;padding-bottom:clamp(70px,14vh,150px)!important}
+#ep-visual .rescue-lead{background:linear-gradient(to bottom,#e9e5de 0%,#e9e5de calc(100% - clamp(160px,24vh,260px)),#090d12 100%)!important;padding-bottom:clamp(230px,34vh,360px)!important}
 /* 遊戲說明（抽卡區上方） */
 .drawcard-rules{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:0 0 18px;padding:14px 18px;background:#151619;color:#f4efe7;border-radius:4px}
 .drawcard-rules b{font-family:'Noto Serif TC','Songti TC',serif;font-size:1.02rem;letter-spacing:.14em;color:#e6e9ee}
@@ -1179,3 +1161,143 @@ html.gm-lock header.top,html.gm-lock body>.episode-rail,html.gm-lock #fraud-noti
 .report-shell .ending-breath{background:#e9e5de!important}
 /* v17.5：第一章內文捲動淡入 */
 .scroll-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.scroll-reveal.in{opacity:1;transform:none}
+
+/* 時間三分類：只有當前段落的文字全亮，其餘淡出，避免文字壓在不對應的背景人物上 */
+@media(min-width:851px){
+#ceo-storyboard .ceo-panel{opacity:.12!important;transition:opacity .5s ease}
+#ceo-storyboard[data-active-step="1"] [data-step-panel="1"],#ceo-storyboard[data-active-step="2"] [data-step-panel="2"],#ceo-storyboard[data-active-step="3"] [data-step-panel="3"]{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){#ceo-storyboard .ceo-panel{transition:none}}
+/* 時間三分類：畫面剛固定時，「停滯」文字卡垂直置中（下方保留 160px 捲動空間再接「拖延」） */
+@media(min-width:851px){
+#ceo-storyboard .ceo-reading-step[data-step="1"]{display:flex;align-items:center;justify-content:flex-end;min-height:calc(100svh - 50px + 160px);padding-top:0;padding-bottom:160px}
+#ceo-storyboard .ceo-reading-step[data-step="1"]>.ceo-panel{margin-left:0}
+}
+
+/* v17.6：內文與圖文模組的呼吸空間（統一間距，避免內文貼著互動遊戲、圖表、付費畫面） */
+:root{--media-gap:clamp(56px,7vw,104px)}
+.pin-track:has(>.pin-stage>.attention-game){margin-block:clamp(32px,4vw,48px) var(--media-gap)}
+.pin-track:has(>.pin-stage>figure.tp){margin-block:var(--media-gap)}
+.pin-track:has(>.pin-stage>.feed-demo){margin-block:var(--media-gap)}
+.v10-pay-layout{margin-block:var(--media-gap)}
+/* 抽卡／比較模組與後續內文（「不過 A 小姐認為…」）之間留白 */
+.pin-track:has(>.pin-stage>.drawcard-lab),.pin-track:has(>.pin-stage>.compare-lab){margin-block:var(--media-gap)}
+.dc-gate.is-locked{margin-top:calc(-1 * var(--media-gap) + 10px)}
+
+/* 滑進短劇的世界 → 時間的三種分類：兩段深色背景直接相接，不再露出中間的淺色底 */
+.pin-track:has(+ #ceo-storyboard){margin-bottom:0}
+.pin-track:has(+ #ceo-storyboard) .sync-feed{background:linear-gradient(180deg,#111519 0%,#111519 70%,#0d1319 100%)}
+
+/* 四道工序：單欄框框，捲到哪一格就亮哪一格 */
+#pipeline-story .pipe-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,5vh,44px);counter-reset:none}
+#pipeline-story .pipe-card{position:relative;padding:clamp(20px,3vh,30px) clamp(20px,3vw,34px);border:1px solid #d0c7bb;border-radius:18px;background:#f6f3ed;opacity:.42;transform:scale(.98);transition:opacity .35s ease,transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+#pipeline-story .pipe-card:not(:last-child)::after{content:'';position:absolute;left:calc(clamp(20px,3vw,34px) + 21px);top:100%;width:2px;height:clamp(18px,5vh,44px);background:#d0c7bb}
+#pipeline-story .pipe-card-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+#pipeline-story .pipe-num{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#554b42;color:#fff9ef;font:700 22px/1 'Times New Roman',serif}
+#pipeline-story .pipe-card h4{margin:0;font-family:var(--serif,'Noto Serif TC'),serif;font-size:clamp(1.3rem,1.9vw,1.7rem);line-height:1.3;color:#282421}
+#pipeline-story .pipe-card p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.9;color:#4c4640;text-align:left}
+#pipeline-story[data-active-step="1"] .pipe-card[data-step="1"],#pipeline-story[data-active-step="2"] .pipe-card[data-step="2"],#pipeline-story[data-active-step="3"] .pipe-card[data-step="3"],#pipeline-story[data-active-step="4"] .pipe-card[data-step="4"]{opacity:1;transform:none;border-color:#8f7765;background:#fbf9f5;box-shadow:0 18px 32px rgba(83,66,50,.12)}
+@media(prefers-reduced-motion:reduce){#pipeline-story .pipe-card{transition:none;transform:none}}
+/* 四道工序：釘住畫面，四格依序亮完才繼續往下捲 */
+@media(min-width:761px) and (min-height:600px){
+ #pipeline-story{--pipe-scroll:200vh;height:calc(100svh + var(--pipe-scroll));margin:1rem 0}
+ #pipeline-story .pipe-stage{position:sticky;top:0;height:calc(100svh - 54px);display:flex;flex-direction:column;justify-content:center;padding:16px 0}
+ #pipeline-story .pipe-list{gap:clamp(12px,2.6vh,26px)}
+ #pipeline-story .pipe-card{padding:clamp(14px,2.2vh,26px) clamp(20px,3vw,34px)}
+ #pipeline-story .pipe-card:not(:last-child)::after{height:clamp(12px,2.6vh,26px)}
+ #pipeline-story .pipe-card-head{margin-bottom:clamp(6px,1.2vh,14px)}
+ #pipeline-story .pipe-num{flex-basis:clamp(34px,5vh,44px);width:clamp(34px,5vh,44px);height:clamp(34px,5vh,44px);font-size:clamp(18px,2.6vh,22px)}
+ #pipeline-story .pipe-card p{line-height:1.75}
+}
+
+/* v17.7：生成差異的對照軸改由捲動帶動，拿掉「↔」圓形把手，避免看起來可以手動拖曳 */
+.compare-line{width:2px;background:rgba(255,255,255,.92);box-shadow:0 0 6px rgba(0,0,0,.35)}
+.compare-line::after{content:none!important;display:none!important}
+.compare-view{cursor:default}
+
+/* v17.8：抽卡提示詞改成四個目標畫面；每格標示對應第幾個畫面 */
+.drawcard-prompt p{margin:0 0 6px}
+.drawcard-prompt ol{margin:0;padding-left:1.6em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;color:#37322f}
+.drawcard-prompt li{line-height:1.6}
+.drawcard-slot{display:block;margin-bottom:4px;font-size:.78rem;letter-spacing:.12em;color:#8a8275}
+@media(max-width:700px){.drawcard-prompt ol{grid-template-columns:1fr}}
+
+
+/* v17.12：抽卡區在桌機稍微定格，讓讀者注意到可以玩；圖片高度跟著視窗高度縮放，整塊才塞得進一個畫面 */
+@media(min-width:981px){
+ .pin-stage>.drawcard-lab .drawcard-thumb{aspect-ratio:auto;height:clamp(130px,calc(100svh - 610px),360px)}
+ .pin-stage>.drawcard-lab .drawcard-note{margin-bottom:0}
+ .pin-stage>.drawcard-lab .drawcard-grid{margin:14px 0 10px}
+ .pin-stage>.drawcard-lab .drawcard-meta p{min-height:3.3em}
+}
+/* 定格時「再抽一次」輕輕呼吸，提示這裡可以按；按過一次就停止 */
+.pin-stage.is-pinned #drawcard-btn:not(.dc-tried):not(:disabled){animation:dc-nudge 1.8s ease-in-out infinite}
+@keyframes dc-nudge{0%,100%{box-shadow:0 0 0 0 rgba(21,22,25,.35);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(21,22,25,0);transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){#drawcard-btn{animation:none!important}}
+
+/* v17.13：抽卡圖片完整顯示（原圖比例 0.5–0.75 不一），模糊底圖補空白；角落標示可用／重做 */
+.drawcard-thumb{background:#1b1d21;overflow:hidden}
+.drawcard-thumb .drawcard-bg{position:absolute;inset:-12px;background-size:cover;background-position:center;filter:blur(14px) brightness(.55);z-index:0}
+.drawcard-lab .drawcard-thumb img{object-fit:contain!important;object-position:50% 50%!important;z-index:1}
+.drawcard-badge{position:absolute;top:8px;left:8px;z-index:3;padding:3px 9px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.06em;line-height:1.5}
+.drawcard-badge.ok{background:#e9edf0;color:#1d2229;box-shadow:0 0 0 1px #6d747d}
+.drawcard-badge.ng{background:#a23d2c;color:#fff7ef}
+.drawcard-card.is-ng .drawcard-meta strong{color:#a23d2c}
+.drawcard-card.is-ng .drawcard-thumb img{filter:saturate(.7)}
+
+/* v18：付費套路捲動同步 —— 右邊讀到哪個平台，左邊黑框就示範那一招 */
+.trick-tag{display:block;margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:#a0523f}
+mark.hl{color:inherit;padding:0 .08em;background:linear-gradient(transparent 58%,#f0b85a90 58%) no-repeat;background-size:0% 100%;transition:background-size .9s cubic-bezier(.3,.7,.2,1)}
+.pay-step.seen mark.hl{background-size:100% 100%}
+.pay-step.seen mark.hl+mark.hl,.pay-step.seen mark.hl:nth-of-type(2){transition-delay:.35s}
+.pay-scene,.pay-scene-label{display:none}
+.pay-step-end{height:30svh}
+
+@media(min-width:851px){
+  .pay-scrolly{align-items:start}
+  .pay-scrolly .pay-phone{--ph:min(560px,74svh);position:sticky;top:calc(50svh - var(--ph) / 2);height:var(--ph);min-height:0;align-self:start}
+  .pay-scrolly .payment-report{gap:0;padding-top:14svh}
+  .pay-scrolly .payment-report .item{margin-bottom:36svh;transition:opacity .45s ease,transform .45s ease,box-shadow .45s ease}
+  .pay-scrolly .payment-report.is-stepping .item:not(.is-active){opacity:.32}
+  .pay-scrolly .payment-report .item.is-active{transform:translateX(-6px);box-shadow:0 16px 36px #2924211a}
+  .pay-step-end{height:42svh}
+
+  .pay-scene-label{display:block;position:absolute;top:16px;left:20px;right:20px;margin:0;z-index:4;text-align:left;font-size:.78rem;font-weight:700;letter-spacing:.16em;color:#e8c9a8;opacity:0;transition:opacity .3s ease}
+  .pay-phone:not([data-scene="intro"]) .pay-scene-label{opacity:1}
+  .pay-scene{display:flex;position:absolute;inset:0;z-index:3;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:48px 26px 28px;background:#151619;color:#ece5d6;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+  .pay-phone[data-scene="store"] .pay-scene-store,.pay-phone[data-scene="web"] .pay-scene-web,.pay-phone[data-scene="charged"] .pay-scene-charged{opacity:1;transform:none}
+  .pay-shell-copy{transition:opacity .45s ease}
+  .pay-phone:is([data-scene="store"],[data-scene="web"],[data-scene="charged"]) .pay-shell-copy{opacity:0}
+
+  /* 手法 1：藏起來的小字現形 */
+  .pay-fineprint{transition:all .5s ease}
+  .pay-shell-copy .pay-price{transition:opacity .5s ease}
+  .pay-phone[data-scene="amor"] .pay-fineprint{opacity:1;font-size:1.15rem;font-weight:800;color:#ff8f78;margin-top:-2px}
+  .pay-phone[data-scene="amor"] .pay-shell-copy .pay-price{opacity:.35}
+
+  /* 手法 2：商店訂閱清單是空的 */
+  .pay-scene h4{margin:0;font-family:var(--serif);font-size:1.35rem;color:#f0ece4}
+  .mock-bar{align-self:stretch;font-size:.9rem;color:#b9bfbd;border-bottom:1px solid #ffffff1f;padding-bottom:10px;text-align:left}
+  .mock-bar span{margin-right:6px}
+  .pay-scene-store{justify-content:flex-start;padding-top:56px}
+  .mock-empty{flex:1;display:grid;place-content:center;justify-items:center;gap:8px;color:#9ea4a2}
+  .pay-scene-store .mock-alert{margin-bottom:12px}
+  .mock-empty-icon{width:64px;height:64px;border-radius:50%;border:2px dashed #ffffff40;display:grid;place-items:center;font-size:28px}
+  .mock-empty p{margin:0;font-size:1rem}
+  .mock-alert{margin:0;padding:8px 14px;border-radius:999px;background:#a23d2c;color:#fff4ec;font-size:.88rem;font-weight:700;line-height:1.5}
+
+  /* 手法 3：網頁結帳繞過商店 */
+  .mock-url{align-self:stretch;background:#2a2c31;border-radius:999px;padding:8px 14px;font-size:.82rem;color:#c9cdcb;text-align:left}
+  .mock-lock{font-size:.75rem}
+  .mock-field{align-self:stretch;display:flex;justify-content:space-between;gap:10px;background:#ece5d6;color:#5d5852;border-radius:8px;padding:11px 14px;font-size:.85rem;text-align:left}
+  .mock-pay{align-self:stretch;background:#e8b35a;color:#231d14;border-radius:8px;padding:12px;font-weight:800}
+  .mock-skip{margin:0;font-size:.85rem;color:#9ea4a2;letter-spacing:.04em}
+  .mock-skip s{text-decoration-color:#ff8f78;text-decoration-thickness:2px}
+
+  /* 結果：已經續訂 */
+  .mock-check{width:66px;height:66px;border-radius:50%;background:#2d6b4f;color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800}
+  .pay-scene-charged p{margin:0;color:#d7dfde}
+  .pay-scene-charged b{color:#ff8f78}
+  .pay-scene-charged .mock-sub{font-size:.85rem;opacity:.6}
+}
+@media(prefers-reduced-motion:reduce){mark.hl,.pay-scene,.pay-shell-copy,.pay-fineprint,.pay-scrolly .payment-report .item{transition:none!important}}

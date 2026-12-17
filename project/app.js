@@ -2,8 +2,8 @@ const titleData=[["閃婚老公每天怕我說話",[1]],["遺仙事",[]],["鎮�
 const genreData=[["玄幻", "#efad75"], ["言情", "#e9a3b0"], ["逆襲", "#c5d9a1"], ["懸疑", "#9cc9d5"]];
 
 (()=>{'use strict';const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0'),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const wall=$('#wordwall'),tabs=$('#genre-tabs');let page=0,activeGenre=-2,manual=false,manualAt=0;const pools=genreData.map((_,i)=>titleData.filter(x=>x[1].includes(i))), pages=Math.ceil(titleData.length/42);let pendingLayout=false;function seededShuffle(arr,seed){const out=[...arr];let s=seed||1;for(let i=out.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;const j=s%(i+1);[out[i],out[j]]=[out[j],out[i]];}return out;} function render(){wall.replaceChildren();const batch=[],used=new Set();function add(x){if(x&&!used.has(x[0])){used.add(x[0]);batch.push(x)}} pools.forEach((pool,g)=>{seededShuffle(pool,page*41+g+11).slice(0,11).forEach(add)});seededShuffle(titleData,page*67+19).slice(0,30).forEach(add);seededShuffle(batch,page*97+23).forEach(([title,genres],i)=>{const w=document.createElement('span');w.className='word v11-word';w.textContent=title;w.dataset.genres=genres.join(',');w.style.setProperty('--word-scale',String(.78+((i*5)%9)*.05));w.style.setProperty('--tilt',`${[-6,-3,0,3,6,2,-2][i%7]}deg`);w.style.setProperty('--shift',`${[-4,3,-1,5,-3,2,0][i%7]}px`);wall.append(w)});$('#wall-page').textContent=`${page+1} / ${pages} 組`;$('#wall-prev').disabled=page===0;$('#wall-next').disabled=page===pages-1;highlight(activeGenre,true);layoutWall()} function layoutWall(){if(pendingLayout)return;pendingLayout=true;requestAnimationFrame(()=>{pendingLayout=false;const words=all('#wordwall .word');words.forEach(w=>w.hidden=false);const bottom=wall.getBoundingClientRect().bottom-8;const overflow=words.filter(w=>w.getBoundingClientRect().bottom>bottom);overflow.forEach(w=>w.hidden=true);});} function highlight(i,force=false){if(i===activeGenre&&!force)return;activeGenre=i;all('#wordwall .word').forEach(w=>{const yes=w.dataset.genres.split(',').includes(String(i));w.classList.toggle('all',i<0);w.classList.toggle('on',yes);w.style.setProperty('--genre',genreData[i]?.[1]||'#ddd6c9')});$('#genre-name').textContent=i<0?'短劇名稱文字牆':genreData[i][0];all('#genre-tabs button').forEach((b,j)=>{b.classList.toggle('active',j===i+1);b.setAttribute('aria-pressed',String(j===i+1))});layoutWall()} ['全部',...genreData.map(g=>g[0])].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{manual=true;manualAt=scrollY;highlight(i-1)};tabs.append(b)});$('#wall-prev').onclick=()=>{page=Math.max(0,page-1);render()};$('#wall-next').onclick=()=>{page=Math.min(pages-1,page+1);render()};highlight(-1);render();addEventListener('resize',layoutWall);new ResizeObserver(layoutWall).observe(wall);
-const payDemo=$('#pay-demo'),payDialog=$('#pay-dialog');if(payDemo&&payDialog)payDemo.onclick=()=>payDialog.showModal();all('.app-icon img').forEach(img=>{const show=()=>{if(img.naturalWidth){img.hidden=false;img.parentElement.classList.add('loaded')}};img.addEventListener('load',show);if(img.complete)show()});
+const wall=$('#wordwall'),tabs=$('#genre-tabs');let activeGenre=-2,manual=false,manualAt=0;const pools=genreData.map((_,i)=>titleData.filter(x=>x[1].includes(i)));let pendingLayout=false;function seededShuffle(arr,seed){const out=[...arr];let s=seed||1;for(let i=out.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;const j=s%(i+1);[out[i],out[j]]=[out[j],out[i]];}return out;} function render(){wall.replaceChildren();const batch=[],used=new Set();function add(x){if(x&&!used.has(x[0])){used.add(x[0]);batch.push(x)}} pools.forEach((pool,g)=>{seededShuffle(pool,g+11).slice(0,24).forEach(add)});seededShuffle(titleData,19).slice(0,140).forEach(add);seededShuffle(batch,23).forEach(([title,genres],i)=>{const w=document.createElement('span');w.className='word v11-word';w.textContent=title;w.dataset.genres=genres.join(',');w.style.setProperty('--word-scale',String(.78+((i*5)%9)*.05));w.style.setProperty('--tilt',`${[-6,-3,0,3,6,2,-2][i%7]}deg`);w.style.setProperty('--shift',`${[-4,3,-1,5,-3,2,0][i%7]}px`);wall.append(w)});highlight(activeGenre,true);layoutWall()} function layoutWall(){if(pendingLayout)return;pendingLayout=true;requestAnimationFrame(()=>{pendingLayout=false;const ui=document.querySelector('.wall-ui');if(ui)wall.style.bottom=`${Math.ceil(ui.getBoundingClientRect().height)+8}px`;const words=all('#wordwall .word');const show=n=>words.forEach((w,k)=>w.hidden=k>=n);const fits=()=>{const r=wall.getBoundingClientRect();return words.every(w=>w.hidden||(w.getBoundingClientRect().bottom<=r.bottom-8&&w.getBoundingClientRect().top>=r.top))};let lo=0,hi=words.length;show(hi);if(!fits()){while(lo<hi){const m=Math.ceil((lo+hi)/2);show(m);if(fits())lo=m;else hi=m-1}show(lo)}});} function highlight(i,force=false){if(i===activeGenre&&!force)return;activeGenre=i;all('#wordwall .word').forEach(w=>{const yes=w.dataset.genres.split(',').includes(String(i));w.classList.toggle('all',i<0);w.classList.toggle('on',yes);w.style.setProperty('--genre',genreData[i]?.[1]||'#ddd6c9')});$('#genre-name').textContent=i<0?'短劇名稱文字牆':genreData[i][0];all('#genre-tabs button').forEach((b,j)=>{b.classList.toggle('active',j===i+1);b.setAttribute('aria-pressed',String(j===i+1))});layoutWall()} ['全部',...genreData.map(g=>g[0])].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{manual=true;manualAt=scrollY;highlight(i-1)};tabs.append(b)});highlight(-1);render();addEventListener('resize',layoutWall);new ResizeObserver(layoutWall).observe(wall);
+all('.app-icon img').forEach(img=>{const show=()=>{if(img.naturalWidth){img.hidden=false;img.parentElement.classList.add('loaded')}};img.addEventListener('load',show);if(img.complete)show()});
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;document.body.classList.toggle('paused',paused);
 let queued=false;function update(){queued=false;const h=innerHeight;const w=$('#wall-scroll').getBoundingClientRect();const final=$('#comment-finale').getBoundingClientRect();document.body.classList.toggle('in-comments',final.top<=h*.65&&final.bottom>h*.35);if(w.top<h&&w.bottom>0&&!manual&&!paused){const f=clamp((-w.top)/Math.max(1,w.height-h),0,.9999);highlight(Math.floor(f*(genreData.length+1))-1)}}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',()=>{if(Math.abs(scrollY-manualAt)>innerHeight*.15)manual=false;schedule()},{passive:true});addEventListener('resize',schedule);update();})();
 
@@ -15,7 +15,8 @@ let queued=false;function update(){queued=false;const h=innerHeight;const w=$('#
  if(storyboard){
   const steps=[...storyboard.querySelectorAll('.ceo-reading-step')];
   let queued=false;
-  const setActive=()=>{queued=false;let step=1;const line=window.innerHeight*(innerWidth<=850?.45:.38);steps.forEach((el,i)=>{if(el.getBoundingClientRect().top<=line)step=i+1});storyboard.dataset.activeStep=String(step);};
+  // 以文字卡本身（而非含留白的整段）判斷：下一段文字一進入畫面下方約三成處就換背景，避免文字疊在上一張圖的人物上。
+  const setActive=()=>{queued=false;let step=1;const mobile=innerWidth<=850,line=window.innerHeight*(mobile?.45:.72);steps.forEach((el,i)=>{const t=(mobile?el:el.querySelector('.ceo-panel')||el).getBoundingClientRect().top;if(t<=line)step=i+1});storyboard.dataset.activeStep=String(step);};
   const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(setActive)}};
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);setActive();
  }
@@ -23,67 +24,102 @@ let queued=false;function update(){queued=false;const h=innerHeight;const w=$('#
  const btn=document.getElementById('drawcard-btn');
  if(grid&&btn){
   // 依照實際圖片內容修改這份清單；檔名及描述一一對應。
+  // 提示詞要四個畫面；slot 表示這張圖對應第幾個畫面（0–3），null 表示四個畫面都不是。
   const pool=[
-   ['compare-01-a','場景吻合','教室與角色設定相符','可用畫面'],
-   ['001','角色一致','五官與服裝都穩定','可用畫面'],['002','構圖成功','鏡位與提示詞相符','可用畫面'],['003','情緒到位','人物表情符合需求','可用畫面'],
-   ['004','人物不一致','相貌與設定不同','需重做'],['005','人物不一致','角色五官與設定不同','需重做'],['006','人物不一致','角色外觀不一致','需重做'],
-   ['007','手部瑕疵','手部形態不自然','需修整'],['008','肢體瑕疵','肢體形態不自然','需修整'],
-   ['009','服裝不符','古裝與現代街景不搭','需重做'],
-   ['011','場景不符','說好是辦公室，卻在古建築庭院','需重做'],['012','構圖不符','鏡位與需求不同','需修整']
+   ['compare-01-a','符合提示詞','戴眼鏡的老師在黑板前講課',0],
+   ['001','符合提示詞','黑西裝男人坐在桌前看文件',1],
+   ['002','符合提示詞','兩名主角大戰蜘蛛怪物',2],
+   ['003','符合提示詞','男主角捧著女主角的臉',3],
+   ['004','人物不一致','老師換成另一個人，眼鏡也不見了',null],
+   ['005','多出來的人','四個畫面裡都沒有這個自拍的女生',null],
+   ['006','風格跑掉','跑出一位手持玉劍的古裝女俠',null],
+   ['007','時代錯置','現代劇裡跑出古戰場的武將',null],
+   ['008','肢體扭曲','打鬥場面，手腳形態不自然',null],
+   ['009','服裝不符','古裝女子站在現代街頭',null],
+   ['011','場景不符','西裝男人被放進古建築庭院',null],
+   ['012','畫面失焦','只拍到模糊的花和房間，看不到人',null]
   ];
-  // 隨機抽卡：抽到「可用」的卡會變成銀卡並鎖定，集滿四張銀卡才算成功，解鎖後面的內容。
+  // 隨機抽卡：抽到符合某個畫面的圖，就放進那一格並變成銀卡；集滿四張銀卡才算完成。
   const note=document.getElementById('drawcard-note'),gate=document.getElementById('dc-gate'),gateBody=document.getElementById('dc-gate-body'),gateHint=document.getElementById('dc-gate-hint');
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SLOTS=4;let slots=[],tries=0,dry=0,done=false;
+  const SLOTS=4,MAX_TRIES=8;let slots=[],tries=0,dry=0,done=false;
   // 不再強制：後面的內容一開始就開放，抽卡只是互動體驗，不必集滿才能往下看
-  const good=it=>it[3]==='可用畫面';
+  const good=it=>it[3]!==null;
   function makeCard(it){
    const [id,title,desc]=it;const card=document.createElement('article');card.className='drawcard-card';
    card.innerHTML=`<div class="drawcard-thumb"><span>圖片 ${id} 預留</span></div><div class="drawcard-meta"><strong>${title}</strong><p>${desc}</p></div>`;
-   const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=title;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/dc-${id}.jpg`;thumb.prepend(img);
+   const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=desc;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/dc-${id}.jpg`;thumb.prepend(img);
+   // 圖片完整顯示（不裁切），空白處墊一層模糊的同一張圖；角落標出能不能用。
+   const bg=document.createElement('div');bg.className='drawcard-bg';bg.style.backgroundImage=`url(assets/dc-${id}.jpg)`;thumb.prepend(bg);
+   const ok=good(it),badge=document.createElement('div');badge.className='drawcard-badge '+(ok?'ok':'ng');badge.textContent=ok?'✓ 可用':'✗ 重做';thumb.append(badge);card.classList.add(ok?'is-ok':'is-ng');
    return card;
   }
   function goSilver(card){setTimeout(()=>card.classList.add('silver'),reduce?0:650);}
   function status(){
    const g=slots.filter(s=>s.silver).length;
-   if(note)note.textContent=done?`四張銀卡集滿，一共抽了 ${tries} 次。`:`銀卡 ${g}／${SLOTS}　已抽 ${tries} 次`;
+   if(note)note.textContent=done?`四張銀卡集滿：一共抽了 ${tries} 次、生成 ${gen} 張圖，只有 4 張能用。`:`銀卡 ${g}／${SLOTS}　已抽 ${tries} 次、生成 ${gen} 張圖`;
   }
+  let gen=0;
   function unlock(){
    done=true;btn.disabled=true;btn.textContent='已集滿';
    if(gate){gate.classList.remove('is-locked');gate.classList.add('is-open');if(gateBody)gateBody.removeAttribute('inert');}
    status();
    document.dispatchEvent(new Event('dc-unlock'));
   }
+  function place(slotIdx,it){
+   const card=makeCard(it),old=slots[slotIdx].card;
+   const tag=document.createElement('span');tag.className='drawcard-slot';tag.textContent=`畫面 ${slotIdx+1}`;card.querySelector('.drawcard-meta').prepend(tag);
+   if(old&&old.parentNode===grid)grid.replaceChild(card,old);else grid.append(card);
+   slots[slotIdx]={it,card,silver:good(it)};
+   if(good(it))goSilver(card);
+  }
   function draw(){
    const shown=new Set(slots.filter(s=>s.silver).map(s=>s.it[0]));
    const open=[];slots.forEach((s,i)=>{if(!s.silver)open.push(i)});
    let cand=pool.filter(p=>!shown.has(p[0]));
    for(let n=cand.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[cand[n],cand[k]]=[cand[k],cand[n]];}
-   // 連續好幾次都抽不到銀卡時，補一張保底，避免玩家卡太久。
-   if(dry>=3&&!cand.slice(0,open.length).some(good)){const gi=cand.findIndex(good);if(gi>-1){const [g]=cand.splice(gi,1);cand.unshift(g);}}
-   let gained=0;
-   open.forEach((slotIdx,n)=>{
-    const it=cand[n],card=makeCard(it);
-    const old=slots[slotIdx]&&slots[slotIdx].card;
-    if(old&&old.parentNode===grid)grid.replaceChild(card,old);else grid.append(card);
-    slots[slotIdx]={it,card,silver:good(it)};
-    if(good(it)){gained++;goSilver(card);}
-   });
-   dry=gained?0:dry+1;
+   // 保底：連續 3 次沒有新銀卡就補一張；最多抽 MAX_TRIES 次一定能集滿，不會卡太久。
+   const need=Math.max(dry>=3?1:0,open.length-(MAX_TRIES-tries));
+   while(cand.slice(0,open.length).filter(good).length<need){const gi=cand.findIndex((p,i)=>i>=open.length&&good(p));if(gi<0)break;const [g]=cand.splice(gi,1);const bi=cand.findIndex(p=>!good(p));cand.splice(bi<0?0:bi,0,g);}
+   const picked=cand.slice(0,open.length);gen+=picked.length;
+   // 符合的圖放進它對應的那一格，其餘的圖填進剩下的空格。
+   const hits=picked.filter(good),miss=picked.filter(it=>!good(it));
+   hits.forEach(it=>place(it[3],it));
+   open.filter(i=>!hits.some(it=>it[3]===i)).forEach((i,n)=>place(i,miss[n]));
+   dry=hits.length?0:dry+1;
   }
   function pull(){
-   if(done)return;tries++;
-   if(!slots.length){grid.replaceChildren();slots=Array.from({length:SLOTS},()=>({silver:false}));}
+   if(done||(slots.length&&slots.every(s=>s.silver)))return;tries++;
+   if(!slots.length){grid.replaceChildren();slots=Array.from({length:SLOTS},()=>{const card=document.createElement('article');card.className='drawcard-card';grid.append(card);return {silver:false,card};});}
    draw();status();
    if(slots.every(s=>s.silver))setTimeout(unlock,reduce?0:1100);
   }
-  btn.addEventListener('click',pull);pull();
+  btn.addEventListener('click',()=>{btn.classList.add('dc-tried');pull();});pull();
  }
 
  // 生成差異：獨立一塊，兩組左右拖曳比較
  const cg=document.getElementById('compare-grid');
  if(cg&&!cg.querySelector('.compare-card')){
-  for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="比較第 ${n} 組圖片"></div><div class="drawcard-meta"><strong>生成差異 ${n}</strong><p>左右拖曳比較兩次生成結果</p></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg?v=16`;}view.querySelector('input').oninput=e=>view.style.setProperty('--split',e.target.value+'%');cg[n===1?'prepend':'append'](card);}
+  for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div></div><div class="drawcard-meta"><strong>${["戴眼鏡的男老師，在教室黑板前講課","手持玉劍的古裝女俠，站在石階前"][n-1]}</strong></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg?v=16`;}cg[n===1?'prepend':'append'](card);}
+ }
+ // 捲動帶動對照軸由左往右（不需使用者拖曳）
+ if(cg){
+  const lab=cg.closest('.compare-lab')||cg;let q=false;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  function sync(){q=false;const vh=innerHeight;const track=lab.closest('.pin-track');const stage=track&&track.firstElementChild;
+   const pinned=stage&&stage.classList.contains('is-pinned');
+   const views=[...cg.querySelectorAll('.compare-view')];
+   const sameRow=views.length>1&&Math.abs(views[0].getBoundingClientRect().top-views[1].getBoundingClientRect().top)<4;
+   let P=null; // 整體進度 0–1：定格停一下 → 左圖 → 停一下 → 右圖 → 停一下
+   if(pinned){const r=track.getBoundingClientRect();const T=parseFloat(stage.style.top)||0;const range=track.offsetHeight-stage.offsetHeight;P=clamp((T-r.top)/range);}
+   else if(sameRow){const r=views[0].getBoundingClientRect();P=clamp((vh*.9-r.top)/(vh*.8));}
+   const LEAD=.12,SEG=.30,GAP=.16;
+   views.forEach((v,i)=>{let p;
+    if(P!==null)p=clamp((P-LEAD-i*(SEG+GAP))/SEG);
+    else{const r=v.getBoundingClientRect();p=clamp((vh*.85-r.top)/(vh*.6));}
+    v.style.setProperty('--split',(p*100).toFixed(2)+'%');});}
+  const req=()=>{if(!q){q=true;requestAnimationFrame(sync);}};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);setTimeout(req,900);req();
  }
 })();
 
@@ -103,7 +139,7 @@ document.querySelectorAll('.interview-portrait img').forEach(img=>{
 
 // v11.6：名詞螢光筆說明、流程圖捲動強調、榜單矩陣視覺化。
 (()=>{const buttons=[...document.querySelectorAll('.highlight-term')],cards=[...document.querySelectorAll('.term-popover')];let active=null,timer;const fine=matchMedia('(hover:hover) and (pointer:fine)');function set(b){clearTimeout(timer);active=b;buttons.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));cards.forEach(c=>{const open=b?.dataset.termTarget===c.id;c.classList.toggle('open',open);c.inert=!open;c.setAttribute('aria-hidden',String(!open))})}function later(){clearTimeout(timer);timer=setTimeout(()=>set(null),650)}buttons.forEach(b=>{b.addEventListener('pointerenter',e=>{if(fine.matches&&e.pointerType==='mouse')set(b)});b.addEventListener('pointerleave',()=>{if(fine.matches)later()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))set(b)});b.addEventListener('click',e=>{if(!fine.matches||e.detail===0)set(active===b?null:b);else set(b)});});cards.forEach(c=>{c.addEventListener('pointerenter',()=>clearTimeout(timer));c.addEventListener('pointerleave',later)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(null)});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.highlight-term,.term-popover'))set(null)});})();
-(()=>{const story=document.getElementById('pipeline-story');if(!story)return;const steps=[...story.querySelectorAll('.pipeline-copy-step')];let queued=false;const update=()=>{queued=false;let active=1;const line=window.innerHeight*.42;steps.forEach(step=>{if(step.getBoundingClientRect().top<=line)active=Number(step.dataset.step)||active});story.dataset.activeStep=String(active)};const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();})();
+(()=>{const story=document.getElementById('pipeline-story');if(!story)return;const steps=[...story.querySelectorAll('.pipe-card')];let queued=false;const stage=story.querySelector('.pipe-stage');const update=()=>{queued=false;let active=1;if(stage&&getComputedStyle(stage).position==='sticky'){const r=story.getBoundingClientRect();const span=story.offsetHeight-stage.offsetHeight;const p=span>0?Math.min(Math.max(-r.top/span,0),.9999):0;active=Math.floor(p*steps.length)+1}else{const line=window.innerHeight*.55;steps.forEach(step=>{const r=step.getBoundingClientRect();if(r.top+r.height*.35<=line)active=Number(step.dataset.step)||active})}story.dataset.activeStep=String(active)};const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();})();
 (()=>{const boards={free:['short','short','other','short','other','ai-short','short','other','short','other','ai-chat','other','short','other','other','short','other','ai-short','other','short','other','other','short','other','short','other','ai-chat','short','other','short','other','other','short','ai-chat','other','other','short','other','other','short','other','other','other','other','other'],gross:['ai-chat','ai-chat','short','ai-chat','other','ai-short','ai-chat','short','other','ai-chat','other','short','other','ai-chat','other','other','other','ai-chat','ai-short','other','short','other','other','ai-chat','other','other','other','other','short','other','ai-chat','other','ai-short','other','other','other','ai-chat','other','other','ai-chat','other','short','other','other','other']};document.querySelectorAll('.rank-matrix').forEach(node=>{const key=node.dataset.matrix;const seq=boards[key]||[];node.replaceChildren();seq.forEach((type,i)=>{const cell=document.createElement('div');cell.className=`rank-cell ${type}`;cell.textContent=String(i+1).padStart(2,'0');cell.dataset.cat=type;cell.setAttribute('aria-label',`第 ${i+1} 名：${type}`);cell.title=`第 ${i+1} 名`;node.append(cell);});});})();
 // v12.9 — Google Sheets public comments. Configure the deployed /exec URL in index.html.
 (()=>{
@@ -229,7 +265,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
 
 // v12.7：榜單互動與詐騙通知動態
 (()=>{const root=document.querySelector('.rankviz-shell');if(!root)return;const legends=[...root.querySelectorAll('.rankviz-legend,[data-cat].rankviz-metric,[data-cat].rankviz-bubble')].filter(Boolean);const panels=[...root.querySelectorAll('.rankviz-panel')];const CAT_NAME={short:'短劇', 'ai-short':'AI 短劇／互動小說', 'ai-chat':'AI 角色聊天', other:'其他娛樂 App'};function activate(cat='all'){root.dataset.activeCat=cat;root.querySelectorAll('.rankviz-legend').forEach(btn=>btn.classList.toggle('is-active',btn.dataset.cat===cat||(cat==='all'&&btn.dataset.cat==='all')));}legends.forEach(el=>{const cat=el.dataset.cat||'all';el.addEventListener('pointerenter',()=>activate(cat));el.addEventListener('focus',()=>activate(cat));el.addEventListener('pointerleave',()=>activate('all'));el.addEventListener('blur',()=>activate('all'));});panels.forEach(panel=>{const detail=panel.querySelector('.rankviz-order-head strong');panel.querySelectorAll('.rank-cell').forEach(cell=>{cell.addEventListener('pointerenter',()=>{detail.textContent=`第 ${cell.textContent} 名｜${CAT_NAME[cell.dataset.cat]||cell.dataset.cat}`;});cell.addEventListener('focus',()=>{detail.textContent=`第 ${cell.textContent} 名｜${CAT_NAME[cell.dataset.cat]||cell.dataset.cat}`;});cell.addEventListener('pointerleave',()=>{detail.textContent='將滑鼠移到圓點或分類上查看對應名次';});cell.addEventListener('blur',()=>{detail.textContent='將滑鼠移到圓點或分類上查看對應名次';});});});})();
-(()=>{const box=document.getElementById('fraud-notifications'),anchor=document.querySelector('#ep4 .v10-pay-layout');if(!box||!anchor)return;const cards=[...box.querySelectorAll('.fraud-sms')];let inView=false;function sync(){const visible=inView&&cards.some(c=>!c.classList.contains('dismissed'));box.classList.toggle('is-visible',visible);box.inert=!visible;box.setAttribute('aria-hidden',String(!visible));}function dismiss(card){if(card.classList.contains('dismissed'))return;card.classList.remove('dragging');card.classList.add('dismissed');card.inert=true;card.setAttribute('aria-hidden','true');setTimeout(()=>{card.hidden=true;sync()},280);}cards.forEach(card=>{let start=null;const close=card.querySelector('.fraud-dismiss');close.addEventListener('click',()=>dismiss(card));card.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;start={x:e.clientX,y:e.clientY,id:e.pointerId};card.setPointerCapture(e.pointerId);card.classList.add('dragging');});card.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;const dx=Math.min(0,e.clientX-start.x);card.style.setProperty('--drag-x',dx+'px');});function finish(e,cancel=false){if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;card.classList.remove('dragging');card.style.removeProperty('--drag-x');if(!cancel&&dx<-Math.min(95,card.offsetWidth*.18)&&Math.abs(dx)>Math.abs(dy))dismiss(card);}card.addEventListener('pointerup',e=>finish(e));card.addEventListener('pointercancel',e=>finish(e,true));card.addEventListener('lostpointercapture',e=>{if(start)finish(e,true)});});new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();},{threshold:0,rootMargin:'-18% 0px -25% 0px'}).observe(anchor);})();
+(()=>{const box=document.getElementById('fraud-notifications'),anchor=document.querySelector('#ep4 .pay-step-end')||document.querySelector('#ep4 .v10-pay-layout');if(!box||!anchor)return;const cards=[...box.querySelectorAll('.fraud-sms')];let inView=false;function sync(){const visible=inView&&cards.some(c=>!c.classList.contains('dismissed'));box.classList.toggle('is-visible',visible);box.inert=!visible;box.setAttribute('aria-hidden',String(!visible));}function dismiss(card){if(card.classList.contains('dismissed'))return;card.classList.remove('dragging');card.classList.add('dismissed');card.inert=true;card.setAttribute('aria-hidden','true');setTimeout(()=>{card.hidden=true;sync()},280);}cards.forEach(card=>{let start=null;const close=card.querySelector('.fraud-dismiss');close.addEventListener('click',()=>dismiss(card));card.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;start={x:e.clientX,y:e.clientY,id:e.pointerId};card.setPointerCapture(e.pointerId);card.classList.add('dragging');});card.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;const dx=Math.min(0,e.clientX-start.x);card.style.setProperty('--drag-x',dx+'px');});function finish(e,cancel=false){if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;card.classList.remove('dragging');card.style.removeProperty('--drag-x');if(!cancel&&dx<-Math.min(95,card.offsetWidth*.18)&&Math.abs(dx)>Math.abs(dy))dismiss(card);}card.addEventListener('pointerup',e=>finish(e));card.addEventListener('pointercancel',e=>finish(e,true));card.addEventListener('lostpointercapture',e=>{if(start)finish(e,true)});});new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();},{threshold:0,rootMargin:'-18% 0px -25% 0px'}).observe(anchor);})();
 
 
 // v13.0：數據區（娛樂類 App 榜單分布，三頁）
@@ -512,10 +548,14 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
   function layout(){
     const avail=innerHeight-HEADER;
     document.querySelectorAll('.pin-track').forEach(t=>{
-      const s=t.firstElementChild; t.style.height=''; s.classList.remove('is-pinned');
+      const s=t.firstElementChild; t.style.height=''; s.style.top=''; s.classList.remove('is-pinned');
       const h=s.offsetHeight;
-      if(innerWidth>900 && h>0 && h<=avail+2){
-        t.style.height=Math.round(h+avail*DWELL)+'px'; s.classList.add('is-pinned');
+            if(innerWidth>900 && h>0 && h<=avail+2){
+        const cmp=s.querySelector('.compare-lab');
+        const dc=s.querySelector('.drawcard-lab');
+        const d=cmp?2.2:dc?.9:DWELL;   // 抽卡是選玩的：稍微定格讓讀者注意到可以玩，但不自動抽、也不擋路   // 生成差異需要較長停留：左圖、右圖依序滑動，中間有停頓
+        if(cmp||dc) s.style.top=Math.round(Math.max(0,Math.min(64,(avail-h)/2)))+'px';   // 定格時上方留白，不貼齊畫面上緣
+        t.style.height=Math.round(h+avail*d)+'px'; s.classList.add('is-pinned');
       }
     });
   }
@@ -754,4 +794,24 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
  ps.forEach(p=>p.classList.add('scroll-reveal'));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -25% 0px',threshold:0});
  ps.forEach(p=>io.observe(p));
+})();
+
+// v18：付費套路捲動同步（右側卡片 → 左側黑框場景＋螢光筆）
+(()=>{
+  const phone=document.querySelector('.pay-scrolly .pay-phone'),report=document.querySelector('.pay-scrolly .payment-report');
+  if(!phone||!report)return;
+  const steps=[...report.querySelectorAll('.pay-step')],label=phone.querySelector('.pay-scene-label');
+  let queued=false,current='';
+  function update(){
+    queued=false;
+    const line=innerHeight*.58;let active=null;
+    steps.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<line)active=s;if(r.top<innerHeight*.8&&r.bottom>0)s.classList.add('seen')});
+    const box=report.getBoundingClientRect(),inRange=active&&box.bottom>innerHeight*.2;
+    const scene=inRange?active.dataset.scene:'intro';
+    steps.forEach(s=>s.classList.toggle('is-active',inRange&&s===active&&!s.classList.contains('pay-step-end')));
+    report.classList.toggle('is-stepping',!!inRange&&scene!=='charged');
+    if(scene!==current){current=scene;phone.dataset.scene=scene;if(label)label.textContent=inRange?active.dataset.label:''}
+  }
+  const req=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);update();
 })();
