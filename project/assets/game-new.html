@@ -19,7 +19,15 @@ body{background:linear-gradient(180deg,#f7f1ee,#efe5e0 55%,#f6f1ee);color:var(--
 .panel h2{font:500 clamp(28px,2.9vw,44px)/1.35 var(--serif);margin-bottom:10px}
 .panel p{font-size:clamp(17px,1.4vw,22px);line-height:1.8;margin-bottom:14px;color:#ffffffdd}
 button{font:600 clamp(16px,1.3vw,20px) var(--sans);color:#fff;background:none;border:1px solid #ffffff99;border-radius:99px;padding:14px 28px;cursor:pointer;touch-action:manipulation;text-shadow:inherit}
-button:hover{border-color:#fff}
+button{transition:background-color .2s,color .2s,border-color .2s,opacity .2s}
+@media(hover:hover){
+ button:not(:disabled):hover{border-color:#fff;background:#ffffff26}
+ button.main:not(:disabled):hover{background:#e6dcd5;border-color:#e6dcd5}
+ .opts button[aria-pressed="true"]:hover{background:#e6dcd5}
+ .flaws button:hover{opacity:1;background:none;border-bottom-color:#ffffff88}
+ .flaws button.on:hover{border-bottom-color:#fff}
+ .tags button:hover{background:#000a;border-color:#fff}
+}
 button.main{background:#fff;border-color:#fff;color:#1d1917;text-shadow:none}
 button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .row{display:flex;gap:10px;flex-wrap:wrap}

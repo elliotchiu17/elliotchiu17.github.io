@@ -284,7 +284,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
   // 每一頁只講一件事
   const PAGES = [
     { key:'free', boards:['free'], kicker:'PAGE 1／3　熱門免費榜｜排行榜第 1–45 名',
-      title:'免費榜每 5 席，就有 <em style="--hl:#e8503f55">2 席</em>是短劇相關',
+      title:'免費榜每 5 席，就有 <em style="--hl:#b5523b55">2 席</em>是短劇相關',
       badge:{free:'前 10 名中，有 5 個是短劇 App'},
       hero:{big:'40%', small:'短劇相關 18 席', hc:'var(--c-short)', hc2:'var(--c-ai-short)'},
       line:{short:'前 10 名就有 5 個','ai-short':'2 席・滑過看詳解','ai-chat':'只有 3 席',other:'占了一半以上',combo:'合計 18 席・滑過看詳解'},
@@ -295,9 +295,9 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
           '這類劇一集只有一到三分鐘，開場三秒就要抓住人，十秒內要讓人想知道後面怎麼了。平台靠免費內容把人留下來、再用廣告賺錢，所以免費榜上看得到它們，並不意外。']},
       core:['免費榜<b>前 10 名</b>中，短劇 App 占 <b>5</b> 席','前 45 名中，短劇與 AI 短劇／互動小說合計 <b>18 席</b>','短劇相關類別合計占 <b>40%</b>','其他娛樂 App 占 <b>24 席（53.3%）</b>'] },
     { key:'gross', boards:['gross'], kicker:'PAGE 2／3　營收最高榜｜排行榜第 1–45 名',
-      title:'營收榜上，<em style="--hl:#2c4fa355">AI 角色聊天</em>占了 12 席',
+      title:'營收榜上，<em style="--hl:#2f6f6a55">AI 角色聊天</em>占了 12 席',
       badge:{gross:'短劇相關只剩 9 席（20%）'},
-      hero:{big:'26.7%', small:'AI 角色聊天 12 席', hc:'var(--c-ai-chat)', hc2:'#7ea0ff'},
+      hero:{big:'26.7%', small:'AI 角色聊天 12 席', hc:'var(--c-ai-chat)', hc2:'#7fb0aa'},
       line:{short:'比免費榜少 10 席','ai-short':'3 席・滑過看詳解','ai-chat':'占比第二高',other:'占了一半以上',combo:'合計 9 席・滑過看詳解'},
       detail:{
         head:'到了營收榜，短劇相關只剩 9 席，比免費榜少了一半。',
@@ -306,7 +306,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
           '不少平台會先開放前幾集讓人試看，再用劇情的懸念引導付費解鎖或訂閱。榜單上的席次落差也呼應這一點：從「追下去」到「付錢」，是另一道門檻。']},
       core:['營收榜中，AI 角色聊天 App 占 <b>12 席（26.7%）</b>','短劇與 AI 短劇／互動小說合計 <b>9 席（20%）</b>','其他娛樂 App 占 <b>24 席（53.3%）</b>'] },
     { key:'compare', boards:['free','gross'], kicker:'PAGE 3／3　兩張榜單對照',
-      title:'同樣 45 席，下載榜看<em style="--hl:#e8503f55">短劇</em>，營收榜看 <em style="--hl:#2c4fa355">AI 角色聊天</em>',
+      title:'同樣 45 席，下載榜看<em style="--hl:#b5523b55">短劇</em>，營收榜看 <em style="--hl:#2f6f6a55">AI 角色聊天</em>',
       badge:{free:'短劇相關 18 席（40%）', gross:'短劇相關 9 席（20%）'},
       hero:{big:'18→9', small:'短劇相關席次', hc:'var(--c-short)', hc2:'var(--c-ai-short)', compare:true},
       line:{short:'16 → 6 席','ai-short':'2 → 3 席・滑過看詳解','ai-chat':'3 → 12 席',other:'兩榜都是 24 席',combo:'18 → 9 席・滑過看詳解'},
@@ -314,10 +314,10 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
         head:'短劇相關，從免費榜 18 席掉到營收榜 9 席，占比從 40% 降到 20%。',
         paras:[
           '一般短劇是 16 席掉到 6 席，少了 10 席；以 AI 短劇／互動小說為主的 App 則是 2 席變 3 席，多了 1 席。因為很多短劇平台本來就包含 AI 短劇，合起來看，整體的變化是席次少了一半。',
-          '後面會談到，AI 讓製作成本降了八到九成，作品愈來愈多，真正能被看見、有機會回本的，卻只是少數。']},
+          '前面提到，AI 讓製作成本降了 80% 到 90%，作品愈來愈多，真正能被看見、有機會回本的，卻只是少數。']},
       core:['免費榜前 45 名，短劇相關占 <b>18 席（40%）</b>','營收榜前 45 名，短劇相關占 <b>9 席（20%）</b>','營收榜中，AI 角色聊天占 <b>12 席（26.7%）</b>','兩榜的其他娛樂 App 都是 <b>24 席（53.3%）</b>'] }
   ];
-  const HEROCOLOR = {short:['var(--c-short)','#ff9a85'], 'ai-short':['var(--c-ai-short)','#ffd57a'], 'ai-chat':['var(--c-ai-chat)','#7ea0ff'], other:['#9a917f','#d9d0bf'], combo:['var(--c-short)','var(--c-ai-short)']};
+  const HEROCOLOR = {short:['var(--c-short)','#e0a08e'], 'ai-short':['var(--c-ai-short)','#e3c17a'], 'ai-chat':['var(--c-ai-chat)','#7fb0aa'], other:['#9a917f','#d9d0bf'], combo:['var(--c-short)','var(--c-ai-short)']};
 
   const host = document.getElementById('rv-pages');
   const rootsReady = [];
@@ -449,7 +449,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
   ];
   const fig=document.createElement('figure'); fig.className='tp'; fig.id='tp';
   fig.setAttribute('aria-label','短影音使用與時間感受：互動數據圖');
-  const TIE=['#0c0c0e','#262b52','#4a1d1d','#1d3a2a','#0c0c0e'], SUIT=['#1d1e22','#26272c','#17181b','#2b2c33']; const BASE=['#ee5a46','#f5ad2b','#f2d21b','#3fae5a','#5f8cf0','#e0409a','#f08a3c']; let cells=''; for(let i=0;i<100;i++){{const rot=((i*13)%9)-4, sx=(0.92+((i*7)%8)*0.02).toFixed(2), tie=TIE[(i*5+Math.floor(i/7))%TIE.length], su=SUIT[(i*3+Math.floor(i/5))%SUIT.length], s1=((i*11)%5)*0.5-1, s2=((i*17)%4)*0.6;
+  const TIE=['#0c0c0e','#262b52','#4a1d1d','#1d3a2a','#0c0c0e'], SUIT=['#1d1e22','#26272c','#17181b','#2b2c33']; const BASE=['#b5523b','#c9962e','#d8b45a','#6f8f6a','#2f6f6a','#9a5a6e','#c07a4a']; let cells=''; for(let i=0;i<100;i++){{const rot=((i*13)%9)-4, sx=(0.92+((i*7)%8)*0.02).toFixed(2), tie=TIE[(i*5+Math.floor(i/7))%TIE.length], su=SUIT[(i*3+Math.floor(i/5))%SUIT.length], s1=((i*11)%5)*0.5-1, s2=((i*17)%4)*0.6;
     cells+='<i class="tp-cell" data-i="'+i+'" style="--d:'+(i*9)+'ms;--base:'+BASE[(i*37+Math.floor(i/3)*11+(i%4)*5)%BASE.length]+';--tie:'+tie+';--suit:'+su+'"><svg viewBox="0 0 20 28" aria-hidden="true"><path class="su" d="M0 28V22.5Q0 17.6 5.6 16L10 14.6 14.4 16Q20 17.6 20 22.5V28Z"/><path class="sh" d="M7 15.2 10 14.4 13 15.2 10 23Z"/><path class="ti" d="M9.1 16.2h1.8l.8 5.6L10 24.6 8.3 21.8Z"/><g transform="rotate('+rot+' 10 15)"><g class="hd" filter="url(#tp-brush)"><rect class="ne" x="8.2" y="12.4" width="3.6" height="3.4" rx="1"/><ellipse class="ea" cx="4.9" cy="8.6" rx="1" ry="1.6"/><ellipse class="ea" cx="15.1" cy="8.6" rx="1" ry="1.6"/><ellipse class="fa" cx="10" cy="8" rx="'+(5.2*sx).toFixed(2)+'" ry="6.4"/></g><path class="st1" d="M'+(5.8+s2*0.3).toFixed(1)+' '+(4.6+s1*0.3).toFixed(1)+'Q10 '+(3.2+s1*0.4).toFixed(1)+' '+(14.2-s2*0.3).toFixed(1)+' '+(5.4+s1*0.2).toFixed(1)+'"/><path class="st2" d="M'+(6.2).toFixed(1)+' '+(9.6+s1*0.3).toFixed(1)+'Q10 '+(11.2+s1*0.3).toFixed(1)+' '+(13.8).toFixed(1)+' '+(9.4+s2*0.2).toFixed(1)+'"/></g></svg></i>';}}
   const rowHTML=r=>'<button type="button" class="tp-row '+r.cls+'" role="tab" data-k="'+r.k+'" aria-selected="false">'+
       '<span class="tp-pct">'+r.pct+'</span><span class="tp-txt"><b>'+r.name+'</b><em>'+r.sub+'</em></span></button>';
@@ -479,7 +479,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
   const $=s=>fig.querySelector(s), $$=s=>[...fig.querySelectorAll(s)];
   const cellEls=$$('.tp-cell'), rowEls=$$('.tp-row'), say=$('.tp-say'), tick=$('.tp-tick'), card=$('.tp-card');
   const svg=$('.tp-lines'), path=$('.tp-path'), dot=$('.tp-dot');
-  const COL={watch:'#8d8672',over:'#ee5a46',unaware:'#f5ad2b',delay:'#5f8cf0'};
+  const COL={watch:'#8d8672',over:'#b5523b',unaware:'#c9962e',delay:'#2f6f6a'};
   let cur='watch', touched=false, timer=null;
 
   function line(r){
