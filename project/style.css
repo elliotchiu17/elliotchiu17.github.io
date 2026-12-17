@@ -1272,8 +1272,9 @@ mark.hl{color:inherit;padding:0 .08em;background:linear-gradient(transparent 58%
   /* 手法 1：藏起來的小字現形 */
   .pay-fineprint{transition:all .5s ease}
   .pay-shell-copy .pay-price{transition:opacity .5s ease}
-  .pay-phone[data-scene="amor"] .pay-fineprint{opacity:1;font-size:1.15rem;font-weight:800;color:#ff8f78;margin-top:-2px}
-  .pay-phone[data-scene="amor"] .pay-shell-copy .pay-price{opacity:.35}
+  .pay-phone[data-scene="amor"] .pay-fineprint{opacity:1;font-size:1.15rem;font-weight:800;color:#585A5D;margin-top:-2px}
+  .pay-phone[data-scene="amor"] .pay-shell-copy .pay-price{opacity:1}
+
 
   /* 手法 2：商店訂閱清單是空的 */
   .pay-scene h4{margin:0;font-family:var(--serif);font-size:1.35rem;color:#f0ece4}
