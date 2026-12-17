@@ -2,13 +2,10 @@ const titleData=[["閃婚老公每天怕我說話",[1]],["遺仙事",[]],["鎮�
 const genreData=[["玄幻", "#efad75"], ["言情", "#e9a3b0"], ["逆襲", "#c5d9a1"], ["懸疑", "#9cc9d5"]];
 
 (()=>{'use strict';const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0'),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const specs=[['開場','#cinema-opening'],['中國AI短劇介紹','#ep2'],['生活周遭的人怎麼看？','#ep1'],['時間的三種分類','#ep-traits'],['視覺說服與觀看習慣','#ep-visual'],['AI短劇的生產與產業衝擊','#ep-data'],['供給增加與回本挑戰','#ep9'],['免費追劇背後的生意','#ep10'],['連續扣款與假冒App','#ep4'],['仿冒平台與風險','#fraud'],['結尾','#ep13'],['參考資料','#ep14']];
-const nodes=specs.map(x=>$(x[1])),menu=$('#episodes'),header=$('.top');nodes.forEach(x=>x.classList.add('episode-anchor'));function entry(name,i){const a=document.createElement('a');a.className='rail-entry';a.href=specs[i][1];const groups=[0,1,1,2,2,3,4,4,4,4,5,6],labels=['開頭','第一段','第二段','第三段','第四段','結尾','參考資料'];a.dataset.group=groups[i];a.setAttribute('aria-label',labels[groups[i]]+'：'+name);const b=document.createElement('b'),t=document.createElement('span');b.textContent=pad(i+1);t.textContent=name;a.append(b,t);return a}specs.forEach(([n],i)=>{menu.append(entry(n,i))});
-function closeMenu(){menu.hidden=true;$('#menu').setAttribute('aria-expanded','false')}$('#menu').onclick=()=>{menu.hidden=!menu.hidden;$('#menu').setAttribute('aria-expanded',String(!menu.hidden))};menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const wall=$('#wordwall'),tabs=$('#genre-tabs');let page=0,activeGenre=-2,manual=false,manualAt=0;const pools=genreData.map((_,i)=>titleData.filter(x=>x[1].includes(i))), pages=Math.ceil(titleData.length/42);let pendingLayout=false;function seededShuffle(arr,seed){const out=[...arr];let s=seed||1;for(let i=out.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;const j=s%(i+1);[out[i],out[j]]=[out[j],out[i]];}return out;} function render(){wall.replaceChildren();const batch=[],used=new Set();function add(x){if(x&&!used.has(x[0])){used.add(x[0]);batch.push(x)}} pools.forEach((pool,g)=>{seededShuffle(pool,page*41+g+11).slice(0,11).forEach(add)});seededShuffle(titleData,page*67+19).slice(0,30).forEach(add);seededShuffle(batch,page*97+23).forEach(([title,genres],i)=>{const w=document.createElement('span');w.className='word v11-word';w.textContent=title;w.dataset.genres=genres.join(',');w.style.setProperty('--word-scale',String(.78+((i*5)%9)*.05));w.style.setProperty('--tilt',`${[-6,-3,0,3,6,2,-2][i%7]}deg`);w.style.setProperty('--shift',`${[-4,3,-1,5,-3,2,0][i%7]}px`);wall.append(w)});$('#wall-page').textContent=`${page+1} / ${pages} 組`;$('#wall-prev').disabled=page===0;$('#wall-next').disabled=page===pages-1;highlight(activeGenre,true);layoutWall()} function layoutWall(){if(pendingLayout)return;pendingLayout=true;requestAnimationFrame(()=>{pendingLayout=false;const words=all('#wordwall .word');words.forEach(w=>w.hidden=false);const bottom=wall.getBoundingClientRect().bottom-8;const overflow=words.filter(w=>w.getBoundingClientRect().bottom>bottom);overflow.forEach(w=>w.hidden=true);});} function highlight(i,force=false){if(i===activeGenre&&!force)return;activeGenre=i;all('#wordwall .word').forEach(w=>{const yes=w.dataset.genres.split(',').includes(String(i));w.classList.toggle('all',i<0);w.classList.toggle('on',yes);w.style.setProperty('--genre',genreData[i]?.[1]||'#ddd6c9')});$('#genre-name').textContent=i<0?'短劇名稱文字牆':genreData[i][0];all('#genre-tabs button').forEach((b,j)=>{b.classList.toggle('active',j===i+1);b.setAttribute('aria-pressed',String(j===i+1))});layoutWall()} ['全部',...genreData.map(g=>g[0])].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{manual=true;manualAt=scrollY;highlight(i-1)};tabs.append(b)});$('#wall-prev').onclick=()=>{page=Math.max(0,page-1);render()};$('#wall-next').onclick=()=>{page=Math.min(pages-1,page+1);render()};highlight(-1);render();addEventListener('resize',layoutWall);new ResizeObserver(layoutWall).observe(wall);
 const payDemo=$('#pay-demo'),payDialog=$('#pay-dialog');if(payDemo&&payDialog)payDemo.onclick=()=>payDialog.showModal();all('.app-icon img').forEach(img=>{const show=()=>{if(img.naturalWidth){img.hidden=false;img.parentElement.classList.add('loaded')}};img.addEventListener('load',show);if(img.complete)show()});
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;document.body.classList.toggle('paused',paused);
-let active=-1,queued=false;function update(){queued=false;const h=innerHeight,hide=$('.title-banner').getBoundingClientRect().bottom>h-24;header.classList.toggle('intro-hidden',hide);header.inert=hide;if(hide)closeMenu();const w=$('#wall-scroll').getBoundingClientRect();const final=$('#comment-finale').getBoundingClientRect();document.body.classList.toggle('in-comments',final.top<=h*.65&&final.bottom>h*.35);if(w.top<h&&w.bottom>0&&!manual&&!paused){const f=clamp((-w.top+58)/Math.max(1,w.height-h+58),0,.9999);highlight(Math.floor(f*(genreData.length+1))-1)}let i=0;nodes.forEach((n,j)=>{if(n.getBoundingClientRect().top<h*.38)i=j});$('#current').textContent=pad(i+1);if(i!==active){active=i;[...menu.children].forEach((a,j)=>{a.classList.toggle('active',j===i);if(j===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',()=>{if(Math.abs(scrollY-manualAt)>innerHeight*.15)manual=false;schedule()},{passive:true});addEventListener('resize',schedule);update();})();
+let queued=false;function update(){queued=false;const h=innerHeight;const w=$('#wall-scroll').getBoundingClientRect();const final=$('#comment-finale').getBoundingClientRect();document.body.classList.toggle('in-comments',final.top<=h*.65&&final.bottom>h*.35);if(w.top<h&&w.bottom>0&&!manual&&!paused){const f=clamp((-w.top)/Math.max(1,w.height-h),0,.9999);highlight(Math.floor(f*(genreData.length+1))-1)}}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',()=>{if(Math.abs(scrollY-manualAt)>innerHeight*.15)manual=false;schedule()},{passive:true});addEventListener('resize',schedule);update();})();
 
 // v5：霸總解說影片，僅由讀者點擊載入與播放。
 
@@ -38,7 +35,7 @@ let active=-1,queued=false;function update(){queued=false;const h=innerHeight,hi
   const note=document.getElementById('drawcard-note'),gate=document.getElementById('dc-gate'),gateBody=document.getElementById('dc-gate-body'),gateHint=document.getElementById('dc-gate-hint');
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SLOTS=4;let slots=[],tries=0,dry=0,done=false;
-  if(gate){gate.classList.add('is-locked');if(gateBody)gateBody.setAttribute('inert','');}
+  // 不再強制：後面的內容一開始就開放，抽卡只是互動體驗，不必集滿才能往下看
   const good=it=>it[3]==='可用畫面';
   function makeCard(it){
    const [id,title,desc]=it;const card=document.createElement('article');card.className='drawcard-card';
@@ -49,7 +46,7 @@ let active=-1,queued=false;function update(){queued=false;const h=innerHeight,hi
   function goSilver(card){setTimeout(()=>card.classList.add('silver'),reduce?0:650);}
   function status(){
    const g=slots.filter(s=>s.silver).length;
-   if(note)note.textContent=done?`四張銀卡集滿，一共抽了 ${tries} 次。後面的內容解鎖了。`:`銀卡 ${g}／${SLOTS}　已抽 ${tries} 次`;
+   if(note)note.textContent=done?`四張銀卡集滿，一共抽了 ${tries} 次。`:`銀卡 ${g}／${SLOTS}　已抽 ${tries} 次`;
   }
   function unlock(){
    done=true;btn.disabled=true;btn.textContent='已集滿';
@@ -504,7 +501,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
 
 /* v14.0：互動區塊釘住（sticky top）——捲到時停留一段，不會一下滑掉 */
 (function(){
-  const HEADER=58, DWELL=.6;                 // 頁首高度；停留距離＝可視高度的 60%
+  const HEADER=0, DWELL=.6;                 // 頁首高度；停留距離＝可視高度的 60%
   const targets=['.sync-feed','figure.tp','.rv','.attention-game','.drawcard-lab','.compare-lab'];
   function wrap(el){
     if(!el||el.closest('.pin-track')) return;
@@ -675,8 +672,9 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
  },{once:true});
 })();
 
-// v17：走到「分心遊戲」時，小螢幕突然放大成全螢幕提醒玩家；玩完（到結尾畫面）才解開，並先把後面的內容收起來。
+// v17（已停用）：原本走到「分心遊戲」時會放大成全螢幕並鎖住捲動；現在不強制遊玩，讀者可直接往下滑。
 (()=>{
+ return; // 不再強制：分心遊戲不鎖畫面、不收起後面內容，讀者可自由往下滑
  const box=document.getElementById('attention-game'),frame=document.getElementById('attention-frame');
  if(!box||!frame)return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -693,7 +691,7 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
  }
  root.classList.add('gm-locked');
  const bar=document.createElement('div');bar.className='gm-bar';bar.setAttribute('role','status');
- bar.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>先玩一下這個小遊戲，才能繼續往下看</strong><span class="gm-sub">玩到最後的結尾畫面，就會自動解開</span><button type="button" class="gm-skip" hidden>我玩完了，繼續</button>';
+ bar.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>這裡有一個小遊戲，可以玩玩看</strong><span class="gm-sub">不想玩也沒關係，可以直接往下滑</span><button type="button" class="gm-skip" hidden>跳過，繼續閱讀</button>';
  const toast=document.createElement('div');toast.className='gm-toast';toast.setAttribute('aria-hidden','true');toast.textContent='輪到你了';
  box.append(bar,toast);
  const skip=bar.querySelector('.gm-skip');
@@ -744,4 +742,16 @@ new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loa
  }
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!done&&!taking&&e.isIntersecting&&e.intersectionRatio>=.45)takeover()})},{threshold:[.45,.6,.8]});
  io.observe(box);
+})();
+
+// v16.6：第一到四章內文段落，進入視窗下方 25% 範圍時逐段淡入。
+(()=>{
+ const scopes=['#ep2','#ep-traits','#ep-visual','#ep-data','#ep9','#ep10','#ep4'];
+ const parts=['.editorial-copy > p','.six-topic > p','.report-module > p','.dc-gate-body > p','.payment-report .item'];
+ const ps=document.querySelectorAll(scopes.flatMap(s=>parts.map(p=>s+' '+p)).join(','));
+ if(!ps.length||!('IntersectionObserver' in window))return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ ps.forEach(p=>p.classList.add('scroll-reveal'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -25% 0px',threshold:0});
+ ps.forEach(p=>io.observe(p));
 })();
