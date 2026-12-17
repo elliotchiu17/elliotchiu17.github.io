@@ -8,11 +8,51 @@
   </title>
   <!-- Google Apps Script：將 content 內的空白換成正式部署網址（以 /exec 結尾）。 -->
   <meta name="comments-api" content="https://script.google.com/macros/s/AKfycbxAU_iRsYLfKRu4UfUUUF6spncqNXCUBRUTmZ7t_Sfew2Iqota_O1Ngvd0PwYkG9SoSkg/exec"/>
-  <link href="style.css?v=17.16" rel="stylesheet"/>
-  <script defer="" src="app.js?v=17.9">
+  <link rel="preload" as="image" href="assets/cover.webp?v=13.1"/>
+  <style>
+   /* 開場 loader：只等第一屏（字型＋封面），最多 2.5 秒，不阻擋後面內容的延遲載入 */
+   html.is-loading{overflow:hidden}
+   #page-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#17191c;color:#f0ece4;font-family:system-ui,'Noto Sans TC','Microsoft JhengHei',sans-serif;transition:opacity .6s ease,visibility .6s;animation:loader-failsafe 0s 5s forwards}
+   #page-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+   #page-loader .ld-box{width:min(260px,70vw);text-align:center}
+   #page-loader .ld-slate{font-size:.78rem;letter-spacing:.35em;opacity:.6;margin:0 0 14px}
+   #page-loader .ld-ep{font-size:1.15rem;letter-spacing:.12em;margin:0 0 18px}
+   #page-loader .ld-bar{height:2px;background:#f0ece422;overflow:hidden}
+   #page-loader .ld-bar i{display:block;height:100%;width:0;background:#f0ece4;transition:width .35s ease}
+   @keyframes loader-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+   @media (prefers-reduced-motion:reduce){#page-loader,#page-loader .ld-bar i{transition:none}}
+  </style>
+  <link href="style.css?v=17.17" rel="stylesheet"/>
+  <script defer="" src="app.js?v=17.10">
   </script>
  </head>
  <body>
+  <div id="page-loader" role="status" aria-live="polite">
+   <div class="ld-box">
+    <p class="ld-ep">載入中…</p>
+    <div class="ld-bar"><i></i></div>
+   </div>
+  </div>
+  <script>
+   (function(){
+    var root=document.documentElement,loader=document.getElementById('page-loader'),bar=loader.querySelector('.ld-bar i');
+    root.classList.add('is-loading');
+    var total=3,count=0,finished=false;
+    function step(){count++;bar.style.width=Math.min(100,count/total*100)+'%';if(count>=total)finish();}
+    function finish(){
+     if(finished)return;finished=true;bar.style.width='100%';
+     setTimeout(function(){loader.classList.add('done');root.classList.remove('is-loading');loader.setAttribute('aria-hidden','true');},250);
+    }
+    // 1) 封面動圖
+    var img=new Image();img.onload=img.onerror=step;img.src='assets/cover.webp?v=13.1';
+    // 2) 字型
+    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(step,step);}else step();
+    // 3) DOM 與 app.js 完成（文字牆已生成）
+    window.addEventListener('DOMContentLoaded',function(){setTimeout(step,0);});
+    // 上限：網路再慢也最多等 2.5 秒
+    setTimeout(finish,2500);
+   })();
+  </script>
   <div class="episode v11-opening" data-ep="1" id="cinema-opening">
    <div class="title-banner">
     <h1>
@@ -71,7 +111,7 @@
       </h2>
       <article class="interview-row portrait-left" data-person="01">
        <div class="interview-portrait">
-        <img alt="" data-src="assets/portraits/受訪者01.png" hidden=""/>
+        <img alt="" data-src="assets/portraits/受訪者01.webp" hidden=""/>
         <span aria-hidden="true">
          肖像預留
         </span>
@@ -92,7 +132,7 @@
       </article>
       <article class="interview-row portrait-right" data-person="02">
        <div class="interview-portrait">
-        <img alt="" data-src="assets/portraits/受訪者02.png" hidden=""/>
+        <img alt="" data-src="assets/portraits/受訪者02.webp" hidden=""/>
         <span aria-hidden="true">
          肖像預留
         </span>
@@ -113,7 +153,7 @@
       </article>
       <article class="interview-row portrait-left" data-person="03">
        <div class="interview-portrait">
-        <img alt="" data-src="assets/portraits/受訪者03.png" hidden=""/>
+        <img alt="" data-src="assets/portraits/受訪者03.webp" hidden=""/>
         <span aria-hidden="true">
          肖像預留
         </span>
@@ -131,7 +171,7 @@
       </article>
       <article class="interview-row portrait-right" data-person="04">
        <div class="interview-portrait">
-        <img alt="" data-src="assets/portraits/受訪者04.png" hidden=""/>
+        <img alt="" data-src="assets/portraits/受訪者04.webp" hidden=""/>
         <span aria-hidden="true">
          肖像預留
         </span>
@@ -152,7 +192,7 @@
       </article>
       <article class="interview-row portrait-left" data-person="05">
        <div class="interview-portrait">
-        <img alt="" data-src="assets/portraits/受訪者05.png" hidden=""/>
+        <img alt="" data-src="assets/portraits/受訪者05.webp" hidden=""/>
         <span aria-hidden="true">
          肖像預留
         </span>
@@ -173,7 +213,7 @@
       </article>
       <article class="interview-row portrait-right" data-person="06">
        <div class="interview-portrait">
-        <img alt="" data-src="assets/portraits/受訪者06.png" hidden=""/>
+        <img alt="" data-src="assets/portraits/受訪者06.webp" hidden=""/>
         <span aria-hidden="true">
          肖像預留
         </span>
@@ -194,7 +234,7 @@
       </article>
       <article class="interview-row portrait-left" data-person="07">
        <div class="interview-portrait">
-        <img alt="" data-src="assets/portraits/受訪者07.png" hidden=""/>
+        <img alt="" data-src="assets/portraits/受訪者07.webp" hidden=""/>
         <span aria-hidden="true">
          肖像預留
         </span>
@@ -560,9 +600,9 @@
        <section class="six-topic" id="six-topic-3">
         
         <div class="attention-game" id="attention-game">
-         <iframe allow="autoplay; fullscreen" id="attention-frame" sandbox="allow-scripts allow-same-origin" src="assets/game-new.html?v=14.2" title="觀眾注意力互動小遊戲">
+         <iframe allow="autoplay; fullscreen" loading="lazy" id="attention-frame" sandbox="allow-scripts allow-same-origin" src="assets/game-new.html?v=14.3" title="觀眾注意力互動小遊戲">
          </iframe>
-         <a class="game-direct" href="assets/game-new.html?v=14.2" rel="noopener" target="_blank">
+         <a class="game-direct" href="assets/game-new.html?v=14.3" rel="noopener" target="_blank">
           另開遊戲視窗
          </a>
         </div>

@@ -90,8 +90,8 @@ button:focus-visible,a:focus-visible{outline-color:var(--player-accent)}
 .ceo-canvas{position:relative;height:100%;overflow:hidden;background:#0d1319;isolation:isolate;}
 .ceo-layer,.ceo-gradient{position:absolute;inset:0;transition:opacity .8s ease,transform 1s ease,background-position 1s ease;}
 .ceo-layer{background-size:cover;background-repeat:no-repeat;filter:saturate(.95) brightness(.78);opacity:0;}
-.ceo-layer-left{background-image:url('assets/ceo-left.png');background-position:28% center;}
-.ceo-layer-right{background-image:url('assets/ceo-right.png');background-position:72% center;}
+.ceo-layer-left{background-image:url('assets/ceo-left.webp');background-position:28% center;}
+.ceo-layer-right{background-image:url('assets/ceo-right.webp');background-position:72% center;}
 .ceo-gradient{background:linear-gradient(90deg, rgba(6,10,14,.80) 0%, rgba(7,11,16,.46) 34%, rgba(7,11,16,.58) 58%, rgba(7,11,16,.88) 100%);pointer-events:none;}
 .ceo-copy-set{position:absolute;inset:0;display:block;pointer-events:none;}
 .ceo-panel{position:absolute;top:50%;transform:translateY(-50%) translateX(24px);width:min(40rem,40vw);padding:clamp(24px,2.4vw,38px);border-radius:22px;background:linear-gradient(180deg,rgba(11,17,23,.74),rgba(11,17,23,.50));border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(10px);box-shadow:0 18px 48px rgba(0,0,0,.28);opacity:0;transition:opacity .55s ease, transform .75s ease;pointer-events:none;}
@@ -226,7 +226,7 @@ body.rail-visible>.episode-rail{opacity:1;transform:none;visibility:visible;poin
 .rescue-dark-entry{height:60svh;background:linear-gradient(180deg,#e9e5de,#10151b 65%,#090d12)}.rescue-dark-exit{height:45svh;background:linear-gradient(180deg,#090d12,#10151b 35%,#e9e5de)}
 .rescue-scene{display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;background:#090d12;color:#f0ece4;--rescue-reveal:1}
 .rescue-backdrop{grid-area:1/1;position:sticky;top:0;height:calc(100svh - 50px);align-self:start;overflow:hidden;z-index:0;background:#090d12}
-.rescue-image,.rescue-shade{position:absolute;inset:0}.rescue-image{background:url('assets/ceo-rescue.png') left center/cover no-repeat;opacity:var(--rescue-reveal)}.rescue-shade{background:linear-gradient(90deg,transparent 0%,transparent 40%,#090d1244 52%,#090d12c9 79%,#090d12ef 100%)}
+.rescue-image,.rescue-shade{position:absolute;inset:0}.rescue-image{background:url('assets/ceo-rescue.webp') left center/cover no-repeat;opacity:var(--rescue-reveal)}.rescue-shade{background:linear-gradient(90deg,transparent 0%,transparent 40%,#090d1244 52%,#090d12c9 79%,#090d12ef 100%)}
 .rescue-flow{grid-area:1/1;position:relative;z-index:1;min-height:calc(100svh + 180px);padding:clamp(40px,10vh,100px) 5% 180px;display:flex;justify-content:flex-end;align-items:flex-start;box-sizing:border-box}
 .rescue-flow .rescue-copy{width:49%;max-width:760px;margin:0;padding:clamp(20px,2.4vw,38px);background:#10151bb0;border:1px solid #ffffff19;border-radius:18px;backdrop-filter:blur(8px);box-sizing:border-box;color:#f0ece4}.rescue-copy p{color:#f0ece4;font-size:clamp(1.12rem,1.35vw,1.32rem);line-height:1.95;letter-spacing:.025em}.rescue-copy p:last-child{margin-bottom:0}
 /* Keep the existing font sizes; trim excess horizontal card width. */
@@ -360,7 +360,7 @@ body.in-comments .player{visibility:hidden;pointer-events:none}body.in-comments 
 
 
 /* 時間物件：同一圖層上的熱點跟隨背景裁切與運鏡 */
-#ceo-storyboard .ceo-layer-left{background-image:url('assets/ceo-left.png?v=12-time');background-position:left center!important}
+#ceo-storyboard .ceo-layer-left{background-image:url('assets/ceo-left.webp?v=12-time');background-position:left center!important}
 #ceo-storyboard .ceo-layer-right{background-position:right center!important}
 #ceo-storyboard .ceo-stage{pointer-events:none}
 #ceo-storyboard .ceo-flow,#ceo-storyboard .ceo-reading-step{pointer-events:none}
@@ -402,7 +402,7 @@ body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
 @media(prefers-reduced-motion:reduce){#ceo-storyboard .time-hotspot::before{animation:none}#six-topic-3 .term-popover{transition:none}}
 
 /* v12.5：封面背景、三手機、比較滑桿、引言動態 */
-.title-banner{position:relative;isolation:isolate;overflow:hidden}.title-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:url('assets/cover.gif?v=13.1') center/cover no-repeat}.title-banner h1{position:relative;z-index:1;text-shadow:0 2px 18px #0009}
+.title-banner{position:relative;isolation:isolate;overflow:hidden}.title-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:url('assets/cover.webp?v=13.1') center/cover no-repeat}.title-banner h1{position:relative;z-index:1;text-shadow:0 2px 18px #0009}
 .sync-feed{background:#111519;color:#eee9df;padding:48px 4vw 56px;text-align:center}.sync-feed h3{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);margin:0 0 28px}.sync-devices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,40px);max-width:960px;margin:auto}.sync-device{min-width:0}.sync-device h4{font-size:clamp(12px,1.8vw,22px);margin:0 0 12px;color:#eee9df}.sync-phone{border:2px solid #747477;border-radius:clamp(13px,2.2vw,30px);padding:5px;background:#050608;touch-action:none;cursor:ns-resize;overflow:hidden}.sync-screen{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:clamp(9px,1.6vw,24px);background:#272b31}.sync-screen video,.sync-overlay,.sync-ui,.sync-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.sync-screen video{object-fit:cover}.sync-overlay,.sync-ui{pointer-events:none}.sync-overlay[hidden],.sync-ui[hidden],.sync-placeholder[hidden]{display:none!important}.sync-placeholder{display:grid;place-items:center;color:#aaa;font-size:clamp(9px,1.4vw,15px)}.sync-ui{color:#fff;text-shadow:0 1px 5px #000;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:clamp(8px,1.25vw,15px);padding:7% 6%;background:linear-gradient(#0007,transparent 24%,transparent 70%,#0009)}.sync-ui-actions{margin-left:auto;line-height:1.7;font-size:clamp(13px,2.3vw,25px)}.sync-ui-bottom{max-width:84%;line-height:1.5}.sync-ui-top{font-weight:700}.sync-hint{margin:22px 0 12px;color:#cfc5b8;font-size:clamp(13px,1.4vw,17px)}.sync-controls{display:flex;justify-content:center;gap:10px}.sync-controls button{border:1px solid #a9a29a;background:transparent;border-radius:8px;color:#eee9df;padding:8px 15px;cursor:pointer}.sync-feed #sync-status{font-size:13px;color:#bcb5aa;margin:8px 0 0}
 .report-shell .references-section .wrap{width:min(860px,88%);max-width:860px;margin-inline:auto!important;padding-inline:0!important;transform:none!important}.references-section .reference-list{width:100%;max-width:none}
 .drawcard-thumb,.compare-view{aspect-ratio:5/7}.compare-view{position:relative;overflow:hidden;background:#272c33;color:#eee9df}.compare-layer{position:absolute;inset:0;display:grid;place-items:center;background:#30343a}.compare-layer.after{clip-path:inset(0 0 0 var(--split));background:#48454a}.compare-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.compare-layer img[hidden]{display:none}.compare-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none}.compare-line::after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#252525;padding:7px 10px;box-shadow:0 2px 10px #0008}.compare-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.compare-line{transition:left .08s linear}.compare-layer.after{transition:clip-path .08s linear}.compare-view:focus-within{outline:2px solid #aa8b60;outline-offset:3px}
@@ -839,7 +839,7 @@ body{padding-bottom:0!important}.report-shell main{padding-bottom:0!important}
 @media(max-width:900px){.chapter-title[aria-label="為什麼我們一集接著一集？"]{justify-items:center;align-content:start;padding:110px 7vw 28px}.chapter-title[aria-label="為什麼我們一集接著一集？"] h2{max-width:none}}
 
 /* v13.10：第一章底圖（街景動圖，已壓暗） */
-.chapter-title[aria-label="AI 短劇，如何走進日常？"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch1-street.gif?v=13.11') center/cover no-repeat}
+.chapter-title[aria-label="AI 短劇，如何走進日常？"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch1-street.webp?v=13.11') center/cover no-repeat}
 .chapter-title[aria-label="AI 短劇，如何走進日常？"] h2{text-shadow:0 2px 24px #000d}
 .chapter-title h2{text-wrap:balance}
 
@@ -924,7 +924,7 @@ section.chapter-title[aria-label] h2{max-width:min(26vw,360px);font-size:clamp(1
 .chapter-title[aria-label="AI 短劇是如何被製造的？"] h2{text-shadow:0 2px 24px #000d}
 
 /* v14.5：第四章底圖（洗衣店動圖，已壓暗） */
-.chapter-title[aria-label="短劇熱潮背後的生意與風險"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch4-laundry.gif?v=14.5') center/cover no-repeat}
+.chapter-title[aria-label="短劇熱潮背後的生意與風險"]{background:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80),#191a1d url('assets/ch4-laundry.webp?v=14.5') center/cover no-repeat}
 .chapter-title[aria-label="短劇熱潮背後的生意與風險"] h2{text-shadow:0 2px 24px #000d}
 
 /* v15.1：抽卡勞動模擬／生成差異 拆成兩塊，並加寬、減少左右留白 */
@@ -963,10 +963,10 @@ section.chapter-title[aria-label]{--px:0px;--py:0px;position:relative;isolation:
 section.chapter-title[aria-label]::before{content:"";position:absolute;inset:-7%;z-index:-2;background:var(--cbg) var(--cpos,center)/cover no-repeat;transform:translate3d(var(--px),var(--py),0);will-change:transform;pointer-events:none}
 section.chapter-title[aria-label]::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--cshade,none);pointer-events:none}
 section.chapter-title[aria-label]>*{translate:calc(var(--px) * -.22) calc(var(--py) * -.22)}
-section.chapter-title[aria-label="AI 短劇，如何走進日常？"]{--cbg:url('assets/ch1-street.gif?v=13.11');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
+section.chapter-title[aria-label="AI 短劇，如何走進日常？"]{--cbg:url('assets/ch1-street.webp?v=13.11');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
 section.chapter-title[aria-label="為什麼我們一集接著一集？"]{--cbg:url('assets/why-binge.jpg?v=13.1');--cpos:center 42%;background:#0f0e0d!important}
 section.chapter-title[aria-label="AI 短劇是如何被製造的？"]{--cbg:url('assets/ch3-studio.jpg?v=14.4');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
-section.chapter-title[aria-label="短劇熱潮背後的生意與風險"]{--cbg:url('assets/ch4-laundry.gif?v=14.5');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
+section.chapter-title[aria-label="短劇熱潮背後的生意與風險"]{--cbg:url('assets/ch4-laundry.webp?v=14.5');--cshade:linear-gradient(#191a1d66,#191a1d1a 40%,#191a1d80)}
 @media(max-width:900px){
  section.chapter-title[aria-label="為什麼我們一集接著一集？"]::before{inset:auto -7% -3% -7%;height:64%;background-size:cover;background-position:50% 100%}
  section.chapter-title[aria-label="為什麼我們一集接著一集？"]::after{background:linear-gradient(#0f0e0d 0,#0f0e0d 38%,#0f0e0d00 56%)}

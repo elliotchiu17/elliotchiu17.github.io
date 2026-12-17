@@ -126,7 +126,7 @@ let queued=false;function update(){queued=false;const h=innerHeight;const w=$('#
 // v10.5：先綁定事件再指定 src，避免 hidden + lazy 造成載入停滯。
 document.querySelectorAll('.interview-portrait img').forEach(img=>{
  const id=img.closest('[data-person]').dataset.person;
- const paths=[img.dataset.src,`assets/portraits/受訪者照片${id}.png`,`assets/portraits/${id}.png`];
+ const paths=[img.dataset.src,img.dataset.src.replace(/\.webp$/,".png"),`assets/portraits/受訪者照片${id}.png`,`assets/portraits/${id}.png`];
  let i=0;const parent=img.parentElement;
  img.loading='eager';
  img.onload=()=>{if(img.naturalWidth>0){img.hidden=false;parent.classList.add('has-portrait')}};
