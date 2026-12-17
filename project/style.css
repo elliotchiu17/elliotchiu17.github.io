@@ -1334,3 +1334,8 @@ section.chapter-title[aria-label="把這齣短劇畫成一張分鏡表"]{--cbg:r
  .sync-device .sync-phone:hover{border-color:#ece5d6;box-shadow:0 0 0 3px #ece5d633}
  #drawcard-btn:hover:not(:disabled){opacity:1;background:#713f35;transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.22)}
 }
+
+/* v17.18 手機版：上方釘住的人物圖縮小，底邊加柔邊，文字不再被硬生生切斷 */
+@media(max-width:700px){
+.ceo-stage{height:clamp(150px,36vw,190px)!important;box-shadow:0 16px 20px -6px rgba(9,13,18,.6)}
+}
