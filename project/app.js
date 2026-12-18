@@ -48,9 +48,9 @@ let queued=false;function update(){queued=false;const h=innerHeight;const w=$('#
   function makeCard(it){
    const [id,title,desc]=it;const card=document.createElement('article');card.className='drawcard-card';
    card.innerHTML=`<div class="drawcard-thumb"><span>圖片 ${id} 預留</span></div><div class="drawcard-meta"><strong>${title}</strong><p>${desc}</p></div>`;
-   const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=desc;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/dc-${id}.jpg`;thumb.prepend(img);
+   const thumb=card.querySelector('.drawcard-thumb'),img=new Image();img.alt=desc;img.hidden=true;img.onload=()=>{img.hidden=false;thumb.classList.add('has-image')};img.src=`assets/CH3/dc-${id}.jpg`;thumb.prepend(img);
    // 圖片完整顯示（不裁切），空白處墊一層模糊的同一張圖；角落標出能不能用。
-   const bg=document.createElement('div');bg.className='drawcard-bg';bg.style.backgroundImage=`url(assets/dc-${id}.jpg)`;thumb.prepend(bg);
+   const bg=document.createElement('div');bg.className='drawcard-bg';bg.style.backgroundImage=`url(assets/CH3/dc-${id}.jpg)`;thumb.prepend(bg);
    const ok=good(it),badge=document.createElement('div');badge.className='drawcard-badge '+(ok?'ok':'ng');badge.textContent=ok?'✓ 可用':'✗ 重做';thumb.append(badge);card.classList.add(ok?'is-ok':'is-ng');
    return card;
   }
@@ -100,7 +100,7 @@ let queued=false;function update(){queued=false;const h=innerHeight;const w=$('#
  // 生成差異：獨立一塊，兩組左右拖曳比較
  const cg=document.getElementById('compare-grid');
  if(cg&&!cg.querySelector('.compare-card')){
-  for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div></div><div class="drawcard-meta"><strong>${["戴眼鏡的男老師，在教室黑板前講課","手持玉劍的古裝女俠，站在石階前"][n-1]}</strong></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg?v=16`;}cg[n===1?'prepend':'append'](card);}
+  for(let n=1;n<=2;n++){const card=document.createElement('article');card.className='drawcard-card compare-card';card.innerHTML=`<div class="compare-view" style="--split:50%"><div class="compare-layer before"><span>圖 A 預留</span><img alt="比較 ${n} 圖 A" hidden></div><div class="compare-layer after"><span>圖 B 預留</span><img alt="比較 ${n} 圖 B" hidden></div><div class="compare-line" aria-hidden="true"></div></div><div class="drawcard-meta"><strong>${["戴眼鏡的男老師，在教室黑板前講課","手持玉劍的古裝女俠，站在石階前"][n-1]}</strong></div>`;const view=card.querySelector('.compare-view');for(const [i,img] of [...view.querySelectorAll('img')].entries()){img.onload=()=>{img.hidden=false};img.src=`assets/CH3/dc-compare-${String(n).padStart(2,'0')}-${i?'b':'a'}.jpg?v=16`;}cg[n===1?'prepend':'append'](card);}
  }
  // 捲動帶動對照軸由左往右（不需使用者拖曳）
  if(cg){
@@ -245,7 +245,7 @@ document.querySelectorAll('.interview-portrait img').forEach(img=>{
 
 // v13.0：三支手機各播自己的影片（Facebook、YouTube、Instagram），第一台為同步時鐘及唯一聲音來源。
 (()=>{const root=document.querySelector('.sync-feed');if(!root)return;const vs=[...root.querySelectorAll('video')],master=vs[0],play=root.querySelector('#sync-play'),sound=root.querySelector('#sync-sound'),status=root.querySelector('#sync-status');
-const SRC=['assets/feed-facebook-reels.mp4?v=17','assets/feed-youtube.mp4?v=17','assets/feed-instagram-reels.mp4?v=17'];let active=false,wanted=true,loaded=false;
+const SRC=['assets/CH2/feed-facebook-reels.mp4?v=17','assets/CH2/feed-youtube.mp4?v=17','assets/CH2/feed-instagram-reels.mp4?v=17'];let active=false,wanted=true,loaded=false;
 const pause=()=>vs.forEach(v=>v.pause());
 const label=()=>{play.textContent=(wanted&&!master.paused)?'暫停短片':'播放短片'};
 function start(){if(!active||!wanted||document.hidden||!vs.every(v=>v.readyState>=2))return;Promise.allSettled(vs.map(v=>v.play())).then(label);}
@@ -256,7 +256,6 @@ master.addEventListener('timeupdate',()=>{if(master.paused)return;vs.slice(1).fo
 master.addEventListener('waiting',()=>vs.slice(1).forEach(v=>v.pause()));
 master.addEventListener('playing',()=>vs.slice(1).forEach(v=>{if(active&&wanted){v.currentTime=master.currentTime;v.play().catch(()=>{});}}));
 root.querySelectorAll('.sync-phone').forEach(p=>{p.addEventListener('click',()=>play.click());p.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();play.click();}});});
-root.querySelectorAll('.sync-overlay').forEach(img=>{img.onload=()=>{img.hidden=false;img.previousElementSibling.hidden=true;};img.src=img.dataset.src;});
 new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active&&!loaded){loaded=true;load();}else if(active)start();else pause();},{threshold:.2}).observe(root.querySelector('.sync-devices'));document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else start();});})();
 // 訪談引言進場：標題及人物身分維持不動。
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const items=[...document.querySelectorAll('.interview-reveal')];if(!('IntersectionObserver'in window))return;let io;function observe(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('entered');io.unobserve(e.target);}}),{rootMargin:`0px 0px -${Math.round(innerHeight*.25)}px 0px`});items.filter(e=>!e.classList.contains('entered')).forEach(e=>io.observe(e));}items.forEach(e=>e.classList.add('reveal-ready'));observe();addEventListener('resize',observe);})();
