@@ -34,7 +34,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid
 .tags span,.tags button{font:500 12px var(--sans);background:#0006;border:1px solid #ffffff44;border-radius:99px;padding:7px 14px}
 .skip{display:inline-block;margin-top:14px;font-size:13px;color:#fffc}
 .tip{display:none}
-/* 回放：畫面讓出左邊，整格看得到 */
+/* 重播：畫面讓出左邊，整格看得到 */
 .review .media{left:calc(min(440px,36vw) + 6vw);right:2vw}.review .media img,.review .media video,.review .media svg{object-fit:contain}.review .scrim{display:none}
 @media (max-height:560px) and (min-aspect-ratio:1/1){
  .hero{min-height:100svh}.panel{bottom:10px;max-height:calc(100% - 20px)}
@@ -104,7 +104,7 @@ vid.addEventListener('ended',()=>{if(playing)q1()});
 new IntersectionObserver(([e])=>{if(!playing)return;if(e.intersectionRatio<.3)vid.pause();else vid.play().catch(()=>{})},{threshold:[0,.3,1]}).observe(hero);
 function q1(){playing=false;show(`<h2>下班。考你一下</h2><p>剛剛那部劇，在講什麼？</p><div class="opts">${['她中毒失憶，回頭追查兇手','她靠一鍋麻辣鍋，讓整條街圍過來叫好','兩個門派比武，搶一本祖傳食譜'].map((o,i)=>`<button data-a="story" data-i="${i}">${o}</button>`).join('')}</div>`)}
 const SEEN=[[0,'街上的群眾整批不見'],[9,'鍋子變成蛋糕'],[1,'她身後多出好幾隻手'],[2,'熱氣變成一格一格的方塊'],[9,'她的衣服變成藍色'],[3,'湯勺中途變了形狀'],[-1,'沒注意到哪裡怪']];
-function q2(){show(`<h2>那畫面呢？</h2><p>你看到哪些怪事？可以複選。</p><div class="opts">${SEEN.map(([k,o])=>`<button data-a="pick" data-k="${k}" aria-pressed="false">${o}</button>`).join('')}</div><div class="row"><button class="main" data-a="reveal" id="go" disabled>看回放</button></div>`)}
+function q2(){show(`<h2>那畫面呢？</h2><p>你看到哪些怪事？可以複選。</p><div class="opts">${SEEN.map(([k,o])=>`<button data-a="pick" data-k="${k}" aria-pressed="false">${o}</button>`).join('')}</div><div class="row"><button class="main" data-a="reveal" id="go" disabled>看重播</button></div>`)}
 function toggle(b){const on=b.getAttribute('aria-pressed')!=='true',none=b.dataset.k==='-1';b.setAttribute('aria-pressed',on);
  if(on)$$('.opts button').forEach(x=>{if(x!==b&&(none||x.dataset.k==='-1'))x.setAttribute('aria-pressed','false')});$('#go').disabled=!$('.opts [aria-pressed="true"]')}
 function reveal(){picked=$$('.opts [aria-pressed="true"]').map(b=>+b.dataset.k);
