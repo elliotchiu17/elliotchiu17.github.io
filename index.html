@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f5f0"><meta name="description" content="Elliot Chiu 的個人網站、作品紀錄與學習筆記。"><title>Elliot Chiu — Personal Archive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet"><style>
 :root{--paper:#f7f5f0;--cream:#fffcf7;--ink:#24292d;--muted:#596165;--line:#d4d6d5;--line-dark:#a2a8ab;--sans:"DM Sans","Noto Sans TC",sans-serif}
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:185px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}button,a{ -webkit-tap-highlight-color:transparent} :focus-visible{outline:3px solid #434d55;outline-offset:3px}.container{width:min(1390px,calc(100% - 104px));margin-inline:auto}
 /* 沿用現行米白背景、粗體斜字標與完整分割導覽 */
@@ -76,59 +76,160 @@
 .card-title{letter-spacing:-.012em}
 @media(max-width:720px){.card-bottom time{font-size:16px}}
 
+
+/* ============================================================
+   V4｜微調導覽、字體、配色及「關於我」版型
+   主題：銀灰 × 奶油白 × 霧藍 × 鼠尾草 × 暖香檳
+   此區覆蓋既有樣式，不影響作品清單、分類勾選與匯出功能。
+   相片：在 repo 根目錄上傳 profile.jpg；檔名可在 profile-data 的 photo 修改。
+   ============================================================ */
+:root{--accent-slate:#425a64;--accent-sage:#dfe6dd;--accent-champagne:#c4a98d;--accent-blue:#e6edf0}
+.nav-button{font-size:19px;letter-spacing:.075em;font-weight:700;padding:17px 25px}
+.nav-button__num{font-family:"Cardo",Georgia,serif;font-weight:700;font-size:19px;letter-spacing:.025em;opacity:.86}
+.nav-button.is-active{background:#3f5056;color:#fff}
+.nav-button:hover:not(.is-active){background:#e3e8e8}
+/* 首屏維持暖米白，不用濃重的金屬光澤 */
+.hero{background:linear-gradient(125deg,#f8f7f3 0%,#f5f4ef 58%,#eff0ed 100%)}
+.hero-title{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(38px,4.8vw,72px);letter-spacing:.028em;line-height:1.49}
+.hero-title em{font-style:normal;color:#5c686b}
+/* 補足英文標籤的閱讀尺寸 */
+.hero .eyebrow{letter-spacing:.17em}
+/* 低彩度的兩個按鈕：不是兩個一樣的灰色框 */
+.hero-actions{gap:13px}
+.hero-actions .text-link{background:#405963;border:1px solid #405963;color:#fafaf7;font-size:18px;font-weight:700;letter-spacing:.055em;padding:13px 20px;min-height:53px;transition:background .22s,transform .22s,border-color .22s}
+.hero-actions .text-link:hover{background:#2d464f;transform:translateY(-2px)}
+.hero-actions .text-link--secondary{background:#e1e7df;border-color:#9aa99f;color:#2d4240}
+.hero-actions .text-link--secondary:hover{background:#cbd9cc;border-color:#7a9181}
+/* 作品區與卡片：保留主題美學，增加低彩度層次 */
+.portfolio{background:linear-gradient(180deg,#eaf0f1 0%,#f5f4ef 27%,#f5f3ee 100%)}
+.portfolio .section-title,.about-details .section-title{font-size:clamp(38px,4vw,58px);letter-spacing:.065em;font-weight:700}
+.portfolio .eyebrow,.about-details .eyebrow{color:#43575c}
+.portfolio-rule{background:#9eafb3}
+.work-card{background:rgba(255,255,255,.42);border-color:#cdd3d2}
+.work-card:nth-child(3n+2){background:rgba(236,240,237,.63)}
+.work-card:nth-child(3n){background:rgba(246,240,231,.69)}
+.work-card:hover{background:#e5ecee}
+.card-edit__toggle{background:#f5f6f3;border-color:#b8c3c0}
+.card-edit__toggle:hover{background:#dde8e4}
+/* 「關於我」：自由編輯式雙欄；不再四格履歷表 */
+.about-details{padding:100px 0 128px;background:linear-gradient(145deg,#f5f1e9 0%,#f1f0e9 44%,#e7ebe8 100%);scroll-margin-top:25px}
+.about-heading{margin-bottom:34px}
+.about-editorial{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;column-gap:clamp(40px,8vw,135px);padding:18px 0 64px;border-bottom:1px solid #b8bcb7}
+.about-editorial__statement{position:relative;padding:12px 0 0 34px}
+.about-editorial__mark{position:absolute;top:-32px;left:-6px;font:italic 108px/1 "Cardo",Georgia,serif;color:#b3c0b8;pointer-events:none}
+.about-editorial__statement p{position:relative;margin:0;font-family:"Noto Serif TC",serif;font-size:clamp(30px,3.15vw,51px);font-weight:700;line-height:1.7;letter-spacing:.045em;color:#313c3b}
+.about-editorial__statement em{font-style:normal;color:#647d79}
+.about-intro{margin:0 0 8px;max-width:530px;font-size:19px;color:#445253;line-height:2.05;letter-spacing:.015em}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,90px);row-gap:0;border:0;margin-top:17px;align-items:start}
+.about-tile,.about-tile:first-child,.about-tile:nth-child(odd){min-height:0;padding:34px 14px 39px 5px;border:0;border-bottom:1px solid #bdc4c1;background:transparent}
+.about-tile:nth-child(even){padding-left:clamp(8px,3vw,47px)}
+.about-tile--experience,.about-tile--currently{border-bottom-color:#c6bcb0}
+.about-tile__num{font:700 18px/1.5 "Cardo",Georgia,serif;color:#718782;letter-spacing:.08em}
+.about-tile__num i{font-style:normal;color:#9ca9a5;padding:0 5px}
+.about-tile h3{margin:12px 0 12px;font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.075em;font-size:clamp(25px,2vw,32px);color:#283333}
+.about-tile p{margin:0;font-size:18px;line-height:2.06;letter-spacing:.012em;color:#445050;white-space:pre-line}
+/* 頁尾返回鍵：較沉穩的香檳銅、與米白底有清楚對比 */
+.footer{background:#e1e6e3;border-top-color:#aab8b4}
+.back-top{background:#ac9276!important;border:1px solid #92765c!important;color:#fffdf9!important;letter-spacing:.075em;font-weight:700;transition:transform .2s,background .2s}
+.back-top:hover{background:#866d55!important;transform:translateY(-2px)}
+@media(max-width:980px){
+ .hero-title{font-size:clamp(38px,5.25vw,57px)}
+ .about-editorial{grid-template-columns:1fr 1fr;column-gap:32px}
+ .about-grid{grid-template-columns:1fr 1fr}
+ .about-tile:nth-child(odd){border-left:0}
+ .about-tile:nth-child(-n+2){border-bottom:1px solid #bdc4c1}
+}
+@media(max-width:720px){
+ .nav-button{min-width:156px;font-size:17px;letter-spacing:.065em;padding:17px 16px}
+ .nav-button__num{font-size:16px}
+ .hero-title{font-size:clamp(34px,8vw,50px);line-height:1.5;letter-spacing:.018em}
+ .hero-actions .text-link{font-size:16px;padding:12px 14px;min-height:48px}
+ .portfolio .section-title,.about-details .section-title{font-size:clamp(34px,8.3vw,43px);letter-spacing:.055em}
+ .about-details{padding:70px 0 86px}
+ .about-editorial{grid-template-columns:1fr;gap:23px;padding-bottom:33px}
+ .about-editorial__statement{padding-left:21px}
+ .about-editorial__statement p{font-size:clamp(30px,7.8vw,42px)}
+ .about-editorial__mark{font-size:79px;top:-22px}
+ .about-intro{font-size:17px;line-height:1.9}
+ .about-grid{grid-template-columns:1fr;row-gap:0}
+ .about-tile,.about-tile:first-child,.about-tile:nth-child(odd),.about-tile:nth-child(even){padding:24px 4px 28px;border:0;border-bottom:1px solid #bdc4c1}
+ .about-tile h3{font-size:26px}
+ .about-tile p{font-size:17px}
+}
+
+/* =============================================================
+   V4｜細節微調（2026-12）
+   1. 導覽文字增加約 3px，數字沿用 Cardo 粗體。
+   2. 三個行動按鈕統一為冷石板灰＋暖珍珠米，避免色塊過重。
+   3. 「關於我」宣言與標題同行，資訊欄按列等高對齊底線。
+   ============================================================= */
+.nav-button{font-size:22px;letter-spacing:.085em}
+.nav-button__num{font-family:"Cardo",Georgia,serif;font-size:20px;font-weight:700}
+.hero-actions .text-link{
+  background:#53616a;
+  border:1px solid #53616a;
+  color:#fffdf8;
+  box-shadow:0 3px 0 rgba(55,65,68,.09);
+}
+.hero-actions .text-link:hover{background:#394850;border-color:#394850}
+.hero-actions .text-link--secondary{
+  background:#eae4dc;
+  border:1px solid #a9a198;
+  color:#394449;
+  box-shadow:0 3px 0 rgba(120,112,102,.07);
+}
+.hero-actions .text-link--secondary:hover{background:#ddd5ca;border-color:#8b8983}
+.back-top{background:#53616a!important;border:1px solid #53616a!important;color:#fffdf8!important;box-shadow:0 3px 0 rgba(55,65,68,.08)}
+.back-top:hover{background:#394850!important;border-color:#394850!important}
+.about-heading{align-items:end;gap:28px;margin-bottom:28px;padding-bottom:26px;border-bottom:1px solid #b8bcb7}
+.about-heading__statement{margin:0 2px 5px auto;text-align:right;font-family:"Noto Serif TC",serif;font-size:clamp(23px,2.55vw,38px);font-weight:700;line-height:1.55;letter-spacing:.055em;color:#364240;white-space:nowrap}
+.about-heading__statement em{font-style:normal;color:#6b807b}
+.about-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;grid-auto-rows:minmax(220px,auto);margin-top:0}
+.about-tile,.about-tile:first-child,.about-tile:nth-child(odd){height:100%;min-height:220px}
+@media(max-width:980px){
+ .about-heading__statement{font-size:clamp(21px,2.7vw,29px)}
+}
+@media(max-width:720px){
+ .nav-button{font-size:19px;letter-spacing:.075em}
+ .nav-button__num{font-size:17px}
+ .about-heading{align-items:flex-start;flex-direction:column;gap:12px;padding-bottom:24px}
+ .about-heading__statement{margin:0;text-align:left;font-size:clamp(21px,5.2vw,29px);white-space:normal}
+ .about-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+ .about-tile,.about-tile:first-child,.about-tile:nth-child(odd){height:auto;min-height:0}
+}
 </style></head>
 <body><div class="site-header"><header class="masthead"><div class="container masthead__top"><a href="#home" class="wordmark" aria-label="Elliot Chiu 首頁">ELLIOT CHIU</a><div class="masthead__detail"><strong>PERSONAL ARCHIVE</strong>WRITING / PROJECTS / IDEAS</div></div></header>
 <nav class="nav-rail" aria-label="網站分類"><div class="container nav-items"><button class="nav-button is-active" type="button" data-filter="all" aria-pressed="true">全部作品 <span class="nav-button__num">01</span></button><button class="nav-button" type="button" data-filter="web" aria-pressed="false">網頁設計 <span class="nav-button__num">02</span></button><button class="nav-button" type="button" data-filter="personal" aria-pressed="false">個人專案 <span class="nav-button__num">03</span></button><button class="nav-button" type="button" data-scroll="about">關於我 <span class="nav-button__num">04</span></button></div></nav></div>
 <main><section class="hero" id="home" aria-label="個人介紹"><div class="container hero-grid"><div class="profile-side"><div class="avatar-shell"><div class="avatar" id="avatar"><span id="avatarInitials">EC</span></div></div></div><div class="hero-content"><div class="hero-content__overline"><p class="eyebrow">ABOUT ME &amp; WHAT I DO</p></div><h1 class="hero-title" id="heroTitle">把觀察寫成故事，<br><em>讓想法成為作品。</em></h1><div class="hero-description" id="heroDescription"></div><div class="status-line"><span class="status-line__label">CURRENTLY</span><span class="status-line__text"><span class="status-dot"></span><span id="currentStatus"></span></span></div><div class="hero-actions"><a class="text-link" href="#works">瀏覽我的作品 <span aria-hidden="true">↗</span></a><a class="text-link text-link--secondary" href="#about">更多關於我 <span aria-hidden="true">↗</span></a></div></div></div></section>
 <section class="portfolio" id="works" aria-label="作品與連結"><div class="container"><div class="section-heading"><div><p class="eyebrow">AN ONGOING COLLECTION</p><h2 class="section-title" id="worksHeading">作品與紀錄</h2></div></div><div class="portfolio-rule"></div><div class="card-grid" id="cardGrid"></div><div class="empty-state" id="emptyState" hidden>目前這個分類還沒有作品，之後會慢慢更新。</div><div class="export-strip" id="exportStrip" hidden><p>分類已在此瀏覽器修改。要正式更新公開首頁，下載新版 HTML 並上傳覆蓋 GitHub 根目錄的 index.html。</p><button id="exportBtn" type="button">↓ 下載更新版 HTML</button></div></div></section>
-<section class="about-details" id="about" aria-label="關於我與學經歷"><div class="container"><div class="section-heading"><div><p class="eyebrow">A LITTLE MORE ABOUT ME</p><h2 class="section-title">關於我</h2></div></div><p class="about-intro">除了上方的作品，這裡也簡單記錄我的學習背景、實作經驗和持續關注的主題。</p><div class="about-grid"><div class="about-tile"><span class="about-tile__num">01 / EDUCATION</span><h3>學歷</h3><p id="education"></p></div><div class="about-tile"><span class="about-tile__num">02 / EXPERIENCE</span><h3>經歷</h3><p id="experience"></p></div><div class="about-tile"><span class="about-tile__num">03 / INTERESTS</span><h3>關注領域</h3><p id="interests"></p></div><div class="about-tile"><span class="about-tile__num">04 / CURRENTLY</span><h3>目前在做</h3><p id="statusDetail"></p></div></div></div></section></main>
+<section class="about-details" id="about" aria-label="關於我與學經歷">
+  <div class="container">
+    <div class="section-heading about-heading">
+      <div>
+        <p class="eyebrow">A LITTLE MORE ABOUT ME</p>
+        <h2 class="section-title">關於我</h2>
+      </div>
+      <p class="about-heading__statement">持續探索，<em>持續創作。</em></p>
+    </div>
+    <div class="about-grid">
+      <article class="about-tile about-tile--education"><span class="about-tile__num">01 <i>/</i> EDUCATION</span><h3>學歷</h3><p id="education"></p></article>
+      <article class="about-tile about-tile--experience"><span class="about-tile__num">02 <i>/</i> EXPERIENCE</span><h3>經歷</h3><p id="experience"></p></article>
+      <article class="about-tile about-tile--interests"><span class="about-tile__num">03 <i>/</i> INTERESTS</span><h3>關注領域</h3><p id="interests"></p></article>
+      <article class="about-tile about-tile--currently"><span class="about-tile__num">04 <i>/</i> CURRENTLY</span><h3>目前在做</h3><p id="statusDetail"></p></article>
+    </div>
+  </div>
+</section></main>
 <footer class="footer"><div class="container footer-inner"><span class="footer-name">ELLIOT CHIU © <span id="year"></span></span><span>CURATED WITH CURIOSITY, BUILT TO KEEP GROWING.</span><a href="#home" class="back-top">BACK TO TOP <span aria-hidden="true">↑</span></a></div></footer>
-<!--【編輯區 A】個人介紹，與目前公開網站的資料一致 -->
-<script id="profile-data" type="application/json">{"initials": "EC", "photo": "", "headlineFirst": "把觀察寫成故事，", "headlineSecond": "讓想法成為作品。", "introduction": "你好，我是 Elliot。這裡收藏我的網頁創作、學習筆記與一些持續發展中的想法。\n我喜歡從不同領域尋找連結，也相信好的內容，值得用好的方式呈現。", "status": "持續學習網頁敘事、財金與公共議題", "education": "國立臺灣大學｜財務金融學系\n跨領域學習", "experience": "網站敘事與內容企劃\n議題研究及社群溝通", "interests": "網頁設計、故事敘事\n金融、社會與公共議題"}</script>
+<!--【編輯區 A】個人介紹。photo 預設 profile.jpg；請將圖片上傳到 GitHub 根目錄。若不要圖片，改成空字串即可。 -->
+<script id="profile-data" type="application/json">{"initials": "EC", "photo": "profile.jpg", "headlineFirst": "把觀察寫成故事，", "headlineSecond": "讓想法成為作品。", "introduction": "你好，我是 Elliot。這裡收藏我的網頁創作、學習筆記與一些持續發展中的想法。\n我喜歡從不同領域尋找連結，也相信好的內容，值得用好的方式呈現。", "status": "持續學習網頁敘事、財金與公共議題", "education": "國立臺灣大學｜財務金融學系\n跨領域學習", "experience": "網站敘事與內容企劃\n議題研究及社群溝通", "interests": "網頁設計、故事敘事\n金融、社會與公共議題"}</script>
 <!--【編輯區 B】作品資料。categories 可複選 web / personal；也可在網頁勾選分類並匯出整份 HTML -->
 <script id="works-data" type="application/json">[
   {
-    "title": "期末專題｜AI短劇如何改寫當今社會？",
-    "description": "記錄AI短劇崛起後的世界，以及觀眾偏好的改變。",
-    "date": "2026-12-10",
-    "categories": [
-      "personal"
-    ],
-    "url": "project/",
-    "image": "",
-    "style": "rose",
-    "short": "08"
-  },
-   {
-    "title": "AS07｜2026 苗栗選舉專題",
-    "description": "記錄泛綠陣營2026年如何在76年從未政黨輪替的苗栗縣布局，並突破重圍。",
-    "date": "2026-12-3",
-    "categories": [
-      "web","personal"
-    ],
-    "url": "as07/",
-    "image": "",
-    "style": "sage",
-    "short": "07"
-  },
-   {
-    "title": "AS06｜捲動效果練習",
-    "description": "一個關於個人資訊與網頁呈現方式的練習頁面。此處文字可自由修改。",
-    "date": "2026-11-12",
-    "categories": [
-      "web"
-    ],
-    "url": "as06/",
-    "image": "",
-    "style": "pearl",
-    "short": "06"
-  },
-   {
     "title": "AS05｜個人網站練習",
     "description": "一個關於個人資訊與網頁呈現方式的練習頁面。此處文字可自由修改。",
     "date": "2026-10-20",
     "categories": [
-    "web","personal"
+      "personal"
     ],
     "url": "as05/",
     "image": "",
